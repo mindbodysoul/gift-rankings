@@ -1,0 +1,61 @@
+---
+name: write-ranking
+description: Research and add a new Top 10 gift-ranking page to this site (e.g. "write a ranking for blenders" or "add a backpacks guide"). Finds real, current products via web search, writes original pros/cons copy, and wires up the data file, Astro page, nav link and homepage card following this project's existing conventions.
+---
+
+# Writing a new Top 10 ranking page
+
+This project (`gift-rankings`) is a small Astro site of Top 10 gift guides
+with Amazon affiliate links. Three guides already exist —
+[`src/data/coffee-machines.ts`](../../../src/data/coffee-machines.ts),
+[`air-fryers.ts`](../../../src/data/air-fryers.ts), and
+[`headphones.ts`](../../../src/data/headphones.ts) — read one of them first
+as the template for tone, length, and structure before writing a new one.
+
+## Steps
+
+1. **Pick the slug.** Follow the existing pattern: `best-<category>-uk`
+   (e.g. `best-blenders-uk`).
+
+2. **Research real products — don't invent them.** Use web search for 2-3
+   queries like `"best <category> UK <current year> review"` to find what's
+   actually being recommended right now, across budget/mid/premium tiers.
+   Every product on the list must be a real, currently-sold product. Never
+   fabricate a product name, model number, or an exact price — if you
+   can't verify a detail, use an approximate price **range** (e.g.
+   `"£60–£80"`), the way the existing data files do, rather than a precise
+   figure you can't back up.
+
+3. **Pick 10 distinct products** spanning the price range, the same way
+   the existing guides mix a budget pick, a few mid-range options, a
+   premium/splurge pick, and one or two specialist picks (e.g. "best for
+   travel", "best for pizza").
+
+4. **Write original copy for each item** — do not copy sentences from
+   review sites (copyright). For each product write:
+   - a 1–3 sentence blurb in your own words, framed as *why this is a good
+     gift* (not just a spec dump)
+   - 2–3 pros
+   - 2–3 cons
+   Match the tone of the existing files: plain, specific, slightly
+   opinionated, no marketing fluff.
+
+5. **Create the data file** at `src/data/<category>.ts`, typed as
+   `RankingPage` from [`src/data/types.ts`](../../../src/data/types.ts).
+   Copy the shape of an existing file exactly.
+
+6. **Create the page** at `src/pages/best-<category>-uk.astro` — copy
+   `best-headphones-uk.astro` and swap the import/variable for your new
+   data file. `RankingList.astro` and `BaseLayout.astro` need no changes;
+   affiliate links are generated automatically from the product name via
+   `affiliateSearchUrl()` in `src/lib/affiliate.ts` — never hand-build or
+   guess an Amazon product URL/ASIN yourself.
+
+7. **Add it to navigation**: a link in `src/layouts/BaseLayout.astro`'s
+   `<nav>`, and an entry in the `guides` array in `src/pages/index.astro`
+   so it gets a homepage card.
+
+8. **Verify**: run `npm run build` and fix any errors, then start the dev
+   server and visually check the new page (card on the homepage, nav link
+   works, each item has a working "Check price on Amazon" link pointing at
+   `amazon.co.uk` with the site's affiliate tag).

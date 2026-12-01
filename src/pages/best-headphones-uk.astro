@@ -1,0 +1,9 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import RankingList from "../components/RankingList.astro";
+import { headphones } from "../data/headphones";
+---
+
+<BaseLayout title={headphones.title} description={headphones.description}>
+  <RankingList page={headphones} />
+</BaseLayout>

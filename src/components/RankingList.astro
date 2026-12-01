@@ -1,0 +1,59 @@
+---
+import { affiliateSearchUrl } from "../lib/affiliate";
+import type { RankingPage } from "../data/types";
+
+interface Props {
+  page: RankingPage;
+}
+
+const { page } = Astro.props;
+---
+
+<article class="ranking-page">
+  <header class="ranking-header">
+    <h1>{page.title}</h1>
+    <p class="description">{page.description}</p>
+    <p class="updated">Updated {page.updated}</p>
+  </header>
+
+  <ol class="ranking-list">
+    {
+      page.items.map((item) => (
+        <li class="ranking-item">
+          <div class="rank-badge">#{item.rank}</div>
+          <div class="item-body">
+            <h2>{item.name}</h2>
+            <p class="price">{item.priceRange}</p>
+            <p class="blurb">{item.blurb}</p>
+            <div class="pros-cons">
+              <div class="pros">
+                <h3>Pros</h3>
+                <ul>
+                  {item.pros.map((pro) => (
+                    <li>{pro}</li>
+                  ))}
+                </ul>
+              </div>
+              <div class="cons">
+                <h3>Cons</h3>
+                <ul>
+                  {item.cons.map((con) => (
+                    <li>{con}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <a
+              class="buy-link"
+              href={affiliateSearchUrl(item.name)}
+              target="_blank"
+              rel="nofollow sponsored noopener"
+            >
+              Check price on Amazon →
+            </a>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</article>
