@@ -10,16 +10,16 @@ npm install
 npm run dev      # http://localhost:4321
 ```
 
-## Before this earns anything
+## Affiliate setup
 
-1. Sign up at [Amazon Associates UK](https://affiliate-program.amazon.co.uk/)
-   and get your tracking ID (looks like `yourname-21`).
-2. Put it in [`src/lib/affiliate.ts`](src/lib/affiliate.ts), replacing the
-   `yourtag-21` placeholder. Every "Check price on Amazon" link on the site
-   is built from that one constant.
-3. Every page already carries the required Associates disclosure in the
-   footer ("As an Amazon Associate, this site earns from qualifying
-   purchases...") — don't remove it, it's a condition of the program.
+Amazon Associates tracking ID is `giftrankingsu-21`, set in
+[`src/lib/affiliate.ts`](src/lib/affiliate.ts) — every "Check price on
+Amazon" link on the site is built from that one constant, so if the tag
+ever changes it only needs updating in one place.
+
+Every page already carries the required Associates disclosure in the
+footer ("As an Amazon Associate, this site earns from qualifying
+purchases...") — don't remove it, it's a condition of the program.
 
 Links point to an Amazon search for the product name rather than a specific
 product URL/ASIN, since exact listings and ASINs can go stale — a search

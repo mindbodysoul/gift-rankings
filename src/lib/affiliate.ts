@@ -1,6 +1,5 @@
-// Your Amazon Associates tracking ID. Sign up at https://affiliate-program.amazon.co.uk/
-// and replace this placeholder — every link on the site is built from this one constant.
-export const AMAZON_TAG = "yourtag-21";
+// Your Amazon Associates tracking ID — every link on the site is built from this one constant.
+export const AMAZON_TAG = "giftrankingsu-21";
 
 export const AMAZON_DOMAIN = "amazon.co.uk";
 
