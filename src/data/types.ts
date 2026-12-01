@@ -5,6 +5,9 @@ export interface GiftItem {
   blurb: string;
   pros: string[];
   cons: string[];
+  // Amazon ASIN for the specific product listing, when a verified one is known.
+  // Falls back to an Amazon search link when omitted — see affiliateUrl() in lib/affiliate.ts.
+  asin?: string;
 }
 
 export interface RankingPage {

@@ -10,6 +10,7 @@ export const coffeeMachines: RankingPage = {
     {
       rank: 1,
       name: "De'Longhi Magnifica Start",
+      asin: "B0CNW5PFSD",
       priceRange: "£300–£350",
       blurb:
         "The safest gift pick on this list. It grinds fresh beans and makes espresso or milk drinks at the touch of one button, and bean-to-cup machines in this range have a strong reputation for lasting a decade of daily use.",
@@ -19,6 +20,7 @@ export const coffeeMachines: RankingPage = {
     {
       rank: 2,
       name: "Sage Bambino Plus",
+      asin: "B07GB2JVD7",
       priceRange: "£250–£300",
       blurb:
         "A compact espresso machine with a genuinely good steam wand, aimed at someone who wants café-quality milk texture without the full barista rig.",
@@ -28,6 +30,7 @@ export const coffeeMachines: RankingPage = {
     {
       rank: 3,
       name: "Breville Barista Max",
+      asin: "B08MXR7T7D",
       priceRange: "£250–£300",
       blurb:
         "Built-in grinder plus a steam wand, pitched at someone who wants to learn real espresso technique without buying a grinder separately on day one.",
@@ -37,6 +40,7 @@ export const coffeeMachines: RankingPage = {
     {
       rank: 4,
       name: "Nespresso Vertuo Pop",
+      asin: "B0BB7KK5Y6",
       priceRange: "£80–£100",
       blurb:
         "The easiest, fastest gift here — pods in, button pressed, coffee out. Best for someone who values speed and consistency over control.",
@@ -46,6 +50,7 @@ export const coffeeMachines: RankingPage = {
     {
       rank: 5,
       name: "Moccamaster",
+      asin: "B084XS11D8",
       priceRange: "£250–£300",
       blurb:
         "The filter-coffee gold standard for a reason — consistent brew temperature and a jug that actually keeps coffee tasting good for longer than the cheap machines.",
@@ -55,6 +60,7 @@ export const coffeeMachines: RankingPage = {
     {
       rank: 6,
       name: "De'Longhi Rivelia",
+      asin: "B0CH3R3GRV",
       priceRange: "£700+",
       blurb:
         "The premium pick for someone who wants the most automated bean-to-cup experience going, especially for milk-based drinks, and is happy to pay for it.",
@@ -64,6 +70,7 @@ export const coffeeMachines: RankingPage = {
     {
       rank: 7,
       name: "Gaggia Classic Pro",
+      asin: "B07P7HJWHC",
       priceRange: "£300–£350",
       blurb:
         "A proper manual espresso machine for someone who already knows they want to get into the hobby, not just the drink.",
@@ -72,16 +79,18 @@ export const coffeeMachines: RankingPage = {
     },
     {
       rank: 8,
-      name: "Dualit NewGen",
-      priceRange: "£150–£180",
+      name: "Smeg ECF01",
+      asin: "B01N5XYGJ3",
+      priceRange: "£350–£440",
       blurb:
-        "A colourful, compact pod-and-ground espresso machine that suits someone who wants a bit of design on the counter alongside the coffee.",
-      pros: ["Works with pods or ground coffee", "Compact", "Comes in lots of colours — easy to make feel like a personal gift"],
-      cons: ["Smaller water tank than rivals", "Milk frothing is manual, not automatic"],
+        "The design-first gift on this list — a 50s-retro manual espresso machine that comes in half a dozen pastel colours, for someone who wants their coffee machine to look as good as it brews.",
+      pros: ["Distinctive retro design in multiple colours", "Proper 15-bar manual espresso, not a pod gimmick", "Doubles as a kitchen centrepiece"],
+      cons: ["No built-in grinder", "Pricier than other manual machines here for what it does"],
     },
     {
       rank: 9,
       name: "Lavazza Jolie",
+      asin: "B086WX76FV",
       priceRange: "£40–£60",
       blurb:
         "A genuinely cheap, cheerful pod machine for a starter gift, or a second machine for a desk or a caravan.",
@@ -91,6 +100,7 @@ export const coffeeMachines: RankingPage = {
     {
       rank: 10,
       name: "KitchenAid Artisan Espresso Machine",
+      asin: "B0B1MBBHCJ",
       priceRange: "£500–£600",
       blurb:
         "For someone who already owns KitchenAid kitchen kit and wants the matching espresso machine — strong build quality with real manual control.",

@@ -1,5 +1,5 @@
 ---
-import { affiliateSearchUrl } from "../lib/affiliate";
+import { affiliateUrl } from "../lib/affiliate";
 import type { RankingPage } from "../data/types";
 
 interface Props {
@@ -45,7 +45,7 @@ const { page } = Astro.props;
             </div>
             <a
               class="buy-link"
-              href={affiliateSearchUrl(item.name)}
+              href={affiliateUrl(item)}
               target="_blank"
               rel="nofollow sponsored noopener"
             >

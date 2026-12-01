@@ -10,6 +10,7 @@ export const airFryers: RankingPage = {
     {
       rank: 1,
       name: "Ninja Foodi MAX Dual Zone AF400UK",
+      asin: "B09BZR9JFG",
       priceRange: "£150–£180",
       blurb:
         "The default recommendation across most UK review sites right now. Two independent baskets mean two different foods finishing at the same time, which is the single biggest everyday upgrade over a single-basket fryer.",
@@ -19,6 +20,7 @@ export const airFryers: RankingPage = {
     {
       rank: 2,
       name: "Philips NA555/09",
+      asin: "B0DQLM3KFX",
       priceRange: "£150–£200",
       blurb:
         "Named Air Fryer of the Year in a major 2026 UK awards round-up. Philips' fan and basket design is a big part of why its fryers consistently cook evenly without much shaking.",
@@ -28,6 +30,7 @@ export const airFryers: RankingPage = {
     {
       rank: 3,
       name: "Instant Vortex Plus Dual Drawer",
+      asin: "B09CLGK3G5",
       priceRange: "£90–£120",
       blurb:
         "The best-value dual-zone pick — most of what makes the Ninja dual-zone useful, at a noticeably lower price.",
@@ -37,6 +40,7 @@ export const airFryers: RankingPage = {
     {
       rank: 4,
       name: "Salter Crisp and Go",
+      asin: "B0GSSQGHDB",
       priceRange: "£30–£40",
       blurb:
         "The budget pick — a genuinely cheap single-serve fryer for a student, a small flat, or as a second fryer.",
@@ -46,6 +50,7 @@ export const airFryers: RankingPage = {
     {
       rank: 5,
       name: "Cuisinart Tri Zone 13.6L Air Fryer & Oven",
+      asin: "B0FKBZMVFR",
       priceRange: "£200–£250",
       blurb:
         "The large-capacity pick for a bigger household — effectively a compact oven with air-fry, bake and roast modes rather than a basket-only fryer.",
@@ -55,6 +60,7 @@ export const airFryers: RankingPage = {
     {
       rank: 6,
       name: "Tefal Easy Fry Pizza FW4018G0",
+      asin: "B0DLCG59Y7",
       priceRange: "£90–£110",
       blurb:
         "A genuinely different pick aimed squarely at pizza and flatbreads rather than all-round air-frying — a good gift for someone who already has a fryer and wants a specialist.",
@@ -64,6 +70,7 @@ export const airFryers: RankingPage = {
     {
       rank: 7,
       name: "Ninja Air Fryer Max AF160UK",
+      asin: "B07Y3KDL7R",
       priceRange: "£90–£110",
       blurb:
         "The classic single-basket Ninja for someone who doesn't need dual-zone cooking but wants the brand's build quality and basket design.",
@@ -73,6 +80,7 @@ export const airFryers: RankingPage = {
     {
       rank: 8,
       name: "Tower Vortx Dual Basket",
+      asin: "B09GBDY9D6",
       priceRange: "£60–£80",
       blurb:
         "A budget dual-basket option for someone who wants the two-zone convenience without paying Ninja or Instant prices.",
@@ -82,6 +90,7 @@ export const airFryers: RankingPage = {
     {
       rank: 9,
       name: "COSORI Lite 4L",
+      asin: "B09Z6X261D",
       priceRange: "£50–£70",
       blurb:
         "A simple, well-reviewed single-basket fryer that's an easy, low-risk gift for someone who's never owned one.",
@@ -91,6 +100,7 @@ export const airFryers: RankingPage = {
     {
       rank: 10,
       name: "Philips Essential Airfryer XL",
+      asin: "B08KQHCCDK",
       priceRange: "£110–£140",
       blurb:
         "A larger single-basket Philips for a household that wants Philips' even-cooking reputation but doesn't need dual zones.",

@@ -10,6 +10,7 @@ export const headphones: RankingPage = {
     {
       rank: 1,
       name: "Sony WH-1000XM6",
+      asin: "B0F77PMC1P",
       priceRange: "£350–£400",
       blurb:
         "The all-rounder flagship — class-leading noise cancellation, comfortable for long wear, and strong sound across genres. The safest best-overall gift on this list for someone who wants one pair that does everything.",
@@ -19,6 +20,7 @@ export const headphones: RankingPage = {
     {
       rank: 2,
       name: "Bose QuietComfort Ultra Headphones",
+      asin: "B0FDKR293G",
       priceRange: "£350–£400",
       blurb:
         "Sony's closest rival at the top end — slightly different comfort and sound signature, a genuinely good alternative for someone who's tried Sony before and wants a change.",
@@ -28,6 +30,7 @@ export const headphones: RankingPage = {
     {
       rank: 3,
       name: "Apple AirPods Pro 2",
+      asin: "B0BDJ37NF5",
       priceRange: "£200–£230",
       blurb:
         "The obvious gift for anyone already living in the Apple ecosystem — effortless pairing across iPhone, iPad and Mac, plus properly good noise cancellation for the size.",
@@ -37,6 +40,7 @@ export const headphones: RankingPage = {
     {
       rank: 4,
       name: "Sennheiser Momentum True Wireless 5",
+      asin: "B0HBGKNJ75",
       priceRange: "£250–£280",
       blurb:
         "The pick for a true audiophile who wants wireless earbuds without compromising on sound quality — Sennheiser's tuning is the headline feature here.",
@@ -46,6 +50,7 @@ export const headphones: RankingPage = {
     {
       rank: 5,
       name: "Marshall Milton ANC",
+      asin: "B0GLSPPZJ4",
       priceRange: "£150–£180",
       blurb:
         "The style pick — Marshall's classic look on an on-ear design, for someone who cares as much about how headphones look as how they sound.",
@@ -55,6 +60,7 @@ export const headphones: RankingPage = {
     {
       rank: 6,
       name: "Bowers & Wilkins Px8 S2",
+      asin: "B0FH5QDTBQ",
       priceRange: "£500+",
       blurb:
         "The sound-quality-first splurge gift for someone who already owns decent headphones and wants a genuine step up in audio fidelity, not just features.",
@@ -64,6 +70,7 @@ export const headphones: RankingPage = {
     {
       rank: 7,
       name: "Sony WH-CH720N",
+      asin: "B0BWSJSLJZ",
       priceRange: "£60–£80",
       blurb:
         "The mid-range sweet spot — a noticeable step up from entry-level cans without getting near flagship pricing, and still carries Sony's ANC know-how.",
@@ -73,6 +80,7 @@ export const headphones: RankingPage = {
     {
       rank: 8,
       name: "Soundcore Q20i",
+      asin: "B0C3R4QFPR",
       priceRange: "£30–£40",
       blurb:
         "The easy, low-risk stocking-filler gift — hybrid ANC and a genuinely long battery life at a price that doesn't need much thought.",
@@ -82,6 +90,7 @@ export const headphones: RankingPage = {
     {
       rank: 9,
       name: "Sony WF-C710N",
+      asin: "B0FDBHT588",
       priceRange: "£90–£110",
       blurb:
         "A compact in-ear pick for someone who finds over-ear headphones too bulky to carry around day to day.",
@@ -91,6 +100,7 @@ export const headphones: RankingPage = {
     {
       rank: 10,
       name: "Shokz OpenRun Pro 2",
+      asin: "B0DDCGKZBT",
       priceRange: "£150–£180",
       blurb:
         "The pick for a runner or gym-goer — open-ear bone conduction design that leaves the ear canal free, so they can still hear traffic and surroundings.",

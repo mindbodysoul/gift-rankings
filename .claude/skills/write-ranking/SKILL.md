@@ -44,18 +44,27 @@ as the template for tone, length, and structure before writing a new one.
    `RankingPage` from [`src/data/types.ts`](../../../src/data/types.ts).
    Copy the shape of an existing file exactly.
 
-6. **Create the page** at `src/pages/best-<category>-uk.astro` — copy
-   `best-headphones-uk.astro` and swap the import/variable for your new
-   data file. `RankingList.astro` and `BaseLayout.astro` need no changes;
-   affiliate links are generated automatically from the product name via
-   `affiliateSearchUrl()` in `src/lib/affiliate.ts` — never hand-build or
-   guess an Amazon product URL/ASIN yourself.
+6. **Look up each product's real ASIN** on amazon.co.uk (search
+   `"<product name>" site:amazon.co.uk`, extract the 10-character ASIN
+   from the `/dp/<ASIN>` URL) and set it as the item's `asin` field. Never
+   guess or invent an ASIN — if you can't confidently match the real
+   listing, leave `asin` unset; `affiliateUrl()` in `src/lib/affiliate.ts`
+   falls back to an Amazon search link automatically, which is safe, just
+   a worse click-through than a direct product link. A wrong ASIN sending
+   a reader to the wrong product is worse than no direct link at all. For
+   10 products, delegating the ASIN lookups to a research subagent (one
+   call covering the whole category) is faster than doing them one by one.
 
-7. **Add it to navigation**: a link in `src/layouts/BaseLayout.astro`'s
+7. **Create the page** at `src/pages/best-<category>-uk.astro` — copy
+   `best-headphones-uk.astro` and swap the import/variable for your new
+   data file. `RankingList.astro` and `BaseLayout.astro` need no changes —
+   the buy link is built automatically from each item via `affiliateUrl()`.
+
+8. **Add it to navigation**: a link in `src/layouts/BaseLayout.astro`'s
    `<nav>`, and an entry in the `guides` array in `src/pages/index.astro`
    so it gets a homepage card.
 
-8. **Verify**: run `npm run build` and fix any errors, then start the dev
+9. **Verify**: run `npm run build` and fix any errors, then start the dev
    server and visually check the new page (card on the homepage, nav link
    works, each item has a working "Check price on Amazon" link pointing at
    `amazon.co.uk` with the site's affiliate tag).
