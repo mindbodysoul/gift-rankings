@@ -35,6 +35,9 @@ function renderStars(rating: number): string {
       page.items.map((item) => (
         <li class="ranking-item">
           <div class="rank-badge">#{item.rank}</div>
+          {item.imageUrl && (
+            <img class="product-image" src={item.imageUrl} alt={item.name} loading="lazy" />
+          )}
           <div class="item-body">
             <div class="title-row">
               <h2>{item.name}</h2>
