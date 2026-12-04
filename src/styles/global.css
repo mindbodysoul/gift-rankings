@@ -5,6 +5,13 @@
   --accent: #b5542e;
   --border: #e4e0d8;
   --card-bg: #ffffff;
+  --amazon-orange: #ff9900;
+  --amazon-orange-dark: #e68a00;
+  --star: #e0a526;
+  --badge-bg: #fdf0e9;
+  --badge-text: #93421f;
+  --corroboration-bg: #eef7ef;
+  --corroboration-text: #276237;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
 }
 
@@ -80,6 +87,18 @@ main {
   font-size: 0.85rem;
 }
 
+.methodology {
+  display: block;
+  margin: 1.25rem 0 0;
+  padding: 0.9rem 1.1rem;
+  background: var(--corroboration-bg);
+  border: 1px solid #cfe6d3;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+
 .ranking-list {
   list-style: none;
   padding: 0;
@@ -109,9 +128,58 @@ main {
   font-weight: 700;
 }
 
+.title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 0.35rem;
+}
+
 .item-body h2 {
-  margin: 0 0 0.25rem;
+  margin: 0;
   font-size: 1.1rem;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+}
+
+.rating-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+
+.stars {
+  color: var(--star);
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+}
+
+.rating-number {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.corroboration {
+  display: inline-block;
+  background: var(--corroboration-bg);
+  color: var(--corroboration-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  margin: 0 0 0.75rem;
 }
 
 .item-body .price {
@@ -147,13 +215,19 @@ main {
 
 .buy-link {
   display: inline-block;
-  background: var(--accent);
-  color: white;
+  background: var(--amazon-orange);
+  color: #111;
   text-decoration: none;
-  padding: 0.5rem 1rem;
+  padding: 0.6rem 1.1rem;
   border-radius: 6px;
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: 700;
+  border: 1px solid #a66300;
+  transition: background 0.15s ease;
+}
+
+.buy-link:hover {
+  background: var(--amazon-orange-dark);
 }
 
 .home-cards {

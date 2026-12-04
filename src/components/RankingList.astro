@@ -7,6 +7,12 @@ interface Props {
 }
 
 const { page } = Astro.props;
+
+function renderStars(rating: number): string {
+  const full = Math.round(rating);
+  const empty = 5 - full;
+  return "★".repeat(full) + "☆".repeat(empty);
+}
 ---
 
 <article class="ranking-page">
@@ -16,15 +22,35 @@ const { page } = Astro.props;
     <p class="updated">Updated {page.updated}</p>
   </header>
 
+  <aside class="methodology">
+    <strong>How we rank:</strong> we start from established UK review sites and buying guides,
+    verify every product is real and currently sold by checking its actual Amazon listing (no
+    invented ASINs), and cross-reference independent 2026 video reviews where that research has
+    been done — products multiple independent sources agree on get flagged below. Star ratings
+    are our editorial confidence score, not a lab-measured benchmark.
+  </aside>
+
   <ol class="ranking-list">
     {
       page.items.map((item) => (
         <li class="ranking-item">
           <div class="rank-badge">#{item.rank}</div>
           <div class="item-body">
-            <h2>{item.name}</h2>
+            <div class="title-row">
+              <h2>{item.name}</h2>
+              {item.badge && <span class="badge">{item.badge}</span>}
+            </div>
+            <div class="rating-row">
+              <span class="stars" aria-label={`${item.rating} out of 5`}>
+                {renderStars(item.rating)}
+              </span>
+              <span class="rating-number">{item.rating.toFixed(1)}/5</span>
+            </div>
             <p class="price">{item.priceRange}</p>
             <p class="blurb">{item.blurb}</p>
+            {item.corroboration && (
+              <p class="corroboration">✓ {item.corroboration}</p>
+            )}
             <div class="pros-cons">
               <div class="pros">
                 <h3>Pros</h3>

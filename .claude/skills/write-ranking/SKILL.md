@@ -42,7 +42,15 @@ as the template for tone, length, and structure before writing a new one.
 
 5. **Create the data file** at `src/data/<category>.ts`, typed as
    `RankingPage` from [`src/data/types.ts`](../../../src/data/types.ts).
-   Copy the shape of an existing file exactly.
+   Copy the shape of an existing file exactly, including a `badge` (short
+   category label like "Best Overall", "Best Value", "Best for Beginners" —
+   one per item, not repeated) and a `rating` (0-5 in 0.5 steps). The rating
+   is an editorial confidence score, not a measured benchmark — say so (the
+   "How we rank" note in `RankingList.astro` already covers this site-wide,
+   don't repeat it per item). Leave `corroboration` unset unless the
+   youtube-research pipeline below has actually found cross-video agreement
+   for that specific item — never write a corroboration claim you haven't
+   verified against real stored data.
 
 6. **Look up each product's real ASIN** on amazon.co.uk (search
    `"<product name>" site:amazon.co.uk`, extract the 10-character ASIN
@@ -68,3 +76,17 @@ as the template for tone, length, and structure before writing a new one.
    server and visually check the new page (card on the homepage, nav link
    works, each item has a working "Check price on Amazon" link pointing at
    `amazon.co.uk` with the site's affiliate tag).
+
+## Cross-referencing with YouTube (optional, improves confidence over time)
+
+`scripts/youtube_research.py <category> "<search query>"` searches YouTube
+via yt-dlp (no API key needed) and accumulates video metadata + transcripts
+into `data/youtube-research/<category>.json`, never overwriting past runs.
+After reading a video's `transcriptText` and recording what it actually
+ranked in its `extractedRanking` field, `scripts/youtube_insights.py
+<category>` tallies which products multiple independent videos/channels
+agree on. Only promote that into a `corroboration` string on the matching
+item in `src/data/<category>.ts` once there's real stored data behind it —
+and check the product is actually sold in the UK (a glowing US review
+video means nothing if the exact product isn't on amazon.co.uk) before
+adding or swapping anything into the list on the strength of it.
