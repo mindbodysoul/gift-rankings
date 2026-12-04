@@ -59,16 +59,31 @@ to expand the approach without checking the rights question first.
 
 ## What Phase A changes vs. what it preserves
 
-**Preserved**: all 3 live guide URLs, the GitHub Pages deployment, all 30
-verified ASINs/affiliate links, the overall "Top 10" card format.
+**Correction, post-dated**: after this doc was first drafted, the user
+clarified that the second master brief is an *incremental* roadmap, not a
+reset — where it conflicts with a decision already explicitly agreed, the
+earlier agreed decision stands. Two items below were briefly reversed and then
+restored accordingly: the URL restructure to `/reviews/` stayed (not
+"preserve the flat URLs" as brief 2 initially suggested), and the 0–5 star
+rating stayed (improved — see the "How we rank" methodology copy explaining
+why rank order and star rating can diverge on purpose — rather than removed).
+Standard git workflow (commit/push directly to `main`) also continues, rather
+than the branch-and-approval-gate process brief 2 asked for.
 
-**Changed**: two-tier header (white logo/search strip + blue nav strip), a
-lightweight build-time search index, the Product/GuideEntry data split, removal
-of the 0–5 star rating display (replaced with a plain evidence-status line),
-rank-#1 featured card styling, a genuine last-reviewed date, a more prominent
-affiliate disclosure, the logo's ribbon colour (white → yellow, per the newer
-brief's explicit spec), baseline technical SEO (sitemap/robots/canonical/OG/
-structured data), and `/about` + `/methodology` pages.
+**Preserved**: all 30 verified ASINs/affiliate links, the overall "Top 10"
+card format and star ratings, direct-to-`main` git workflow.
 
-All of this work happens on the `phase-a-foundation` branch and will not be
-merged to `main` or deployed without the user's explicit review and go-ahead.
+**Changed**: URLs moved to `/reviews/<slug>` with redirects from the old flat
+paths (real 301-equivalent server redirects aren't possible on GitHub Pages —
+Astro's static `redirects` compile to a meta-refresh page instead; documented
+as a known limitation, not an oversight); two-tier header (white logo/search
+strip + blue nav strip) with a lightweight build-time search index; the
+Product/GuideEntry data split (`src/data/products/` + `src/data/guides/`);
+rank-#1 featured card styling; a genuine last-reviewed date; a more prominent
+affiliate disclosure above the methodology box; the logo's ribbon colour
+(white → yellow, per the newer brief's explicit spec — see STYLE_GUIDE.md for
+why this is a narrow, documented exception to "yellow is for CTAs only");
+simple client-side sort presets (Best Overall/Value/Highest Rated) and a basic
+2–3 item compare table; baseline technical SEO (sitemap/robots/canonical/OG/
+Article+BreadcrumbList+ItemList structured data — deliberately no
+Product/Review/AggregateRating anywhere); `/about` + `/methodology` pages.

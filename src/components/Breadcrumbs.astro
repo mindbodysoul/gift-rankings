@@ -1,0 +1,34 @@
+---
+interface Crumb {
+  label: string;
+  href?: string; // relative to BASE_URL, no leading slash. Omit for the current page.
+}
+interface Props {
+  items: Crumb[];
+}
+const { items } = Astro.props;
+const base = import.meta.env.BASE_URL;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: items.map((item, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: item.label,
+    ...(item.href ? { item: new URL(`${base}${item.href}`, Astro.site).toString() } : {}),
+  })),
+};
+---
+
+<nav aria-label="breadcrumb" class="breadcrumbs">
+  {
+    items.map((item, i) => (
+      <>
+        {i > 0 && <span class="sep">›</span>}
+        {item.href ? <a href={`${base}${item.href}`}>{item.label}</a> : <span aria-current="page">{item.label}</span>}
+      </>
+    ))
+  }
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

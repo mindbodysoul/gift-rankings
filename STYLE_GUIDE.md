@@ -51,6 +51,11 @@ headings.
 
 ## Ratings
 
+The logo mark is one narrow, explicitly-specified exception: it uses a yellow
+ribbon on the blue gift box, per a direct brand-asset instruction. UI elements
+(badges, star ratings) stay blue — this exception doesn't extend to any of
+them.
+
 A 0–5 star editorial confidence rating, rendered in primary blue (not
 yellow — yellow is reserved for CTAs). This is **not** a lab-measured
 score; the "How we rank" note on every page says so explicitly and must

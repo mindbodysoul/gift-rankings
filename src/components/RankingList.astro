@@ -1,39 +1,89 @@
 ---
 import { affiliateUrl } from "../lib/affiliate";
-import type { RankingPage } from "../data/types";
+import type { RankingPage, ResolvedGiftItem } from "../data/types";
+import Breadcrumbs from "./Breadcrumbs.astro";
 
 interface Props {
   page: RankingPage;
+  items: ResolvedGiftItem[];
 }
 
-const { page } = Astro.props;
+const { page, items } = Astro.props;
+const base = import.meta.env.BASE_URL;
 
 function renderStars(rating: number): string {
   const full = Math.round(rating);
   const empty = 5 - full;
   return "★".repeat(full) + "☆".repeat(empty);
 }
+
+const articleJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: page.title,
+  description: page.description,
+  datePublished: page.updatedISO,
+  dateModified: page.updatedISO,
+};
+
+// Deliberately bare: position/name/url only. No nested Product/offers/
+// aggregateRating — this site never claims a real customer-rating or
+// lab-tested score in structured data.
+const itemListJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  itemListElement: items.map((item) => ({
+    "@type": "ListItem",
+    position: item.rank,
+    name: item.name,
+    url: new URL(`${base}reviews/${page.slug}#${item.id}`, Astro.site).toString(),
+  })),
+};
 ---
 
 <article class="ranking-page">
+  <Breadcrumbs items={[{ label: "Home", href: "" }, { label: "Reviews" }, { label: page.title }]} />
+
   <header class="ranking-header">
     <h1>{page.title}</h1>
     <p class="description">{page.description}</p>
-    <p class="updated">Updated {page.updated}</p>
+    <p class="updated">Last reviewed: {page.updatedISO}</p>
   </header>
+
+  <p class="disclosure-banner">
+    This guide contains affiliate links. We may earn a commission on purchases made
+    through them, at no extra cost to you.
+  </p>
 
   <aside class="methodology">
     <strong>How we rank:</strong> we start from established UK review sites and buying guides,
     verify every product is real and currently sold by checking its actual Amazon listing (no
     invented ASINs), and cross-reference independent 2026 video reviews where that research has
-    been done — products multiple independent sources agree on get flagged below. Star ratings
-    are our editorial confidence score, not a lab-measured benchmark.
+    been done — products multiple independent sources agree on get flagged below. Rank order
+    reflects overall fit for most buyers; the star rating is a separate, standalone editorial
+    quality score for that specific product on its own terms. A niche or premium pick can
+    out-score the top overall recommendation without unseating it — the two numbers are
+    answering different questions on purpose, not disagreeing with each other. Stars are our
+    editorial confidence, not a lab-measured benchmark or a customer rating.
   </aside>
+
+  <div class="ranking-controls" role="group" aria-label="Sort recommendations">
+    <span class="preset-label">Sort:</span>
+    <button type="button" class="preset-button" data-preset="overall" aria-pressed="true">Best Overall</button>
+    <button type="button" class="preset-button" data-preset="value">Best Value</button>
+    <button type="button" class="preset-button" data-preset="rated">Highest Rated</button>
+  </div>
 
   <ol class="ranking-list">
     {
-      page.items.map((item) => (
-        <li class="ranking-item">
+      items.map((item) => (
+        <li
+          class={`ranking-item ${item.rank === 1 ? "ranking-item--featured" : ""}`}
+          id={item.id}
+          data-rank={item.rank}
+          data-rating={item.rating}
+          data-price-min={parseInt(item.priceRange.match(/\d+/)?.[0] ?? "0", 10)}
+        >
           <div class="rank-badge">#{item.rank}</div>
           {item.imageUrl && (
             <img class="product-image" src={item.imageUrl} alt={item.name} loading="lazy" />
@@ -51,38 +101,126 @@ function renderStars(rating: number): string {
             </div>
             <p class="price">{item.priceRange}</p>
             <p class="blurb">{item.blurb}</p>
-            {item.corroboration && (
-              <p class="corroboration">✓ {item.corroboration}</p>
-            )}
-            <div class="pros-cons">
-              <div class="pros">
-                <h3>Pros</h3>
-                <ul>
-                  {item.pros.map((pro) => (
-                    <li>{pro}</li>
-                  ))}
-                </ul>
+            {item.corroboration && <p class="corroboration">✓ {item.corroboration}</p>}
+            <details class="evidence-details">
+              <summary>Evidence and reasoning</summary>
+              <div class="pros-cons">
+                <div class="pros">
+                  <h3>Pros</h3>
+                  <ul>
+                    {item.pros.map((pro) => (
+                      <li>{pro}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div class="cons">
+                  <h3>Cons</h3>
+                  <ul>
+                    {item.cons.map((con) => (
+                      <li>{con}</li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-              <div class="cons">
-                <h3>Cons</h3>
-                <ul>
-                  {item.cons.map((con) => (
-                    <li>{con}</li>
-                  ))}
-                </ul>
-              </div>
+            </details>
+            <label class="compare-checkbox">
+              <input type="checkbox" class="compare-select" data-name={item.name} data-price={item.priceRange} data-rating={item.rating} />
+              Add to compare
+            </label>
+            <div>
+              <a
+                class="buy-link"
+                href={affiliateUrl(item)}
+                target="_blank"
+                rel="nofollow sponsored noopener"
+              >
+                Check price on Amazon ›
+              </a>
             </div>
-            <a
-              class="buy-link"
-              href={affiliateUrl(item)}
-              target="_blank"
-              rel="nofollow sponsored noopener"
-            >
-              Check price on Amazon →
-            </a>
           </div>
         </li>
       ))
     }
   </ol>
+
+  <div class="compare-bar" hidden>
+    <span class="compare-count"></span>
+    <button type="button" class="compare-show">Compare</button>
+  </div>
+  <div class="compare-table-wrap" hidden></div>
 </article>
+
+<script type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />
+<script type="application/ld+json" set:html={JSON.stringify(itemListJsonLd)} />
+
+<script>
+  const list = document.querySelector<HTMLOListElement>(".ranking-list");
+  const presetButtons = document.querySelectorAll<HTMLButtonElement>(".preset-button");
+
+  presetButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      presetButtons.forEach((b) => b.setAttribute("aria-pressed", "false"));
+      btn.setAttribute("aria-pressed", "true");
+      const preset = btn.getAttribute("data-preset");
+      if (!list) return;
+      const items = Array.from(list.querySelectorAll<HTMLElement>(".ranking-item"));
+      let sorted;
+      if (preset === "value") {
+        sorted = items.sort((a, b) => Number(a.dataset.priceMin) - Number(b.dataset.priceMin));
+      } else if (preset === "rated") {
+        sorted = items.sort((a, b) => Number(b.dataset.rating) - Number(a.dataset.rating));
+      } else {
+        sorted = items.sort((a, b) => Number(a.dataset.rank) - Number(b.dataset.rank));
+      }
+      sorted.forEach((el) => list.appendChild(el));
+    });
+  });
+
+  const compareBar = document.querySelector<HTMLElement>(".compare-bar");
+  const compareCount = document.querySelector<HTMLElement>(".compare-count");
+  const compareShow = document.querySelector<HTMLButtonElement>(".compare-show");
+  const compareWrap = document.querySelector<HTMLElement>(".compare-table-wrap");
+  const checkboxes = document.querySelectorAll<HTMLInputElement>(".compare-select");
+
+  function updateCompareBar() {
+    const checked = Array.from(checkboxes).filter((c) => c.checked);
+    if (!compareBar || !compareCount || !compareWrap) return;
+    if (checked.length >= 2) {
+      compareBar.hidden = false;
+      compareCount.textContent = `${checked.length} selected for comparison`;
+    } else {
+      compareBar.hidden = true;
+      compareWrap.hidden = true;
+    }
+  }
+
+  checkboxes.forEach((cb) => {
+    cb.addEventListener("change", () => {
+      const checked = Array.from(checkboxes).filter((c) => c.checked);
+      if (checked.length > 3) {
+        cb.checked = false;
+        return;
+      }
+      updateCompareBar();
+    });
+  });
+
+  compareShow?.addEventListener("click", () => {
+    if (!compareWrap) return;
+    const checked = Array.from(checkboxes).filter((c) => c.checked);
+    const rows = checked
+      .map(
+        (c) =>
+          `<tr><th scope="row">${c.dataset.name}</th><td>${c.dataset.price}</td><td>${c.dataset.rating}/5</td></tr>`
+      )
+      .join("");
+    compareWrap.innerHTML = `
+      <table class="compare-table">
+        <thead><tr><th>Product</th><th>Price</th><th>Rating</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    `;
+    compareWrap.hidden = false;
+    compareWrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+</script>

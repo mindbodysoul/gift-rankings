@@ -1,31 +1,46 @@
-export interface GiftItem {
-  rank: number;
+export interface Product {
+  id: string; // stable slug, e.g. "delonghi-magnifica-start" — not the ASIN
   name: string;
-  priceRange: string;
-  blurb: string;
-  pros: string[];
-  cons: string[];
   // Amazon ASIN for the specific product listing, when a verified one is known.
   // Falls back to an Amazon search link when omitted — see affiliateUrl() in lib/affiliate.ts.
   asin?: string;
+  // Real product photo URL, sourced legitimately (Amazon Associates SiteStripe
+  // or the Product Advertising API once eligible). Never scraped from elsewhere.
+  // Omit rather than fake a placeholder.
+  imageUrl?: string;
+  priceRange: string;
+}
+
+export interface GuideEntry {
+  productId: string; // references a Product in the matching src/data/products/*.ts catalog
+  rank: number;
   // Short category label, e.g. "Best Overall", "Best Value", "Design Pick".
   badge?: string;
-  // Editorial confidence rating, 0-5 in 0.5 steps. Not a measured benchmark —
-  // see the "How we rank" note rendered on every page for what this does and doesn't mean.
+  // Editorial confidence rating, 0-5 in 0.5 steps. Stays per-guide, not on the
+  // shared Product, since the same product can be framed/rated differently
+  // across articles. NOT a lab-measured benchmark or customer rating — see the
+  // "How we rank" note rendered on every page, which explains rank order and
+  // star rating can diverge on purpose (rank weighs overall fit for most
+  // buyers; the star is a standalone quality score for the product on its own
+  // terms) rather than treating that as an inconsistency.
   rating: number;
+  blurb: string;
+  pros: string[];
+  cons: string[];
   // Set ONLY when genuinely backed by data/youtube-research/ cross-referencing —
   // e.g. "Confirmed across 2 independent 2026 reviews". Never invent this.
   corroboration?: string;
-  // Real product photo URL, sourced legitimately (Amazon Associates SiteStripe
-  // or the Product Advertising API once eligible — see STYLE_GUIDE.md). Never
-  // scraped from elsewhere. Omit rather than fake a placeholder.
-  imageUrl?: string;
 }
+
+// A GuideEntry merged with its resolved Product — what the page actually renders.
+export type ResolvedGiftItem = Product & GuideEntry;
 
 export interface RankingPage {
   title: string;
   slug: string;
   description: string;
-  updated: string;
-  items: GiftItem[];
+  updated: string; // human-readable, e.g. "December 2026" — display only
+  updatedISO: string; // e.g. "2026-12-04" — the date this guide's data was actually last checked
+  status: "draft" | "published";
+  entries: GuideEntry[];
 }

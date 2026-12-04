@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import RankingList from "../../components/RankingList.astro";
+import { airFryers } from "../../data/guides/air-fryers";
+import { airFryerProducts } from "../../data/products/air-fryers";
+import { resolveGuide } from "../../lib/resolveGuide";
+
+const items = resolveGuide(airFryers, airFryerProducts);
+---
+
+<BaseLayout
+  title={airFryers.title}
+  description={airFryers.description}
+  noindex={airFryers.status !== "published"}
+>
+  <RankingList page={airFryers} items={items} />
+</BaseLayout>

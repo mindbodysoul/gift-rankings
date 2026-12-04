@@ -1,10 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { coffeeMachines } from "../data/coffee-machines";
-import { airFryers } from "../data/air-fryers";
-import { headphones } from "../data/headphones";
+import { publishedGuides } from "../data/guides";
 
-const guides = [coffeeMachines, airFryers, headphones];
 const base = import.meta.env.BASE_URL;
 ---
 
@@ -19,8 +16,8 @@ const base = import.meta.env.BASE_URL;
 
   <div class="home-cards">
     {
-      guides.map((guide) => (
-        <a class="home-card" href={`${base}${guide.slug}`}>
+      publishedGuides.map((guide) => (
+        <a class="home-card" href={`${base}reviews/${guide.slug}`}>
           <h2>{guide.title}</h2>
           <p>{guide.description}</p>
         </a>

@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import RankingList from "../../components/RankingList.astro";
+import { coffeeMachines } from "../../data/guides/coffee-machines";
+import { coffeeMachineProducts } from "../../data/products/coffee-machines";
+import { resolveGuide } from "../../lib/resolveGuide";
+
+const items = resolveGuide(coffeeMachines, coffeeMachineProducts);
+---
+
+<BaseLayout
+  title={coffeeMachines.title}
+  description={coffeeMachines.description}
+  noindex={coffeeMachines.status !== "published"}
+>
+  <RankingList page={coffeeMachines} items={items} />
+</BaseLayout>

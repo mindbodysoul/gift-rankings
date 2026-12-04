@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="About" description="About Gift Rankings.">
+  <h1>About Gift Rankings</h1>
+  <p>
+    Gift Rankings is a small, independent UK gift-guide site. We publish Top 10
+    buying guides for gift-worthy products — currently coffee machines, air
+    fryers, and headphones, with more categories planned — and link to the
+    specific products on Amazon UK.
+  </p>
+  <p>
+    We're a new site, run by one person, not a large editorial team with an
+    independent testing lab. See our <a href={`${base}methodology`}>methodology
+    page</a> for exactly what that means for how products are chosen.
+  </p>
+  <p>
+    As an Amazon Associate, this site earns from qualifying purchases made
+    through the links on our guides.
+  </p>
+</BaseLayout>

@@ -1,0 +1,62 @@
+---
+const base = import.meta.env.BASE_URL;
+---
+
+<div class="site-search">
+  <input
+    type="search"
+    class="site-search-input"
+    placeholder="Search guides and products…"
+    aria-label="Search guides and products"
+    autocomplete="off"
+  />
+  <ul class="site-search-results" hidden></ul>
+</div>
+
+<script define:vars={{ base }}>
+  const input = document.querySelector(".site-search-input");
+  const results = document.querySelector(".site-search-results");
+  let index = null;
+
+  async function loadIndex() {
+    if (index) return index;
+    const res = await fetch(`${base}search-index.json`);
+    index = await res.json();
+    return index;
+  }
+
+  function render(matches) {
+    results.innerHTML = "";
+    if (matches.length === 0) {
+      results.hidden = true;
+      return;
+    }
+    for (const m of matches.slice(0, 8)) {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = `${base}${m.href}`;
+      a.textContent = m.context ? `${m.label} — ${m.context}` : m.label;
+      li.appendChild(a);
+      results.appendChild(li);
+    }
+    results.hidden = false;
+  }
+
+  input?.addEventListener("input", async () => {
+    const query = input.value.trim().toLowerCase();
+    if (query.length < 2) {
+      results.hidden = true;
+      return;
+    }
+    const data = await loadIndex();
+    const matches = data.filter((entry) => entry.label.toLowerCase().includes(query));
+    render(matches);
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!(e.target instanceof Node)) return;
+    if (!document.querySelector(".site-search")?.contains(e.target)) {
+      results.hidden = true;
+    }
+  });
+</script>

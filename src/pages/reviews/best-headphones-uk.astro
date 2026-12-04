@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import RankingList from "../../components/RankingList.astro";
+import { headphones } from "../../data/guides/headphones";
+import { headphoneProducts } from "../../data/products/headphones";
+import { resolveGuide } from "../../lib/resolveGuide";
+
+const items = resolveGuide(headphones, headphoneProducts);
+---
+
+<BaseLayout
+  title={headphones.title}
+  description={headphones.description}
+  noindex={headphones.status !== "published"}
+>
+  <RankingList page={headphones} items={items} />
+</BaseLayout>
