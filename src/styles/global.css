@@ -55,10 +55,18 @@ a {
 }
 
 .site-header .logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   font-weight: 700;
   font-size: 1.2rem;
   text-decoration: none;
   color: #ffffff;
+}
+
+.logo-mark {
+  flex-shrink: 0;
+  display: block;
 }
 
 .site-header nav a {
