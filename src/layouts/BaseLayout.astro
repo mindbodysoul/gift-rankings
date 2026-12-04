@@ -1,6 +1,5 @@
 ---
 import "../styles/global.css";
-import LogoMark from "../components/LogoMark.astro";
 import SiteSearch from "../components/SiteSearch.astro";
 import { primaryNav } from "../config/navigation";
 
@@ -28,7 +27,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
-    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="icon" type="image/png" href={`${base}favicon.png`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -40,8 +39,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <div class="site-header-top">
       <div class="site-header-inner">
         <a class="logo" href={base}>
-          <LogoMark size={30} />
-          <span>Gift Rankings</span>
+          <img src={`${base}logo.png`} alt="Gift Rankings" class="logo-image" />
         </a>
         <SiteSearch />
       </div>

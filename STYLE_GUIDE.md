@@ -34,6 +34,12 @@ use secondary text grey, not red, since red isn't in the palette.
 bold and conventional — editorial, not stylised. No light/thin weights for
 headings.
 
+One deliberate exception: the header logo (`public/logo.png`, with
+`public/favicon.png` cropped from the same source) is a supplied image asset
+— a gift box with a yellow bow and a serif "Gift Rankings" wordmark baked in
+— used verbatim via `<img>`, not recreated in CSS/SVG. Nothing else on the
+site uses a serif face; this is scoped to the one supplied logo file.
+
 ## Layout rules
 
 - Pure white backgrounds only — no pastel tints, no off-white cards.
@@ -51,10 +57,10 @@ headings.
 
 ## Ratings
 
-The logo mark is one narrow, explicitly-specified exception: it uses a yellow
-ribbon on the blue gift box, per a direct brand-asset instruction. UI elements
-(badges, star ratings) stay blue — this exception doesn't extend to any of
-them.
+The supplied logo asset (see Typography) uses a yellow ribbon on its gift-box
+icon — the one deliberate exception to "yellow is for CTAs only," since it's a
+fixed brand asset, not a UI element. Badges and star ratings elsewhere on the
+site stay blue; this exception doesn't extend to any of them.
 
 A 0–5 star editorial confidence rating, rendered in primary blue (not
 yellow — yellow is reserved for CTAs). This is **not** a lab-measured
