@@ -1,0 +1,68 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+# "Published" guides show on the live site; "draft" ones are excluded from the
+# homepage, the sitemap, and get a noindex tag. See docs/AUDIT.md / STYLE_GUIDE.md.
+collections:
+  - name: "guides"
+    label: "Guides (the actual Top 10 pages)"
+    files:
+      - name: "coffee_machines_guide"
+        label: "Top 10 Coffee Machines — guide"
+        file: "src/content/guides/coffee-machines.json"
+        fields: &guide_fields
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "URL slug", name: "slug", widget: "string", hint: "Changing this changes the page's URL — don't do this without good reason." }
+          - { label: "Description", name: "description", widget: "text" }
+          - { label: "Updated (human-readable)", name: "updated", widget: "string", hint: "e.g. December 2026" }
+          - { label: "Updated (ISO date)", name: "updatedISO", widget: "string", hint: "e.g. 2026-12-08 — must be a real date you checked the data" }
+          - { label: "Status", name: "status", widget: "select", options: ["draft", "published"] }
+          - label: "Ranked entries"
+            name: "entries"
+            widget: "list"
+            fields:
+              - { label: "Product ID", name: "productId", widget: "string", hint: "Must exactly match an ID in the matching Products file" }
+              - { label: "Rank (1-10)", name: "rank", widget: "number", value_type: "int" }
+              - { label: "Badge", name: "badge", widget: "string", required: false, hint: "e.g. Best Overall, Best Value" }
+              - { label: "Rating (0-5)", name: "rating", widget: "number", value_type: "float" }
+              - { label: "Blurb", name: "blurb", widget: "text" }
+              - { label: "Pros", name: "pros", widget: "list" }
+              - { label: "Cons", name: "cons", widget: "list" }
+              - { label: "Corroboration note", name: "corroboration", widget: "string", required: false, hint: "ONLY set this if backed by real data/youtube-research/ findings. Never invent it." }
+      - name: "air_fryers_guide"
+        label: "Top 10 Air Fryers — guide"
+        file: "src/content/guides/air-fryers.json"
+        fields: *guide_fields
+      - name: "headphones_guide"
+        label: "Top 10 Headphones — guide"
+        file: "src/content/guides/headphones.json"
+        fields: *guide_fields
+
+  - name: "products"
+    label: "Product catalogue (shared across guides)"
+    files:
+      - name: "coffee_machines_products"
+        label: "Coffee Machines — products"
+        file: "src/content/products/coffee-machines.json"
+        fields: &product_fields
+          - label: "Products"
+            name: "products"
+            widget: "list"
+            fields:
+              - { label: "ID (slug)", name: "id", widget: "string", hint: "Stable slug, e.g. delonghi-magnifica-start — referenced by productId in guides. Don't change once a guide uses it." }
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Amazon ASIN", name: "asin", widget: "string", required: false, hint: "Only set if manually verified against a real amazon.co.uk listing. Never guess." }
+              - { label: "Image URL", name: "imageUrl", widget: "string", required: false, hint: "A real product photo URL (e.g. from Amazon Associates SiteStripe). Leave blank rather than fake one." }
+              - { label: "Price range", name: "priceRange", widget: "string", hint: "e.g. £300–£350" }
+      - name: "air_fryers_products"
+        label: "Air Fryers — products"
+        file: "src/content/products/air-fryers.json"
+        fields: *product_fields
+      - name: "headphones_products"
+        label: "Headphones — products"
+        file: "src/content/products/headphones.json"
+        fields: *product_fields

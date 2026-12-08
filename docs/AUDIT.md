@@ -13,10 +13,14 @@
 
 ## Content
 
-3 live guides, each a hand-written `.ts` data file under `src/data/`:
-`coffee-machines.ts` (10 items), `air-fryers.ts` (10 items), `headphones.ts`
-(10 items). Each item is currently a single inline object (no shared product
-catalog — see Phase A item 5 for the planned split).
+3 live guides. Source of truth is JSON under `src/content/` — `products/
+<category>.json` (shared catalogue: id/name/asin/imageUrl/priceRange) and
+`guides/<category>.json` (the page: title/slug/description/dates/status plus
+ranked `entries` referencing products by id). A thin typed `.ts` wrapper per
+file under `src/data/products/` and `src/data/guides/` is what the rest of
+the app actually imports. JSON was chosen specifically so the data is
+editable both by hand and via the Decap CMS admin at `/admin` (see below) —
+Decap can't sensibly edit arbitrary TypeScript.
 
 ## Affiliate links
 
@@ -87,3 +91,52 @@ simple client-side sort presets (Best Overall/Value/Highest Rated) and a basic
 2–3 item compare table; baseline technical SEO (sitemap/robots/canonical/OG/
 Article+BreadcrumbList+ItemList structured data — deliberately no
 Product/Review/AggregateRating anywhere); `/about` + `/methodology` pages.
+
+## Content-editing CMS, comments, video (added 2026-12-08)
+
+The data layer moved from `.ts` object literals to JSON (see "Content" above)
+specifically to support this.
+
+**Decap CMS** (`public/admin/`): a git-backed admin UI so content can be
+edited by anyone with access, not just by editing code. Backend is
+`git-gateway`, which needs **Netlify Identity + Git Gateway** — GitHub Pages
+has no equivalent, so this repo now also deploys to **Netlify**
+(`netlify.toml`), used *only* to power `/admin` login. The real production
+site stays on GitHub Pages at the same URL as always — `astro.config.mjs`
+detects which host is building (`process.env.NETLIFY`) and switches `base`/
+`site`/`redirects` accordingly, so the two deployments don't collide.
+
+**Pending — needs the account owner, not something I can do via API**:
+1. Create a free Netlify site pointed at this GitHub repo (same repo, new
+   deploy target — build command `npm run build`, publish dir `dist`,
+   already set in `netlify.toml`).
+2. In that Netlify site's dashboard: Site configuration → Identity → Enable,
+   then Services → Git Gateway → Enable.
+3. Invite yourself as a user under Identity, accept the invite email.
+4. Visit `<netlify-site>.netlify.app/admin` and log in — the config at
+   `public/admin/config.yml` already maps all 6 content files (3 products +
+   3 guides) to a form UI.
+
+**Giscus comments** (`src/components/Comments.astro`, used in
+`RankingList.astro`): free, backed by GitHub Discussions on this repo, no
+ads, no tracking. Currently **inert** (`GISCUS_REPO_ID`/`GISCUS_CATEGORY_ID`
+are placeholders) until:
+1. Enable Discussions: repo Settings → General → Features → Discussions.
+2. Install the Giscus app: github.com/apps/giscus → configure → select this
+   repo.
+3. Visit giscus.app, pick this repo, pick a Discussion category (e.g.
+   "Comments"), copy the generated `data-repo-id`/`data-category-id` values
+   and give them to Claude to drop into `Comments.astro`.
+
+**YouTube embeds** (`src/components/YouTubeEmbed.astro`): ready to use in any
+guide — `<YouTubeEmbed videoId="..." title="..." />` — via
+`youtube-nocookie.com` (no tracking cookies until the viewer presses play).
+No setup needed, works today.
+
+**Ads / "AI search" optimisation**: not started. Ad networks beyond Google
+AdSense (Mediavine, Ezoic, etc.) require meaningful existing traffic
+(typically 10k+ monthly sessions) before they'll even accept an application —
+this isn't a tooling gap, it's a real eligibility threshold. AdSense has a
+lower bar and can be applied for whenever the user wants (their own Google
+account). "AI search"/generative-engine-optimisation work (FAQ schema, more
+citation-friendly content structure) is a content task, not yet scoped.

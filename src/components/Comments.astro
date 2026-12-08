@@ -1,0 +1,40 @@
+---
+// Giscus comments, backed by GitHub Discussions on this repo — free, no ads,
+// no tracking. The IDs below are NOT secrets (they're meant to be public,
+// Giscus's own docs embed them in client-side HTML), but they only exist
+// once Discussions + the Giscus app are set up — see docs/AUDIT.md.
+//
+// TODO once set up: replace these four placeholders with the real values
+// from https://giscus.app (pick repo "mindbodysoul/gift-rankings", category
+// "Comments" or similar, mapping "pathname").
+const GISCUS_REPO = "mindbodysoul/gift-rankings";
+const GISCUS_REPO_ID = "REPLACE_ME";
+const GISCUS_CATEGORY = "Comments";
+const GISCUS_CATEGORY_ID = "REPLACE_ME";
+
+const isConfigured = GISCUS_REPO_ID !== "REPLACE_ME" && GISCUS_CATEGORY_ID !== "REPLACE_ME";
+---
+
+{
+  isConfigured && (
+    <section class="comments-section">
+      <h2>Comments</h2>
+      <script
+        src="https://giscus.app/client.js"
+        data-repo={GISCUS_REPO}
+        data-repo-id={GISCUS_REPO_ID}
+        data-category={GISCUS_CATEGORY}
+        data-category-id={GISCUS_CATEGORY_ID}
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="light"
+        data-lang="en"
+        crossorigin="anonymous"
+        async
+      ></script>
+    </section>
+  )
+}

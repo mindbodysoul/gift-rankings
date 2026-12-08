@@ -12,6 +12,9 @@ interface Props {
 const { title, description = "Gift rankings and buying guides.", noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+// Only true on the Netlify-deployed copy (used for the /admin CMS), never on the
+// GitHub Pages production build — keeps this script off the real production site.
+const isNetlify = !!process.env.NETLIFY;
 ---
 
 <!doctype html>
@@ -67,5 +70,21 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
         links on this page.
       </p>
     </footer>
+    {isNetlify && (
+      <>
+        <script src="https://identity.netlify.com/v1/netlify-identity-widget.js" is:inline />
+        <script is:inline>
+          if (window.netlifyIdentity) {
+            window.netlifyIdentity.on("init", (user) => {
+              if (!user) {
+                window.netlifyIdentity.on("login", () => {
+                  document.location.href = "/admin/";
+                });
+              }
+            });
+          }
+        </script>
+      </>
+    )}
   </body>
 </html>

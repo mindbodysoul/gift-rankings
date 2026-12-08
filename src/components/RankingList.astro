@@ -2,6 +2,7 @@
 import { affiliateUrl } from "../lib/affiliate";
 import type { RankingPage, ResolvedGiftItem } from "../data/types";
 import Breadcrumbs from "./Breadcrumbs.astro";
+import Comments from "./Comments.astro";
 
 interface Props {
   page: RankingPage;
@@ -148,6 +149,8 @@ const itemListJsonLd = {
     <button type="button" class="compare-show">Compare</button>
   </div>
   <div class="compare-table-wrap" hidden></div>
+
+  <Comments />
 </article>
 
 <script type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />
