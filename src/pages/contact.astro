@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const CONTACT_EMAIL = "asedani@atelio-services.com";
+---
+
+<BaseLayout title="Contact" description="Contact Gift Rankings.">
+  <h1>Contact</h1>
+  <p>
+    Spotted something wrong — a discontinued product, an inaccurate price
+    range, a broken link — or have a question about a guide? Get in touch:
+  </p>
+  <p>
+    <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+  </p>
+  <p>
+    We read every message and aim to review corrections promptly.
+  </p>
+</BaseLayout>
