@@ -1,0 +1,14 @@
+{
+  "products": [
+    { "id": "bowflex-selecttech-552i-pair", "name": "Bowflex SelectTech 552i Adjustable Dumbbells (Pair)", "asin": "B0FHKB3QCK", "priceRange": "£300–£450" },
+    { "id": "mirafit-cast-iron-kettlebell", "name": "Mirafit Cast Iron Kettlebell (Choice of Weight)", "asin": "B0D253WP3W", "priceRange": "£35–£80" },
+    { "id": "iron-gym-original-total-upper-body", "name": "Iron Gym Original Total Upper Body Workout Bar", "asin": "B07WQK8WNN", "priceRange": "£25–£35" },
+    { "id": "whatafit-resistance-bands-set", "name": "WHATAFIT Resistance Bands Set", "asin": "B0CKWD9LGT", "priceRange": "£20–£30" },
+    { "id": "flybird-adjustable-weight-bench", "name": "FLYBIRD Adjustable Weight Bench", "asin": "B0GT4V47T1", "priceRange": "£70–£100" },
+    { "id": "jll-ic300-pro-cycling-bike", "name": "JLL IC300 Pro Indoor Cycling Bike", "asin": "B06XC8MC98", "priceRange": "£150–£200" },
+    { "id": "triggerpoint-grid-foam-roller", "name": "TriggerPoint GRID Foam Roller (Original, 13\")", "asin": "B09F6CV3M5", "priceRange": "£30–£40" },
+    { "id": "wod-nation-attack-speed-jump-rope", "name": "WOD Nation Attack Speed Adjustable Jump Rope", "asin": "B0CD85VKTS", "priceRange": "£10–£20" },
+    { "id": "manduka-pro-yoga-mat", "name": "Manduka PRO Yoga Mat (Black, 71\")", "asin": "B01B4EMTAE", "priceRange": "£120–£145" },
+    { "id": "concept2-model-d-rowing-machine", "name": "Concept2 Model D Indoor Rowing Machine", "asin": "B001A0ZT2I", "priceRange": "£900–£1,000" }
+  ]
+}

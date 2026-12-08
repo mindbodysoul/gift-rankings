@@ -1,0 +1,100 @@
+{
+  "title": "Top 10 Pizza Ovens",
+  "slug": "best-pizza-ovens-uk",
+  "description": "From a plug-in electric oven that fits on a balcony to proper wood-fired kit from Ooni and Gozney, these are the pizza ovens worth buying as a gift in the UK right now.",
+  "updated": "December 2026",
+  "updatedISO": "2026-12-08",
+  "status": "published",
+  "entries": [
+    {
+      "productId": "ooni-koda-12",
+      "rank": 1,
+      "badge": "Best Overall",
+      "rating": 4.6,
+      "blurb": "For most people on this list, the Koda 12 is the one to buy — it's gas-fired so there's no faffing with wood or pellets, reaches pizza-oven temperatures in about 15 minutes, and turns out a proper stone-baked pizza in roughly 60 seconds. As a gift it's close to foolproof: plug in a gas canister, turn a dial, and the first pizza of the evening comes out right.",
+      "pros": ["Heats up fast with no learning curve", "Folds flat for easy storage between uses", "Large brand with widely available spares and accessories"],
+      "cons": ["Only takes 12-inch pizzas, a step down from the Koda 16 for groups", "Needs a propane canister and regulator, sold separately on some listings"]
+    },
+    {
+      "productId": "gozney-roccbox",
+      "rank": 2,
+      "badge": "Best Build Quality",
+      "rating": 4.5,
+      "blurb": "A heavier, more insulated build than most ovens at this price, which means it holds its heat far better through a run of several pizzas — handy for anyone cooking for friends rather than just themselves. Available with an optional wood-burning attachment, so the gift can grow with the recipient's interest.",
+      "pros": ["Excellent heat retention across back-to-back cooks", "Can switch between gas and wood with the optional burner", "Comes with a built-in thermometer as standard"],
+      "cons": ["Heavier and less packable than Ooni's 12-inch ovens", "Wood-burning capability costs extra on top of the base price"]
+    },
+    {
+      "productId": "ninja-woodfire-electric-outdoor-oo101uk",
+      "rank": 3,
+      "badge": "Best Budget",
+      "rating": 4.0,
+      "blurb": "The cheapest sensible way into outdoor pizza ovens, and the only one here that just plugs into a normal socket — no gas bottle or wood pellets to buy and store. A sensible gift for someone with a small garden or balcony who wants to try the hobby without committing to a premium oven first.",
+      "pros": ["Plugs straight into a standard UK socket", "Doubles as a smoker and roaster, not just pizza", "Compact enough for a small patio or balcony"],
+      "cons": ["Doesn't reach the same searing stone temperatures as gas or wood ovens", "Pizza capacity and ceiling temperature are lower than the Ooni/Gozney ranges"]
+    },
+    {
+      "productId": "gozney-arc",
+      "rank": 4,
+      "badge": "Best for Neapolitan-Style",
+      "rating": 4.7,
+      "blurb": "A bigger stone and a more even heat spread than most mid-range ovens, which particularly suits the thin, puffy-crust Neapolitan style this list keeps coming back to. A strong gift for someone who's already tried a smaller oven and wants to level up their technique.",
+      "pros": ["14-inch stone gives more room to work the dough", "Precise flame control makes repeat results easier", "Striking, design-led look on a patio"],
+      "cons": ["Needs a dedicated stand or table, sold separately", "A step up in price from the 12-inch gas ovens on this list"]
+    },
+    {
+      "productId": "ooni-volt-12",
+      "rank": 5,
+      "badge": "Best Electric",
+      "rating": 4.3,
+      "blurb": "Ooni's first proper indoor-outdoor electric oven, so it's the gift for someone who wants restaurant-style pizza year-round regardless of weather — kitchen counter in winter, garden table in summer. No gas, no wood, no mess.",
+      "pros": ["Works indoors or outdoors from a normal socket", "Consistent results with less fuel-management guesswork", "No smoke, so it suits flats and terraced gardens"],
+      "cons": ["Among the pricier electric options here", "Takes longer to heat than gas-fired ovens of a similar size"]
+    },
+    {
+      "productId": "ooni-fyra-12",
+      "rank": 6,
+      "badge": "Best Value Wood-Fired",
+      "rating": 4.4,
+      "blurb": "The most affordable route to genuine wood-fired flavour on this list, burning hardwood pellets rather than needing a full log store. A good gift for someone who wants the campfire-pizza experience without the premium price of a log-burning dome.",
+      "pros": ["Real wood-fired taste from pellets, no chopping logs", "Light enough to carry one-handed between the shed and the garden", "Folding legs make it easy to store flat"],
+      "cons": ["Needs closer attention to temperature than a gas oven", "Pellet hopper needs regular topping up during a cook"]
+    },
+    {
+      "productId": "dellonda-portable-wood-fired-dg219",
+      "rank": 7,
+      "badge": "Best Budget Wood-Fired",
+      "rating": 3.9,
+      "blurb": "A no-frills way to try wood-fired pizza without spending Ooni or Gozney money, and it comes with a carry bag so it's as much a gift for weekends away as it is for the back garden. Keep expectations realistic and it's a genuinely fun first oven.",
+      "pros": ["Significantly cheaper than the premium wood-fired brands", "Comes with a weatherproof carry bag as standard", "Light and portable for camping or caravan trips"],
+      "cons": ["Build quality and heat retention trail the premium brands", "Fewer accessories and less support available if something goes wrong"]
+    },
+    {
+      "productId": "ooni-karu-12",
+      "rank": 8,
+      "badge": "Best Multi-Fuel",
+      "rating": 4.3,
+      "blurb": "The flexible choice for someone who hasn't decided whether they prefer wood, charcoal, or gas — all three work in the Karu 12 (gas needs the optional burner), so the gift keeps giving as their technique and preferences change.",
+      "pros": ["Switches between wood, charcoal and (with the attachment) gas", "Compact 12-inch size stays easy to store", "Built-in thermometer takes the guesswork out of launching dough"],
+      "cons": ["Gas cooking needs an additional burner attachment sold separately", "Wood/charcoal cooking takes longer to master than a straight gas oven"]
+    },
+    {
+      "productId": "ooni-koda-16",
+      "rank": 9,
+      "badge": "Best for Bigger Pizzas",
+      "rating": 4.5,
+      "blurb": "The one to buy for someone who regularly cooks for a crowd — the 16-inch stone takes a full-size pizza or several flatbreads at once, so the host isn't stuck making one small pizza after another all evening.",
+      "pros": ["16-inch stone cooks full-size pizzas and more at once", "Same fast gas heat-up as the smaller Koda", "L-shaped burner gives a more even cook across a bigger stone"],
+      "cons": ["Considerably bigger and heavier to store than the 12-inch ovens", "Needs more garden or patio space to use comfortably"]
+    },
+    {
+      "productId": "gozney-dome",
+      "rank": 10,
+      "badge": "Best Splurge",
+      "rating": 4.8,
+      "blurb": "The gift for someone who's already outgrown a portable oven and wants a genuine built-in-style centrepiece for the garden — dual fuel, properly insulated, and capable of roasting and baking as well as pizza. A serious present for a serious home cook.",
+      "pros": ["Dual fuel (wood and gas) in one oven", "Retains heat well enough for long cooking sessions, not just pizza", "Doubles as a roasting and baking oven, more versatile than portable models"],
+      "cons": ["A big financial commitment compared with everything else on this list", "Needs permanent outdoor space, not something to pack away after use"]
+    }
+  ]
+}

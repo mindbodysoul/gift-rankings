@@ -1,0 +1,14 @@
+{
+  "products": [
+    { "id": "apple-macbook-air-13-m4", "name": "Apple MacBook Air 13\" (M4, 16GB/256GB)", "asin": "B0DZDD9ZKB", "priceRange": "£800–£900" },
+    { "id": "lenovo-ideapad-slim-3-15", "name": "Lenovo IdeaPad Slim 3 15\" (i5-12450H, 8GB/512GB)", "asin": "B0D7MK3VJS", "priceRange": "£290–£380" },
+    { "id": "asus-zenbook-14-oled-ux3405ca", "name": "ASUS Zenbook 14 OLED UX3405CA (Core Ultra 5-225H, 16GB/512GB)", "asin": "B0FJ216RYW", "priceRange": "£650–£750" },
+    { "id": "acer-aspire-lite-15", "name": "Acer Aspire Lite 15 (Core 3 N350, 8GB/256GB)", "asin": "B0H879PDP8", "priceRange": "£280–£340" },
+    { "id": "asus-vivobook-go-15-e1504fa", "name": "ASUS Vivobook Go 15 E1504FA (Ryzen 5 7520U, 8GB/512GB)", "asin": "B0G95T77Y9", "priceRange": "£370–£410" },
+    { "id": "lenovo-thinkpad-e14-gen-6", "name": "Lenovo ThinkPad E14 Gen 6 (Core Ultra 5 125U, 16GB RAM)", "asin": "B0D6VZPPH4", "priceRange": "£750–£850" },
+    { "id": "lenovo-ideapad-flex-5-2in1-14", "name": "Lenovo IdeaPad Flex 5 2-in-1 14\" (i5, 16GB/512GB)", "asin": "B0D8HV9YKR", "priceRange": "£480–£520" },
+    { "id": "dell-14-plus-db14250", "name": "Dell 14 Plus DB14250 (Core Ultra 7-256V, 16GB/1TB)", "asin": "B0F2K5DYNK", "priceRange": "£900–£1,300" },
+    { "id": "apple-macbook-pro-14-m4", "name": "Apple MacBook Pro 14\" (M4, 16GB/512GB)", "priceRange": "£1,550–£1,650" },
+    { "id": "acer-nitro-v16-anv16-41", "name": "Acer Nitro V16 ANV16-41 (Ryzen 7 8845HS, RTX 4060, 16GB/1TB)", "asin": "B0CTD3RJNW", "priceRange": "£950–£1,100" }
+  ]
+}

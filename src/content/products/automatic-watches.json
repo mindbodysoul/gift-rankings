@@ -1,0 +1,14 @@
+{
+  "products": [
+    { "id": "seiko-5-sports-srpd55k1", "name": "Seiko 5 Sports SRPD55K1", "asin": "B07WGML3VN", "priceRange": "£180–£220" },
+    { "id": "orient-bambino-version-2", "name": "Orient Bambino Version 2", "asin": "B082X1M6ZL", "priceRange": "£160–£200" },
+    { "id": "citizen-tsuyosa-nj0200-50m", "name": "Citizen Tsuyosa NJ0200-50M", "asin": "B0FS79MGTJ", "priceRange": "£180–£230" },
+    { "id": "tissot-prx-powermatic-80", "name": "Tissot PRX Powermatic 80", "asin": "B094YRGMYG", "priceRange": "£600–£700" },
+    { "id": "hamilton-khaki-field-auto", "name": "Hamilton Khaki Field Auto", "asin": "B089RZ7V56", "priceRange": "£475–£550" },
+    { "id": "orient-kamasu", "name": "Orient Kamasu", "asin": "B07QBBKVJ6", "priceRange": "£230–£280" },
+    { "id": "seiko-presage-cocktail-time-srpl64", "name": "Seiko Presage Cocktail Time SRPL64", "asin": "B0FP2BWQWM", "priceRange": "£400–£450" },
+    { "id": "tissot-gentleman-powermatic-80", "name": "Tissot Gentleman Powermatic 80", "asin": "B08B49M495", "priceRange": "£580–£650" },
+    { "id": "frederique-constant-classics-automatic", "name": "Frederique Constant Classics Automatic", "asin": "B01HS7SZTU", "priceRange": "£800–£950" },
+    { "id": "longines-hydroconquest-automatic", "name": "Longines HydroConquest Automatic", "asin": "B07W3HTS9J", "priceRange": "£1,700–£2,100" }
+  ]
+}

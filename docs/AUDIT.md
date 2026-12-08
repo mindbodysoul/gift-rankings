@@ -153,3 +153,27 @@ this isn't a tooling gap, it's a real eligibility threshold. AdSense has a
 lower bar and can be applied for whenever the user wants (their own Google
 account). "AI search"/generative-engine-optimisation work (FAQ schema, more
 citation-friendly content structure) is a content task, not yet scoped.
+
+## Content expansion: 6 new categories (2026-12-08)
+
+Chosen by the user based on real Amazon UK commission-rate economics
+(watches 6%, kitchen/home categories 5%, vs. electronics' much lower rate) —
+higher-ticket categories in better-commission verticals. Site grew from 3
+guides (30 products) to **9 guides (90 products)**: pizza ovens, automatic
+watches, cookware sets, hair styling tools, laptops, home gym equipment,
+alongside the original coffee machines/air fryers/headphones.
+
+Each category was researched by a dedicated agent following the same rigor
+as the original 3: real currently-sold products only, ASINs verified against
+actual amazon.co.uk listings (not guessed), original non-copied blurb/pros/
+cons, approximate price **ranges** not false-precision figures. One real
+gap surfaced and handled correctly: the laptops research flagged the Apple
+MacBook Pro 14" M4 (16GB/512GB) as **ASIN not confidently found** (search
+only turned up Renewed listings or a different RAM variant) — left unset
+rather than guessed, so `affiliateUrl()` falls back to a search link for
+that one item only. The Dell 14 Plus's price range (£900–£1,300) is
+deliberately wide because the agent found genuinely conflicting live prices
+rather than picking one and presenting false confidence.
+
+Navigation (`src/config/navigation.ts`) now lists all 9 — wraps cleanly onto
+2 lines on desktop via existing flex-wrap CSS, no layout changes needed.

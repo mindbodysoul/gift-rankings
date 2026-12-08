@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import RankingList from "../../components/RankingList.astro";
+import { automaticWatches } from "../../data/guides/automatic-watches";
+import { automaticWatchProducts } from "../../data/products/automatic-watches";
+import { resolveGuide } from "../../lib/resolveGuide";
+
+const items = resolveGuide(automaticWatches, automaticWatchProducts);
+---
+
+<BaseLayout
+  title={automaticWatches.title}
+  description={automaticWatches.description}
+  noindex={automaticWatches.status !== "published"}
+>
+  <RankingList page={automaticWatches} items={items} />
+</BaseLayout>

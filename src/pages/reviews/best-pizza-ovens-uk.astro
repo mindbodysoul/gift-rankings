@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import RankingList from "../../components/RankingList.astro";
+import { pizzaOvens } from "../../data/guides/pizza-ovens";
+import { pizzaOvenProducts } from "../../data/products/pizza-ovens";
+import { resolveGuide } from "../../lib/resolveGuide";
+
+const items = resolveGuide(pizzaOvens, pizzaOvenProducts);
+---
+
+<BaseLayout
+  title={pizzaOvens.title}
+  description={pizzaOvens.description}
+  noindex={pizzaOvens.status !== "published"}
+>
+  <RankingList page={pizzaOvens} items={items} />
+</BaseLayout>

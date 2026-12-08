@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import RankingList from "../../components/RankingList.astro";
+import { homeGymEquipment } from "../../data/guides/home-gym-equipment";
+import { homeGymEquipmentProducts } from "../../data/products/home-gym-equipment";
+import { resolveGuide } from "../../lib/resolveGuide";
+
+const items = resolveGuide(homeGymEquipment, homeGymEquipmentProducts);
+---
+
+<BaseLayout
+  title={homeGymEquipment.title}
+  description={homeGymEquipment.description}
+  noindex={homeGymEquipment.status !== "published"}
+>
+  <RankingList page={homeGymEquipment} items={items} />
+</BaseLayout>

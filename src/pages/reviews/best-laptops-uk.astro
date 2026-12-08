@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import RankingList from "../../components/RankingList.astro";
+import { laptops } from "../../data/guides/laptops";
+import { laptopProducts } from "../../data/products/laptops";
+import { resolveGuide } from "../../lib/resolveGuide";
+
+const items = resolveGuide(laptops, laptopProducts);
+---
+
+<BaseLayout
+  title={laptops.title}
+  description={laptops.description}
+  noindex={laptops.status !== "published"}
+>
+  <RankingList page={laptops} items={items} />
+</BaseLayout>

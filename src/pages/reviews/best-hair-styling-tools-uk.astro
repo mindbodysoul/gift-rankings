@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import RankingList from "../../components/RankingList.astro";
+import { hairStylingTools } from "../../data/guides/hair-styling-tools";
+import { hairStylingToolProducts } from "../../data/products/hair-styling-tools";
+import { resolveGuide } from "../../lib/resolveGuide";
+
+const items = resolveGuide(hairStylingTools, hairStylingToolProducts);
+---
+
+<BaseLayout
+  title={hairStylingTools.title}
+  description={hairStylingTools.description}
+  noindex={hairStylingTools.status !== "published"}
+>
+  <RankingList page={hairStylingTools} items={items} />
+</BaseLayout>

@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import RankingList from "../../components/RankingList.astro";
+import { cookwareSets } from "../../data/guides/cookware-sets";
+import { cookwareSetProducts } from "../../data/products/cookware-sets";
+import { resolveGuide } from "../../lib/resolveGuide";
+
+const items = resolveGuide(cookwareSets, cookwareSetProducts);
+---
+
+<BaseLayout
+  title={cookwareSets.title}
+  description={cookwareSets.description}
+  noindex={cookwareSets.status !== "published"}
+>
+  <RankingList page={cookwareSets} items={items} />
+</BaseLayout>
