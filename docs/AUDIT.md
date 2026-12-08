@@ -106,16 +106,29 @@ site stays on GitHub Pages at the same URL as always — `astro.config.mjs`
 detects which host is building (`process.env.NETLIFY`) and switches `base`/
 `site`/`redirects` accordingly, so the two deployments don't collide.
 
-**Pending — needs the account owner, not something I can do via API**:
-1. Create a free Netlify site pointed at this GitHub repo (same repo, new
-   deploy target — build command `npm run build`, publish dir `dist`,
-   already set in `netlify.toml`).
-2. In that Netlify site's dashboard: Site configuration → Identity → Enable,
-   then Services → Git Gateway → Enable.
-3. Invite yourself as a user under Identity, accept the invite email.
-4. Visit `<netlify-site>.netlify.app/admin` and log in — the config at
-   `public/admin/config.yml` already maps all 6 content files (3 products +
-   3 guides) to a form UI.
+**Status: paused, 2026-12-08.** The Netlify site (`gift-rankings.netlify.app`)
+was created and deployed successfully (confirmed healthy, public access).
+But **Git Gateway — the specific piece that lets an Identity-logged-in user
+save back to GitHub — is deprecated** (confirmed via web search: Netlify
+reversed Identity's own deprecation in Feb 2026, but Git Gateway specifically
+remains deprecated and is being hidden/discouraged for new sites in the
+dashboard, which is why it was hard to find). Building new infrastructure on
+a deprecated component isn't a good foundation, so this path is on hold.
+
+**Current interim approach**: edit `src/content/**/*.json` directly via
+GitHub's own web file editor (click the pencil icon on any file at
+github.com) — zero setup, works today, not a polished form but no further
+account/infrastructure work needed.
+
+**If a real CMS is revisited later**: Decap's own current guidance (per
+`decaporg/decap-cms` discussion #7419) is to move off Git Gateway toward a
+Git-host OAuth backend directly, or consider **Sveltia CMS** — an actively-
+maintained, Decap-config-compatible replacement that doesn't depend on Git
+Gateway. Either still needs a GitHub OAuth App + a small token-exchange proxy
+(a Netlify Function or Cloudflare Worker), which is genuinely more setup, not
+less — just on a maintained foundation instead of a deprecated one. The
+`public/admin/` scaffold and Netlify deployment are left in place (harmless,
+free) in case this is picked back up.
 
 **Giscus comments** (`src/components/Comments.astro`, used in
 `RankingList.astro`): free, backed by GitHub Discussions on this repo, no
