@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://mindbodysoul.github.io/gift-rankings/sitemap-index.xml

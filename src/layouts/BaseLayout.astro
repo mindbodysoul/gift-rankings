@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import SiteSearch from "../components/SiteSearch.astro";
 import { primaryNav } from "../config/navigation";
+import { isNetlify, isCloudflarePreview } from "../lib/deployEnv";
 
 interface Props {
   title: string;
@@ -12,9 +13,11 @@ interface Props {
 const { title, description = "Gift rankings and buying guides.", noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
-// Only true on the Netlify-deployed copy (used for the /admin CMS), never on the
-// GitHub Pages production build — keeps this script off the real production site.
-const isNetlify = !!process.env.NETLIFY;
+// Cloudflare Pages preview deployments (every branch/PR other than
+// production) must never be indexable, regardless of a page's own draft
+// status — this is independent of and in addition to the per-guide
+// `noindex` prop.
+const shouldNoindex = noindex || isCloudflarePreview;
 ---
 
 <!doctype html>
@@ -25,7 +28,7 @@ const isNetlify = !!process.env.NETLIFY;
     <meta name="description" content={description} />
     <title>{title} — Gift Rankings</title>
     <link rel="canonical" href={canonicalUrl} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {shouldNoindex && <meta name="robots" content="noindex" />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />

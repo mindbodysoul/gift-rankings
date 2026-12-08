@@ -2,22 +2,31 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { allGuides } from './src/data/guides/index';
+import { isNetlify, isCloudflare, resolveBase, resolveSite } from './src/lib/deployEnv';
 
 const draftPaths = allGuides
   .filter((g) => g.status !== 'published')
   .map((g) => `/reviews/${g.slug}/`);
 
-// This repo deploys two ways:
-// - GitHub Pages (production, the real public site — Amazon Associates is
-//   registered against this exact URL, so it must never change).
-// - Netlify (used ONLY to power the /admin Decap CMS editing screen, via
-//   Netlify Identity + Git Gateway — GitHub Pages has no equivalent).
-// Netlify sets NETLIFY=true and URL=<site url> during its own builds.
-const isNetlify = !!process.env.NETLIFY;
-const base = isNetlify ? '/' : '/gift-rankings/';
-const site = isNetlify
-  ? process.env.URL || 'https://gift-rankings.netlify.app'
-  : 'https://mindbodysoul.github.io';
+const base = resolveBase();
+const site = resolveSite();
+
+// GitHub Pages has no real HTTP-redirect mechanism, so Astro's own `redirects`
+// config (which compiles to a meta-refresh HTML page, not a true 301 — see
+// docs/AUDIT.md) is the only option there, and stays as-is for that host.
+// Netlify and Cloudflare both get a real `public/_redirects` file instead
+// (Cloudflare Pages reads it natively; harmless on Netlify), so Astro's
+// redirects config is skipped for those builds to avoid generating dead,
+// unused stub pages alongside the real ones.
+/** @type {Record<string, string>} */
+const redirects =
+  !isNetlify && !isCloudflare
+    ? {
+        '/best-coffee-machines-uk': '/gift-rankings/reviews/best-coffee-machines-uk',
+        '/best-air-fryers-uk': '/gift-rankings/reviews/best-air-fryers-uk',
+        '/best-headphones-uk': '/gift-rankings/reviews/best-headphones-uk',
+      }
+    : {};
 
 // https://astro.build/config
 export default defineConfig({
@@ -28,11 +37,5 @@ export default defineConfig({
       filter: (page) => !draftPaths.some((p) => page.endsWith(p)),
     }),
   ],
-  redirects: isNetlify
-    ? {}
-    : {
-        '/best-coffee-machines-uk': '/gift-rankings/reviews/best-coffee-machines-uk',
-        '/best-air-fryers-uk': '/gift-rankings/reviews/best-air-fryers-uk',
-        '/best-headphones-uk': '/gift-rankings/reviews/best-headphones-uk',
-      },
+  redirects,
 });

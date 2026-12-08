@@ -1,0 +1,11 @@
+# Cloudflare Pages (and Netlify) read this file natively for real HTTP
+# redirects — unlike GitHub Pages, which has no equivalent (see
+# astro.config.mjs and docs/AUDIT.md for why GH Pages uses a meta-refresh
+# stub page instead). This file has no effect on GitHub Pages; it's just an
+# unused static file there.
+/best-coffee-machines-uk   /reviews/best-coffee-machines-uk   301
+/best-coffee-machines-uk/  /reviews/best-coffee-machines-uk   301
+/best-air-fryers-uk        /reviews/best-air-fryers-uk        301
+/best-air-fryers-uk/       /reviews/best-air-fryers-uk        301
+/best-headphones-uk        /reviews/best-headphones-uk        301
+/best-headphones-uk/       /reviews/best-headphones-uk        301
