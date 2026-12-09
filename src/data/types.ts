@@ -12,6 +12,13 @@ export interface Product {
   // feeds). Rendering prefers this over imageUrl when present; omit entirely
   // until a real feed actually supplies these — never backfill with guesses.
   imageUrls?: string[];
+  // Manufacturer part/model number (e.g. "ECAM220.60.B"), distinct from the
+  // consumer-facing `name`. Sourced from the brand's own site or a UK
+  // retailer's spec table and cross-checked against `asin` — never guessed
+  // from a substring of the name. Used to look up real product images via
+  // catalogues that key on Brand+MPN (e.g. Icecat) rather than scraping.
+  // Omitted rather than included at low confidence — see scripts/icecat_match.mjs.
+  mpn?: string;
   priceRange: string;
   // Per-retailer prices for products Awin/Impact track, in addition to the
   // Amazon listing. Populate only once a real feed confirms both the price

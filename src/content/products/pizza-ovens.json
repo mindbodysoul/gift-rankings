@@ -1,14 +1,71 @@
 {
   "products": [
-    { "id": "ooni-koda-12", "name": "Ooni Koda 12", "asin": "B07PN5R5WY", "priceRange": "£300–£350" },
-    { "id": "gozney-roccbox", "name": "Gozney Roccbox", "asin": "B0DZXX8KBL", "priceRange": "£350–£450" },
-    { "id": "ninja-woodfire-electric-outdoor-oo101uk", "name": "Ninja Woodfire Electric Outdoor Oven (OO101UK)", "asin": "B0CHS61TTB", "priceRange": "£300–£350" },
-    { "id": "gozney-arc", "name": "Gozney Arc", "asin": "B0DXR38HD1", "priceRange": "£550–£650" },
-    { "id": "ooni-volt-12", "name": "Ooni Volt 12", "asin": "B0C62H2JSJ", "priceRange": "£550–£600" },
-    { "id": "ooni-fyra-12", "name": "Ooni Fyra 12", "asin": "B088385N9Z", "priceRange": "£250–£300" },
-    { "id": "dellonda-portable-wood-fired-dg219", "name": "Dellonda Portable Wood-Fired Pizza Oven (DG219)", "asin": "B09RSMW8TS", "priceRange": "£150–£200" },
-    { "id": "ooni-karu-12", "name": "Ooni Karu 12", "asin": "B0CHS69P48", "priceRange": "£280–£330" },
-    { "id": "ooni-koda-16", "name": "Ooni Koda 16", "asin": "B085LH2PWY", "priceRange": "£400–£500" },
-    { "id": "gozney-dome", "name": "Gozney Dome", "asin": "B0CMR2WFCL", "priceRange": "£1,750–£1,850" }
+    {
+      "id": "ooni-koda-12",
+      "name": "Ooni Koda 12",
+      "asin": "B07PN5R5WY",
+      "mpn": "UU-P06900",
+      "priceRange": "£300–£350"
+    },
+    {
+      "id": "gozney-roccbox",
+      "name": "Gozney Roccbox",
+      "asin": "B0DZXX8KBL",
+      "mpn": "GRPOUK1224",
+      "priceRange": "£350–£450"
+    },
+    {
+      "id": "ninja-woodfire-electric-outdoor-oo101uk",
+      "name": "Ninja Woodfire Electric Outdoor Oven (OO101UK)",
+      "asin": "B0CHS61TTB",
+      "mpn": "OO101UK",
+      "priceRange": "£300–£350"
+    },
+    {
+      "id": "gozney-arc",
+      "name": "Gozney Arc",
+      "asin": "B0DXR38HD1",
+      "mpn": "GAPOBUK1425",
+      "priceRange": "£550–£650"
+    },
+    {
+      "id": "ooni-volt-12",
+      "name": "Ooni Volt 12",
+      "asin": "B0C62H2JSJ",
+      "priceRange": "£550–£600"
+    },
+    {
+      "id": "ooni-fyra-12",
+      "name": "Ooni Fyra 12",
+      "asin": "B088385N9Z",
+      "mpn": "UU-P0AD00",
+      "priceRange": "£250–£300"
+    },
+    {
+      "id": "dellonda-portable-wood-fired-dg219",
+      "name": "Dellonda Portable Wood-Fired Pizza Oven (DG219)",
+      "asin": "B09RSMW8TS",
+      "mpn": "DG219",
+      "priceRange": "£150–£200"
+    },
+    {
+      "id": "ooni-karu-12",
+      "name": "Ooni Karu 12",
+      "asin": "B0CHS69P48",
+      "priceRange": "£280–£330"
+    },
+    {
+      "id": "ooni-koda-16",
+      "name": "Ooni Koda 16",
+      "asin": "B085LH2PWY",
+      "mpn": "UU-P0B300",
+      "priceRange": "£400–£500"
+    },
+    {
+      "id": "gozney-dome",
+      "name": "Gozney Dome",
+      "asin": "B0CMR2WFCL",
+      "priceRange": "£1,750–£1,850"
+    }
   ]
 }

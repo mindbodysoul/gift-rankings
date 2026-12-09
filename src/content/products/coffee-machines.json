@@ -4,60 +4,72 @@
       "id": "delonghi-magnifica-start",
       "name": "De'Longhi Magnifica Start",
       "asin": "B0CNW5PFSD",
+      "mpn": "ECAM220.60.B",
       "priceRange": "£300–£350"
     },
     {
       "id": "sage-bambino-plus",
       "name": "Sage Bambino Plus",
       "asin": "B07GB2JVD7",
+      "mpn": "SES500BSS4GUK1",
       "priceRange": "£250–£300"
     },
     {
       "id": "breville-barista-max",
       "name": "Breville Barista Max",
       "asin": "B08MXR7T7D",
+      "mpn": "VCF126",
       "priceRange": "£250–£300"
     },
     {
       "id": "delonghi-dinamica-plus",
       "name": "De'Longhi Dinamica Plus",
       "asin": "B0DC13Z9K3",
+      "mpn": "ECAM370.70.SB",
       "priceRange": "£550–£600"
     },
     {
       "id": "nespresso-vertuo-pop",
       "name": "Nespresso Vertuo Pop",
       "asin": "B0BB7KK5Y6",
+      "mpn": "ENV90.B",
       "priceRange": "£80–£100"
     },
     {
       "id": "moccamaster",
       "name": "Moccamaster",
       "asin": "B084XS11D8",
+      "mpn": "53818",
       "priceRange": "£250–£300"
     },
     {
       "id": "delonghi-rivelia",
       "name": "De'Longhi Rivelia",
       "asin": "B0CH3R3GRV",
+      "mpn": "EXAM440.55.B",
+      "imageUrl": "https://images.icecat.biz/img/gallery/56d0ba1d9df7c52528f59d3056a030582f32985a.jpg",
       "priceRange": "£700+"
     },
     {
       "id": "gaggia-classic-evo-pro",
       "name": "Gaggia Classic Evo Pro",
       "asin": "B07P7HJWHC",
+      "mpn": "RI9480/19E",
       "priceRange": "£300–£350"
     },
     {
       "id": "smeg-ecf01",
       "name": "Smeg ECF01",
       "asin": "B01N5XYGJ3",
+      "mpn": "ECF01BLUK",
       "priceRange": "£350–£440"
     },
     {
       "id": "kitchenaid-artisan-espresso-machine",
       "name": "KitchenAid Artisan Espresso Machine",
       "asin": "B0B1MBBHCJ",
+      "mpn": "5KES6503BSX",
+      "imageUrl": "https://images.icecat.biz/img/gallery/657fa64e3f93f7959709ef7329c0ea3e39f8df88.jpg",
       "priceRange": "£500–£600"
     }
   ]

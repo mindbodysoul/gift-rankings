@@ -26,3 +26,6 @@ pnpm-debug.log*
 # Python cache
 __pycache__/
 *.pyc
+
+# generated reconnaissance reports (re-run the script to regenerate)
+scripts/output/
