@@ -1,6 +1,7 @@
 {
   "title": "Top 10 Laptops",
   "slug": "best-laptops-uk",
+  "category": "Audio & Tech",
   "description": "From dependable everyday workhorses to a proper gaming rig, these are the laptops worth buying as a gift in the UK right now — across student budgets, ultrabook upgrades, and no-compromise splurges.",
   "updated": "December 2026",
   "updatedISO": "2026-12-08",
@@ -12,8 +13,15 @@
       "badge": "Best Overall",
       "rating": 4.7,
       "blurb": "The safest laptop gift there is — fast enough for years of everyday use, light enough to carry everywhere, and backed by Apple's long update support, so it won't feel dated in two years the way a cheap Windows laptop can.",
-      "pros": ["Excellent battery life (well over a day of real use)", "Silent, fanless design", "Apple's long software support window"],
-      "cons": ["256GB storage fills up fast with photos/video", "Only two Thunderbolt ports"]
+      "pros": [
+        "Excellent battery life (well over a day of real use)",
+        "Silent, fanless design",
+        "Apple's long software support window"
+      ],
+      "cons": [
+        "256GB storage fills up fast with photos/video",
+        "Only two Thunderbolt ports"
+      ]
     },
     {
       "productId": "lenovo-ideapad-slim-3-15",
@@ -21,8 +29,15 @@
       "badge": "Best Value",
       "rating": 4.2,
       "blurb": "A genuinely capable everyday laptop for the price of a mid-range phone — a 12th-gen Intel Core i5 and a proper 512GB SSD cover browsing, streaming and office work without the stutter you'd get from the cheapest laptops on the shelf.",
-      "pros": ["Core i5 performance well above its price point", "512GB SSD is generous at this price", "Slim, light 15\" build"],
-      "cons": ["8GB RAM is the minimum for comfortable multitasking", "Screen and speakers are basic"]
+      "pros": [
+        "Core i5 performance well above its price point",
+        "512GB SSD is generous at this price",
+        "Slim, light 15\" build"
+      ],
+      "cons": [
+        "8GB RAM is the minimum for comfortable multitasking",
+        "Screen and speakers are basic"
+      ]
     },
     {
       "productId": "asus-zenbook-14-oled-ux3405ca",
@@ -30,8 +45,15 @@
       "badge": "Best Ultrabook",
       "rating": 4.5,
       "blurb": "The gift for someone who notices screens — a genuinely gorgeous 2.8K OLED panel wrapped in a light metal chassis, with enough everyday performance that it never feels like the display is the only good part.",
-      "pros": ["Vivid, colour-accurate OLED display", "Light enough for daily commuting", "16GB RAM as standard"],
-      "cons": ["Battery life trails LED-screen rivals", "No discrete graphics for anything beyond light editing"]
+      "pros": [
+        "Vivid, colour-accurate OLED display",
+        "Light enough for daily commuting",
+        "16GB RAM as standard"
+      ],
+      "cons": [
+        "Battery life trails LED-screen rivals",
+        "No discrete graphics for anything beyond light editing"
+      ]
     },
     {
       "productId": "acer-aspire-lite-15",
@@ -39,8 +61,15 @@
       "badge": "Best Budget Pick",
       "rating": 3.9,
       "blurb": "For someone who just needs a laptop that switches on, gets online and doesn't complain — a straightforward budget machine that covers browsing, email and streaming without any frills to go wrong.",
-      "pros": ["Genuinely low entry price", "Light for a 15.6\" laptop", "Numeric keypad for spreadsheet work"],
-      "cons": ["256GB SSD fills quickly", "Not built for heavier multitasking or editing"]
+      "pros": [
+        "Genuinely low entry price",
+        "Light for a 15.6\" laptop",
+        "Numeric keypad for spreadsheet work"
+      ],
+      "cons": [
+        "256GB SSD fills quickly",
+        "Not built for heavier multitasking or editing"
+      ]
     },
     {
       "productId": "asus-vivobook-go-15-e1504fa",
@@ -48,8 +77,15 @@
       "badge": "Best for Students",
       "rating": 4.0,
       "blurb": "A sensible first \"own laptop\" for a student — a full-size keyboard with number pad for coursework, a 512GB SSD for lecture notes and files, and a Ryzen 5 chip that won't choke on a dozen open browser tabs.",
-      "pros": ["Full-size keyboard with numpad", "512GB SSD is plenty for a student's files", "Light enough for a backpack"],
-      "cons": ["Plastic build feels budget", "FHD screen is fine, not exciting"]
+      "pros": [
+        "Full-size keyboard with numpad",
+        "512GB SSD is plenty for a student's files",
+        "Light enough for a backpack"
+      ],
+      "cons": [
+        "Plastic build feels budget",
+        "FHD screen is fine, not exciting"
+      ]
     },
     {
       "productId": "lenovo-thinkpad-e14-gen-6",
@@ -57,8 +93,15 @@
       "badge": "Best for Work",
       "rating": 4.4,
       "blurb": "The gift for someone who actually works from their laptop — ThinkPad-grade keyboard feel, a sturdy chassis built to survive a commute, and enough RAM to leave a dozen tabs and a video call running at once.",
-      "pros": ["One of the best keyboards on any laptop", "Durable, business-grade build", "16GB RAM handles real multitasking"],
-      "cons": ["Design is plain next to consumer ultrabooks", "Ships with Windows 11 Pro, pricier than Home-based rivals"]
+      "pros": [
+        "One of the best keyboards on any laptop",
+        "Durable, business-grade build",
+        "16GB RAM handles real multitasking"
+      ],
+      "cons": [
+        "Design is plain next to consumer ultrabooks",
+        "Ships with Windows 11 Pro, pricier than Home-based rivals"
+      ]
     },
     {
       "productId": "lenovo-ideapad-flex-5-2in1-14",
@@ -66,8 +109,15 @@
       "badge": "Best 2-in-1",
       "rating": 4.1,
       "blurb": "Half laptop, half tablet, for someone who wants to fold the screen back to sketch, read or watch something — a touchscreen convertible that still has the RAM and storage to work properly the rest of the time.",
-      "pros": ["Folds flat into tablet mode", "16GB RAM is generous for the price", "Touchscreen with pen support"],
-      "cons": ["Heavier than a dedicated tablet", "Hinge adds bulk versus a standard laptop"]
+      "pros": [
+        "Folds flat into tablet mode",
+        "16GB RAM is generous for the price",
+        "Touchscreen with pen support"
+      ],
+      "cons": [
+        "Heavier than a dedicated tablet",
+        "Hinge adds bulk versus a standard laptop"
+      ]
     },
     {
       "productId": "dell-14-plus-db14250",
@@ -75,8 +125,15 @@
       "badge": "Best for Multitasking",
       "rating": 4.3,
       "blurb": "A step up for someone who runs a lot at once — a sharp 2.5K display, a full 1TB of storage, and a newer-generation Intel chip built with efficiency in mind, so battery life doesn't collapse under a heavy workload.",
-      "pros": ["1TB SSD is rare at this tier", "Sharp 2.5K screen", "Newer, more efficient chip than most mid-range rivals"],
-      "cons": ["Pricing fluctuates heavily between retailers", "Integrated Arc graphics only, no discrete GPU"]
+      "pros": [
+        "1TB SSD is rare at this tier",
+        "Sharp 2.5K screen",
+        "Newer, more efficient chip than most mid-range rivals"
+      ],
+      "cons": [
+        "Pricing fluctuates heavily between retailers",
+        "Integrated Arc graphics only, no discrete GPU"
+      ]
     },
     {
       "productId": "apple-macbook-pro-14-m4",
@@ -84,8 +141,15 @@
       "badge": "Best Performance (Splurge)",
       "rating": 4.8,
       "blurb": "The gift for someone doing real creative or professional work on their laptop — a proper XDR display and M4 performance headroom that a MacBook Air simply doesn't have, for someone who'll actually use it.",
-      "pros": ["Mini-LED XDR display far ahead of any laptop at this price tier", "M4 performance headroom for video/photo work", "Excellent build quality"],
-      "cons": ["Significant jump in price over the MacBook Air", "Overkill for anyone who's only browsing and streaming"]
+      "pros": [
+        "Mini-LED XDR display far ahead of any laptop at this price tier",
+        "M4 performance headroom for video/photo work",
+        "Excellent build quality"
+      ],
+      "cons": [
+        "Significant jump in price over the MacBook Air",
+        "Overkill for anyone who's only browsing and streaming"
+      ]
     },
     {
       "productId": "acer-nitro-v16-anv16-41",
@@ -93,8 +157,15 @@
       "badge": "Best Gaming Laptop",
       "rating": 4.3,
       "blurb": "The obvious pick for a gamer on the list — an RTX 4060 and a 165Hz screen handle current games at good settings, at a price well below premium gaming laptops that charge extra for RGB lighting and little else.",
-      "pros": ["RTX 4060 handles modern games well at 1080p/1200p", "165Hz display suits fast-paced games", "1TB SSD fits a big game library"],
-      "cons": ["Fans get loud under full load", "Bulkier and heavier than the ultrabooks on this list"]
+      "pros": [
+        "RTX 4060 handles modern games well at 1080p/1200p",
+        "165Hz display suits fast-paced games",
+        "1TB SSD fits a big game library"
+      ],
+      "cons": [
+        "Fans get loud under full load",
+        "Bulkier and heavier than the ultrabooks on this list"
+      ]
     }
   ]
 }

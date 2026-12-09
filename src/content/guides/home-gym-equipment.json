@@ -1,6 +1,7 @@
 {
   "title": "Top 10 Home Gym Equipment",
   "slug": "best-home-gym-equipment-uk",
+  "category": "Home & Fitness",
   "description": "From a pair of adjustable dumbbells that replaces a whole rack to a proper rowing machine for the serious home athlete, these are the home gym picks worth buying as a gift in the UK right now, across every budget.",
   "updated": "December 2026",
   "updatedISO": "2026-12-08",
@@ -12,8 +13,15 @@
       "badge": "Best Overall",
       "rating": 4.6,
       "blurb": "The single gift that replaces an entire dumbbell rack. Each dumbbell dials between 2kg and 24kg in small increments, so whoever opens this on Christmas morning has years of progressive strength training covered without ever needing to buy another pair.",
-      "pros": ["Covers 2–24kg per hand in one compact unit", "Dial system changes weight in seconds, no loose plates", "Takes up a fraction of the floor space of a full rack"],
-      "cons": ["Significant upfront cost compared to fixed-weight dumbbells", "The dial mechanism feels less sturdy than solid cast iron at the top of its range"]
+      "pros": [
+        "Covers 2–24kg per hand in one compact unit",
+        "Dial system changes weight in seconds, no loose plates",
+        "Takes up a fraction of the floor space of a full rack"
+      ],
+      "cons": [
+        "Significant upfront cost compared to fixed-weight dumbbells",
+        "The dial mechanism feels less sturdy than solid cast iron at the top of its range"
+      ]
     },
     {
       "productId": "mirafit-cast-iron-kettlebell",
@@ -21,8 +29,15 @@
       "badge": "Best for Strength Training",
       "rating": 4.3,
       "blurb": "A proper cast-iron kettlebell rather than a gimmick, available from 4kg right up to 32kg, so it's easy to match the weight to the person rather than guessing. It's the kind of gift that gets used for swings, goblet squats and carries for years, not left in a cupboard.",
-      "pros": ["Wide weight range to suit total beginners or seasoned lifters", "Flat base means it stands upright for floor-based exercises", "Durable cast-iron construction with no loose parts to wear out"],
-      "cons": ["You need to pick the right weight for the recipient, which takes a bit of thought", "Uncoated cast iron can chip paint on floors without a mat underneath"]
+      "pros": [
+        "Wide weight range to suit total beginners or seasoned lifters",
+        "Flat base means it stands upright for floor-based exercises",
+        "Durable cast-iron construction with no loose parts to wear out"
+      ],
+      "cons": [
+        "You need to pick the right weight for the recipient, which takes a bit of thought",
+        "Uncoated cast iron can chip paint on floors without a mat underneath"
+      ]
     },
     {
       "productId": "iron-gym-original-total-upper-body",
@@ -30,8 +45,15 @@
       "badge": "Best Space-Saving",
       "rating": 4.2,
       "blurb": "The classic doorway pull-up bar, and still one of the easiest home-gym gifts to actually get used — no drilling, no dedicated space, just clip it into a door frame and it's ready. Good for someone who wants to build upper-body strength without committing a room to it.",
-      "pros": ["No screws or permanent fixings needed", "Fits most standard door frames", "Doubles as an anchor point for push-up and ab exercises"],
-      "cons": ["Needs a suitably sturdy door frame to feel confident on", "Not as solid-feeling as a wall or ceiling-mounted bar"]
+      "pros": [
+        "No screws or permanent fixings needed",
+        "Fits most standard door frames",
+        "Doubles as an anchor point for push-up and ab exercises"
+      ],
+      "cons": [
+        "Needs a suitably sturdy door frame to feel confident on",
+        "Not as solid-feeling as a wall or ceiling-mounted bar"
+      ]
     },
     {
       "productId": "whatafit-resistance-bands-set",
@@ -39,8 +61,15 @@
       "badge": "Best Budget",
       "rating": 4.0,
       "blurb": "A genuinely useful stocking-filler-sized gift for anyone training at home, in a hotel room, or just wanting to add variety to existing workouts. The set covers a wide resistance range in one small bag, so it suits a complete beginner or someone supplementing heavier lifting.",
-      "pros": ["Covers a wide resistance range from one compact set", "Door anchor and handles extend what exercises are possible", "Packs small enough for travel or under-bed storage"],
-      "cons": ["Latex bands perish faster than steel-cable resistance equipment", "Handles and clips feel basic compared to pricier sets"]
+      "pros": [
+        "Covers a wide resistance range from one compact set",
+        "Door anchor and handles extend what exercises are possible",
+        "Packs small enough for travel or under-bed storage"
+      ],
+      "cons": [
+        "Latex bands perish faster than steel-cable resistance equipment",
+        "Handles and clips feel basic compared to pricier sets"
+      ]
     },
     {
       "productId": "flybird-adjustable-weight-bench",
@@ -48,8 +77,15 @@
       "badge": "Best for a Full Home Gym",
       "rating": 4.3,
       "blurb": "The piece of kit that turns a pair of dumbbells into a proper home gym. Multiple backrest positions mean it covers flat, incline and decline pressing, and it folds away afterwards rather than permanently colonising a room.",
-      "pros": ["Multiple backrest and footrest positions for varied exercises", "Folds flat for storage against a wall", "High weight capacity for most home training needs"],
-      "cons": ["Padding is firmer than a gym-standard bench", "Needs to be paired with dumbbells or a barbell, sold separately"]
+      "pros": [
+        "Multiple backrest and footrest positions for varied exercises",
+        "Folds flat for storage against a wall",
+        "High weight capacity for most home training needs"
+      ],
+      "cons": [
+        "Padding is firmer than a gym-standard bench",
+        "Needs to be paired with dumbbells or a barbell, sold separately"
+      ]
     },
     {
       "productId": "jll-ic300-pro-cycling-bike",
@@ -57,8 +93,15 @@
       "badge": "Best Cardio Pick",
       "rating": 4.0,
       "blurb": "A proper indoor cycling bike at a fraction of the price of a connected Peloton-style machine, for someone who wants low-impact cardio they can do at home regardless of weather or gym opening times.",
-      "pros": ["Heavy flywheel gives a smooth, realistic ride feel", "Fully adjustable seat and handlebars suit most heights", "Much cheaper than connected smart bikes with similar build quality"],
-      "cons": ["No companion app or live classes included", "Belt drive means it still isn't silent, especially on a hard floor"]
+      "pros": [
+        "Heavy flywheel gives a smooth, realistic ride feel",
+        "Fully adjustable seat and handlebars suit most heights",
+        "Much cheaper than connected smart bikes with similar build quality"
+      ],
+      "cons": [
+        "No companion app or live classes included",
+        "Belt drive means it still isn't silent, especially on a hard floor"
+      ]
     },
     {
       "productId": "triggerpoint-grid-foam-roller",
@@ -66,8 +109,15 @@
       "badge": "Best for Recovery",
       "rating": 4.4,
       "blurb": "An easy gift for anyone already training hard, whether that's at the gym, running, or using the other items on this list — a few minutes rolling out tight muscles after a workout genuinely helps people keep training consistently.",
-      "pros": ["Holds its shape far better than cheap foam rollers over time", "Compact and light enough to keep in a gym bag", "Comes with free instructional videos for people new to rolling"],
-      "cons": ["Firmer than it looks, which can be uncomfortable for a first-timer", "Doesn't fold or compress, so it still takes up some storage space"]
+      "pros": [
+        "Holds its shape far better than cheap foam rollers over time",
+        "Compact and light enough to keep in a gym bag",
+        "Comes with free instructional videos for people new to rolling"
+      ],
+      "cons": [
+        "Firmer than it looks, which can be uncomfortable for a first-timer",
+        "Doesn't fold or compress, so it still takes up some storage space"
+      ]
     },
     {
       "productId": "wod-nation-attack-speed-jump-rope",
@@ -75,8 +125,15 @@
       "badge": "Best Stocking Filler",
       "rating": 3.9,
       "blurb": "A proper speed rope rather than a toy skipping rope, and one of the cheapest genuinely good gifts on this list. It's an easy add-on to a bigger present, or a lighthearted gift on its own for someone who already has the big-ticket kit.",
-      "pros": ["Smooth ball-bearing swivel makes faster skipping comfortable", "Cable length is adjustable to the recipient's height", "Small and light enough to post or stuff in a stocking"],
-      "cons": ["Cable can kink if stored coiled too tightly", "Takes practice to use well on anything other than a hard, flat floor"]
+      "pros": [
+        "Smooth ball-bearing swivel makes faster skipping comfortable",
+        "Cable length is adjustable to the recipient's height",
+        "Small and light enough to post or stuff in a stocking"
+      ],
+      "cons": [
+        "Cable can kink if stored coiled too tightly",
+        "Takes practice to use well on anything other than a hard, flat floor"
+      ]
     },
     {
       "productId": "manduka-pro-yoga-mat",
@@ -84,8 +141,15 @@
       "badge": "Best for Yoga & Mobility",
       "rating": 4.5,
       "blurb": "A genuine investment-piece yoga mat for someone who already practices regularly, rather than a one-off cheap mat that curls up and perishes within a year. It comes with a lifetime guarantee from Manduka, which says a lot about how long it's built to last.",
-      "pros": ["Dense, closed-cell surface that doesn't absorb sweat or odour over time", "Lifetime guarantee backs up the premium price", "Thick cushioning is noticeably kinder on joints than budget mats"],
-      "cons": ["Expensive relative to most yoga mats", "Needs an initial break-in period before grip feels at its best"]
+      "pros": [
+        "Dense, closed-cell surface that doesn't absorb sweat or odour over time",
+        "Lifetime guarantee backs up the premium price",
+        "Thick cushioning is noticeably kinder on joints than budget mats"
+      ],
+      "cons": [
+        "Expensive relative to most yoga mats",
+        "Needs an initial break-in period before grip feels at its best"
+      ]
     },
     {
       "productId": "concept2-model-d-rowing-machine",
@@ -93,8 +157,15 @@
       "badge": "Premium Pick",
       "rating": 4.8,
       "blurb": "The rowing machine serious fitness people already ask for by name. It's a genuine investment rather than an impulse buy, but for someone committed to home cardio it delivers a full-body workout that most other machines on this list can't match.",
-      "pros": ["Trusted, commercial-grade build that lasts for years of regular use", "PM5 monitor and free online logbook add real long-term motivation", "Low-impact full-body workout suitable for most fitness levels"],
-      "cons": ["Significant price and size commitment compared to everything else here", "Takes some practice to learn good rowing technique"]
+      "pros": [
+        "Trusted, commercial-grade build that lasts for years of regular use",
+        "PM5 monitor and free online logbook add real long-term motivation",
+        "Low-impact full-body workout suitable for most fitness levels"
+      ],
+      "cons": [
+        "Significant price and size commitment compared to everything else here",
+        "Takes some practice to learn good rowing technique"
+      ]
     }
   ]
 }

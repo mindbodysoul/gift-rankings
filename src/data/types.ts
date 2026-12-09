@@ -46,6 +46,10 @@ export type ResolvedGiftItem = Product & GuideEntry;
 export interface RankingPage {
   title: string;
   slug: string;
+  // Broad grouping for the guides directory's category filter, e.g.
+  // "Kitchen & Coffee", "Audio & Tech". Not a taxonomy a product belongs to -
+  // a property of the guide itself, same as title/description.
+  category: string;
   description: string;
   updated: string; // human-readable, e.g. "December 2026" — display only
   updatedISO: string; // e.g. "2026-12-04" — the date this guide's data was actually last checked

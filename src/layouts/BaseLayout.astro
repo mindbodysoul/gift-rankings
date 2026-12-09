@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import SiteSearch from "../components/SiteSearch.astro";
+import ShortlistDrawer from "../components/ShortlistDrawer.astro";
 import { primaryNav } from "../config/navigation";
 import { isNetlify, isCloudflarePreview } from "../lib/deployEnv";
 
@@ -49,6 +50,7 @@ const shouldNoindex = noindex || isCloudflarePreview;
           <img src={`${base}logo.png`} alt="Gift Rankings" class="logo-image" />
         </a>
         <SiteSearch />
+        <ShortlistDrawer />
       </div>
     </div>
     <header class="site-header">

@@ -1,6 +1,7 @@
 {
   "title": "Top 10 Automatic Watches",
   "slug": "best-automatic-watches-uk",
+  "category": "Luxury Gifts",
   "description": "From a genuine £180 first automatic to a 300m Swiss diver worth saving up for, these are the automatic watches worth buying as a gift in the UK right now.",
   "updated": "December 2026",
   "updatedISO": "2026-12-08",
@@ -12,8 +13,15 @@
       "badge": "Best Overall",
       "rating": 4.6,
       "blurb": "The watch to buy when you're not sure what someone actually wants: a genuine automatic movement, a rugged everyday build, and a design confident enough that it never looks like a budget gift. It's the one entry-level automatic that keeps getting recommended years after launch, which says more about it than any spec sheet.",
-      "pros": ["Real automatic movement for a low outlay", "Robust everyday build, 100m water resistance", "Widely regarded as the benchmark first automatic"],
-      "cons": ["No hacking seconds or hand-winding", "Stock strap feels basic next to the watch itself"]
+      "pros": [
+        "Real automatic movement for a low outlay",
+        "Robust everyday build, 100m water resistance",
+        "Widely regarded as the benchmark first automatic"
+      ],
+      "cons": [
+        "No hacking seconds or hand-winding",
+        "Stock strap feels basic next to the watch itself"
+      ]
     },
     {
       "productId": "orient-bambino-version-2",
@@ -21,8 +29,15 @@
       "badge": "Best Dress Watch",
       "rating": 4.4,
       "blurb": "A proper dress watch for someone who wants to look sharp without the Swiss price tag. The dial has enough presence to read as a \"real\" gift rather than a stopgap, and it comes with the kind of box and paperwork that makes unwrapping it feel like an occasion.",
-      "pros": ["Elegant dress-watch looks well above its price", "Hand-winding as well as automatic", "Comes presented well for gifting"],
-      "cons": ["Domed mineral crystal rather than sapphire", "Formal styling only suits dressier outfits"]
+      "pros": [
+        "Elegant dress-watch looks well above its price",
+        "Hand-winding as well as automatic",
+        "Comes presented well for gifting"
+      ],
+      "cons": [
+        "Domed mineral crystal rather than sapphire",
+        "Formal styling only suits dressier outfits"
+      ]
     },
     {
       "productId": "citizen-tsuyosa-nj0200-50m",
@@ -30,8 +45,15 @@
       "badge": "Best Design Under £250",
       "rating": 4.2,
       "blurb": "The design pick for someone who wants their watch to look distinctive from across the room. The faceted, integrated-bracelet case punches well above its price, and it's an easy recommendation for anyone who's into watches but hasn't committed to spending serious money yet.",
-      "pros": ["Striking faceted case and integrated bracelet", "Genuine automatic movement, no battery", "Comfortable, well-finished bracelet for the price"],
-      "cons": ["Only 42 hours of power reserve", "Running a few seconds fast or slow isn't unusual at this price"]
+      "pros": [
+        "Striking faceted case and integrated bracelet",
+        "Genuine automatic movement, no battery",
+        "Comfortable, well-finished bracelet for the price"
+      ],
+      "cons": [
+        "Only 42 hours of power reserve",
+        "Running a few seconds fast or slow isn't unusual at this price"
+      ]
     },
     {
       "productId": "tissot-prx-powermatic-80",
@@ -39,8 +61,15 @@
       "badge": "Best Everyday Luxury",
       "rating": 4.7,
       "blurb": "The watch that keeps coming up as the smart move once a budget passes £500: an integrated steel bracelet that nods to 1970s sports-watch design, a genuine Swiss automatic movement, and none of the usual brand premium for the privilege. It reads as a much more expensive watch than it is.",
-      "pros": ["80-hour power reserve from the Powermatic 80 movement", "Integrated bracelet design looks far pricier than it is", "Sapphire crystal and 100m water resistance"],
-      "cons": ["Popularity means some models sell out or get marked up", "Bracelet sizing can be fiddly to adjust at home"]
+      "pros": [
+        "80-hour power reserve from the Powermatic 80 movement",
+        "Integrated bracelet design looks far pricier than it is",
+        "Sapphire crystal and 100m water resistance"
+      ],
+      "cons": [
+        "Popularity means some models sell out or get marked up",
+        "Bracelet sizing can be fiddly to adjust at home"
+      ]
     },
     {
       "productId": "hamilton-khaki-field-auto",
@@ -48,8 +77,15 @@
       "badge": "Best Field Watch",
       "rating": 4.5,
       "blurb": "A Swiss-made field watch with a century of military pedigree behind the design, which makes it an easy gift for someone who wants \"a proper watch\" without it looking flashy. It goes from desk to hiking trail without ever looking out of place.",
-      "pros": ["Swiss Made with a long power reserve", "Genuinely versatile, dressy enough and tough enough", "Sapphire crystal as standard"],
-      "cons": ["Design has barely changed in years, so it won't feel \"new\"", "Canvas strap feels basic for the price"]
+      "pros": [
+        "Swiss Made with a long power reserve",
+        "Genuinely versatile, dressy enough and tough enough",
+        "Sapphire crystal as standard"
+      ],
+      "cons": [
+        "Design has barely changed in years, so it won't feel \"new\"",
+        "Canvas strap feels basic for the price"
+      ]
     },
     {
       "productId": "orient-kamasu",
@@ -57,8 +93,15 @@
       "badge": "Best Budget Diver",
       "rating": 4.3,
       "blurb": "Give this to someone who actually wears their watch into the sea, the gym, or the shower without a second thought. It's a proper 200m diver with sapphire crystal and an in-house movement, at a price that undercuts almost every rival with the same spec sheet.",
-      "pros": ["200m water resistance with a screw-down crown", "Sapphire crystal at a budget price", "In-house automatic movement, not an outsourced one"],
-      "cons": ["Chunkier on the wrist than a dress watch", "Bracelet quality trails the case and movement"]
+      "pros": [
+        "200m water resistance with a screw-down crown",
+        "Sapphire crystal at a budget price",
+        "In-house automatic movement, not an outsourced one"
+      ],
+      "cons": [
+        "Chunkier on the wrist than a dress watch",
+        "Bracelet quality trails the case and movement"
+      ]
     },
     {
       "productId": "seiko-presage-cocktail-time-srpl64",
@@ -66,8 +109,15 @@
       "badge": "Best Conversation Starter",
       "rating": 4.3,
       "blurb": "The pick for a gift that starts a conversation rather than just gets admired once. The textured dial is genuinely distinctive and the cocktail-inspired naming gives it a story to tell, which matters more than people admit when they're showing off a new watch.",
-      "pros": ["Distinctive textured dial, not a generic sunburst", "Dressy enough for smart occasions", "Seiko's dependable 4R-series movement inside"],
-      "cons": ["Only around 41 hours of power reserve", "Thinner lugs mean fewer strap options later"]
+      "pros": [
+        "Distinctive textured dial, not a generic sunburst",
+        "Dressy enough for smart occasions",
+        "Seiko's dependable 4R-series movement inside"
+      ],
+      "cons": [
+        "Only around 41 hours of power reserve",
+        "Thinner lugs mean fewer strap options later"
+      ]
     },
     {
       "productId": "tissot-gentleman-powermatic-80",
@@ -75,8 +125,15 @@
       "badge": "Best Classic Dress Watch",
       "rating": 4.1,
       "blurb": "For the person whose style leans classic rather than sporty, this is the more formal sibling to the PRX: a clean dial, a leather strap, and the same long-running Swiss movement underneath. It feels like a watch someone will still be wearing in ten years.",
-      "pros": ["Long 80-hour power reserve", "Restrained, genuinely classic dial design", "Swiss Made at a realistic price for the segment"],
-      "cons": ["Leather strap will need replacing eventually", "Less eye-catching than sportier options at a similar price"]
+      "pros": [
+        "Long 80-hour power reserve",
+        "Restrained, genuinely classic dial design",
+        "Swiss Made at a realistic price for the segment"
+      ],
+      "cons": [
+        "Leather strap will need replacing eventually",
+        "Less eye-catching than sportier options at a similar price"
+      ]
     },
     {
       "productId": "frederique-constant-classics-automatic",
@@ -84,8 +141,15 @@
       "badge": "Best Swiss Splurge",
       "rating": 4.0,
       "blurb": "A step into proper Swiss watchmaking territory for a gift that's meant to mark something significant — a big birthday, a promotion, an anniversary. It's understated rather than showy, which is exactly the point at this level.",
-      "pros": ["Genuine Swiss luxury positioning and finishing", "Classic dial design that won't date", "Visible movement detailing through the caseback"],
-      "cons": ["Price jump over the mid-range picks on this list is steep", "Understated design means it won't impress anyone who doesn't already know watches"]
+      "pros": [
+        "Genuine Swiss luxury positioning and finishing",
+        "Classic dial design that won't date",
+        "Visible movement detailing through the caseback"
+      ],
+      "cons": [
+        "Price jump over the mid-range picks on this list is steep",
+        "Understated design means it won't impress anyone who doesn't already know watches"
+      ]
     },
     {
       "productId": "longines-hydroconquest-automatic",
@@ -93,8 +157,15 @@
       "badge": "Best Premium Pick",
       "rating": 4.4,
       "blurb": "The splurge pick for someone who already has a couple of watches and will appreciate the difference a heritage Swiss brand makes. It's a genuinely capable 300m dive watch with the kind of ceramic-bezel finishing usually reserved for watches twice the price, built by a name with real history behind it.",
-      "pros": ["300m water resistance with a ceramic bezel insert", "Longines' in-house-based automatic movement", "Heritage Swiss brand recognition"],
-      "cons": ["Serious money for a gift, best reserved for milestone occasions", "Overkill if the recipient doesn't already wear watches regularly"]
+      "pros": [
+        "300m water resistance with a ceramic bezel insert",
+        "Longines' in-house-based automatic movement",
+        "Heritage Swiss brand recognition"
+      ],
+      "cons": [
+        "Serious money for a gift, best reserved for milestone occasions",
+        "Overkill if the recipient doesn't already wear watches regularly"
+      ]
     }
   ]
 }

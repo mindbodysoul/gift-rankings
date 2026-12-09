@@ -1,6 +1,7 @@
 {
   "title": "Top 10 Cookware Sets",
   "slug": "best-cookware-sets-uk",
+  "category": "Kitchen & Coffee",
   "description": "From budget non-stick starter sets to tri-ply stainless steel that gets handed down for decades, these are the cookware sets worth buying as a gift in the UK right now.",
   "updated": "December 2026",
   "updatedISO": "2026-12-08",
@@ -12,8 +13,15 @@
       "badge": "Best Overall",
       "rating": 4.5,
       "blurb": "A genuinely safe gift pick — mirror-polished stainless steel that looks the part on a hob or in a cupboard, backed by a recognisable celebrity-chef name that reassures non-cooks buying for someone else. The 10-year guarantee means it's built to be used daily rather than admired once and shelved.",
-      "pros": ["Recognisable, giftable branding", "10-year guarantee", "Heat indicator shows when the pan's actually ready to cook on"],
-      "cons": ["Stainless steel needs oil/technique to stop sticking, unlike a non-stick set", "Glass lids add weight and can chip if dropped"]
+      "pros": [
+        "Recognisable, giftable branding",
+        "10-year guarantee",
+        "Heat indicator shows when the pan's actually ready to cook on"
+      ],
+      "cons": [
+        "Stainless steel needs oil/technique to stop sticking, unlike a non-stick set",
+        "Glass lids add weight and can chip if dropped"
+      ]
     },
     {
       "productId": "circulon-steelshield-s-series-5",
@@ -21,8 +29,15 @@
       "badge": "Best Hybrid Non-Stick",
       "rating": 4.4,
       "blurb": "The pick for someone who wants the easy food-release of non-stick but the durability of stainless steel — Circulon's raised steel discs let you use metal utensils without scratching through the coating, which is the single biggest complaint about ordinary non-stick pans.",
-      "pros": ["Metal-utensil safe, unusual for a non-stick pan", "Comes with a slotted turner included", "Stay-cool handles"],
-      "cons": ["Heavier than plain non-stick pans of the same size", "Hand-washing recommended even though it's listed dishwasher-safe, to protect the coating long-term"]
+      "pros": [
+        "Metal-utensil safe, unusual for a non-stick pan",
+        "Comes with a slotted turner included",
+        "Stay-cool handles"
+      ],
+      "cons": [
+        "Heavier than plain non-stick pans of the same size",
+        "Hand-washing recommended even though it's listed dishwasher-safe, to protect the coating long-term"
+      ]
     },
     {
       "productId": "tefal-induction-non-stick-5pc",
@@ -30,8 +45,15 @@
       "badge": "Best Value",
       "rating": 4.2,
       "blurb": "The set to buy for someone setting up a kitchen from scratch who just wants pans that work well without overthinking it. It's an Amazon bestseller for a reason — induction-ready, PFOA-free coating, and priced low enough that it doesn't feel like a weighty gift decision.",
-      "pros": ["Works on every hob type including induction", "Thermo-Signal spot shows when to add food", "Affordable enough to pair with a cookbook or other kitchen gift"],
-      "cons": ["Non-stick coating won't last as long as stainless or hard-anodised", "Handles aren't as premium-feeling as pricier sets"]
+      "pros": [
+        "Works on every hob type including induction",
+        "Thermo-Signal spot shows when to add food",
+        "Affordable enough to pair with a cookbook or other kitchen gift"
+      ],
+      "cons": [
+        "Non-stick coating won't last as long as stainless or hard-anodised",
+        "Handles aren't as premium-feeling as pricier sets"
+      ]
     },
     {
       "productId": "amazon-basics-non-stick-8pc",
@@ -39,8 +61,15 @@
       "badge": "Best Budget",
       "rating": 3.9,
       "blurb": "Not an exciting gift, but an honest one for a student or someone moving into their first place — eight pieces covering frying pans, saucepans and a casserole for less than the price of one premium pan.",
-      "pros": ["Covers a full starter kitchen in one box", "Soft-touch handles stay cool on the hob", "Very low price point for the piece count"],
-      "cons": ["Coating wears faster than the more expensive sets on this list", "Feels noticeably lighter/thinner than mid-range cookware"]
+      "pros": [
+        "Covers a full starter kitchen in one box",
+        "Soft-touch handles stay cool on the hob",
+        "Very low price point for the piece count"
+      ],
+      "cons": [
+        "Coating wears faster than the more expensive sets on this list",
+        "Feels noticeably lighter/thinner than mid-range cookware"
+      ]
     },
     {
       "productId": "le-creuset-3-ply-stainless-4pc",
@@ -48,8 +77,15 @@
       "badge": "Best Premium",
       "rating": 4.8,
       "blurb": "The splurge pick for someone who already owns Le Creuset cast iron, or has made it clear they want it. Tri-ply construction with an aluminium core means even heating across the base, and it's the kind of set that gets handed down rather than replaced.",
-      "pros": ["Genuine tri-ply construction, not just a thin steel shell", "Oven-safe and built for decades of use", "Recognisable premium brand for a special-occasion gift"],
-      "cons": ["Expensive for four pieces", "Overkill as a gift for a casual or infrequent cook"]
+      "pros": [
+        "Genuine tri-ply construction, not just a thin steel shell",
+        "Oven-safe and built for decades of use",
+        "Recognisable premium brand for a special-occasion gift"
+      ],
+      "cons": [
+        "Expensive for four pieces",
+        "Overkill as a gift for a casual or infrequent cook"
+      ]
     },
     {
       "productId": "greenpan-valencia-pro-11pc",
@@ -57,8 +93,15 @@
       "badge": "Best Ceramic Non-Stick",
       "rating": 4.3,
       "blurb": "For a gift recipient who's specifically trying to cut down on PTFE/PFAS cookware, this is a genuinely complete set rather than just a frying pan — hard-anodised bodies with a diamond-infused ceramic coating and a 5-year non-stick warranty.",
-      "pros": ["PFAS-free ceramic coating with a 5-year warranty on it", "11 pieces covers saucepans, sauté pan, stockpot and frying pans", "Induction compatible"],
-      "cons": ["Ceramic non-stick coatings generally need lower heat and gentler utensils than stainless", "A big box to wrap or store if cupboard space is tight"]
+      "pros": [
+        "PFAS-free ceramic coating with a 5-year warranty on it",
+        "11 pieces covers saucepans, sauté pan, stockpot and frying pans",
+        "Induction compatible"
+      ],
+      "cons": [
+        "Ceramic non-stick coatings generally need lower heat and gentler utensils than stainless",
+        "A big box to wrap or store if cupboard space is tight"
+      ]
     },
     {
       "productId": "jamie-oliver-cooks-classics-5pc",
@@ -66,8 +109,15 @@
       "badge": "Best for Beginners",
       "rating": 4.1,
       "blurb": "A friendlier gift than a stainless-steel set for someone who's still building confidence in the kitchen — the hard-anodised non-stick coating is forgiving of overcooked eggs and the glass lids make it easy to keep an eye on what's simmering.",
-      "pros": ["Non-stick, so more forgiving to cook with than stainless", "Glass lids to watch food without lifting them", "Oven-safe and induction-compatible"],
-      "cons": ["Non-stick coating will eventually need replacing, unlike stainless", "Black finish shows scratches and wear more visibly over time"]
+      "pros": [
+        "Non-stick, so more forgiving to cook with than stainless",
+        "Glass lids to watch food without lifting them",
+        "Oven-safe and induction-compatible"
+      ],
+      "cons": [
+        "Non-stick coating will eventually need replacing, unlike stainless",
+        "Black finish shows scratches and wear more visibly over time"
+      ]
     },
     {
       "productId": "joseph-joseph-space-steel-5pc",
@@ -75,8 +125,15 @@
       "badge": "Best Space-Saving",
       "rating": 4.2,
       "blurb": "The pick for someone in a small flat or with limited cupboard space — the handles fold flat so the pans nest inside each other, cutting storage space by roughly half versus a normal set. It's a genuinely clever bit of design that makes a thoughtful-feeling gift rather than just another pan set.",
-      "pros": ["Folding handles make a real difference to cupboard space", "3-ply stainless steel construction, not a gimmick over cheap pans", "Works well as a talking-point gift, not just a functional one"],
-      "cons": ["Folding handle mechanism is another moving part that could wear out over years of use", "Costs more than a fixed-handle set of similar quality"]
+      "pros": [
+        "Folding handles make a real difference to cupboard space",
+        "3-ply stainless steel construction, not a gimmick over cheap pans",
+        "Works well as a talking-point gift, not just a functional one"
+      ],
+      "cons": [
+        "Folding handle mechanism is another moving part that could wear out over years of use",
+        "Costs more than a fixed-handle set of similar quality"
+      ]
     },
     {
       "productId": "circulon-steelshield-induction-6pc",
@@ -84,8 +141,15 @@
       "badge": "Best for Big Kitchens",
       "rating": 4.4,
       "blurb": "The right-sized gift for someone who cooks a lot and has run out of pans — six pieces of the same SteelShield hybrid non-stick/stainless technology as Circulon's smaller sets, just enough to replace an entire mismatched cupboard in one go.",
-      "pros": ["Covers more cooking situations than a basic 4-5 piece set", "Same metal-utensil-safe hybrid coating as Circulon's other sets", "Good gift for someone replacing old, worn-out cookware wholesale"],
-      "cons": ["Takes up more storage space than smaller sets", "A bigger spend than most people choose to make as a one-off gift"]
+      "pros": [
+        "Covers more cooking situations than a basic 4-5 piece set",
+        "Same metal-utensil-safe hybrid coating as Circulon's other sets",
+        "Good gift for someone replacing old, worn-out cookware wholesale"
+      ],
+      "cons": [
+        "Takes up more storage space than smaller sets",
+        "A bigger spend than most people choose to make as a one-off gift"
+      ]
     },
     {
       "productId": "prestige-scratch-guard-5pc",
@@ -93,8 +157,15 @@
       "badge": "Best Budget Stainless",
       "rating": 3.8,
       "blurb": "A sensible middle-ground gift for someone who wants the easy-clean look of stainless steel without stainless-steel prices — the toughened non-stick coating is designed to resist scratching better than Prestige's standard lines, aimed squarely at everyday family cooking.",
-      "pros": ["Stainless-steel look at a non-stick price", "Scratch-resistant coating holds up better than basic non-stick", "Induction suitable"],
-      "cons": ["Still a non-stick coating underneath, so it won't last as long as true stainless steel", "Fewer standout features than the pricier sets on this list"]
+      "pros": [
+        "Stainless-steel look at a non-stick price",
+        "Scratch-resistant coating holds up better than basic non-stick",
+        "Induction suitable"
+      ],
+      "cons": [
+        "Still a non-stick coating underneath, so it won't last as long as true stainless steel",
+        "Fewer standout features than the pricier sets on this list"
+      ]
     }
   ]
 }
