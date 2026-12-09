@@ -1,12 +1,20 @@
 :root {
-  --blue: #17468c;
+  --blue: #001333;
+  --blue-hover: #14284b;
+  --secondary-container: #dce2f6;
   --yellow: #f6b900;
-  --text: #202020;
-  --muted: #555555;
+  --text: #1b1b1e;
+  --muted: #44474e;
+  --canvas: #fbf8fc;
   --bg: #ffffff;
-  --border: #d9d9d9;
+  --surface-low: #f5f3f6;
+  --surface-mid: #efedf1;
+  --border: #c5c6cf;
   --positive: #187548;
-  font-family: "Source Sans 3", Arial, Helvetica, sans-serif;
+  --font-body: "Red Hat Text", system-ui, sans-serif;
+  --font-display: "Caladea", Georgia, serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, monospace;
+  font-family: var(--font-body);
 }
 
 * {
@@ -15,12 +23,17 @@
 
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: var(--canvas);
+  background-image:
+    linear-gradient(rgba(197, 198, 207, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(197, 198, 207, 0.22) 1px, transparent 1px);
+  background-size: 28px 28px;
   color: var(--text);
   line-height: 1.45;
 }
 
 h1, h2, h3 {
+  font-family: var(--font-display);
   font-weight: 700;
 }
 
@@ -101,10 +114,11 @@ a {
   width: 100%;
   padding: 0.45rem 0.7rem;
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 2px;
   font-family: inherit;
   font-size: 0.9rem;
   color: var(--text);
+  background: #ffffff;
 }
 
 .site-search-input:focus-visible {
@@ -123,7 +137,7 @@ a {
   list-style: none;
   background: #ffffff;
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 2px;
   max-height: 320px;
   overflow-y: auto;
 }
@@ -137,7 +151,7 @@ a {
 }
 
 .site-search-results li a:hover {
-  background: var(--border);
+  background: var(--surface-mid);
 }
 
 main {
@@ -193,44 +207,49 @@ main {
 }
 
 .ranking-header {
-  background: var(--blue);
-  color: #ffffff;
-  margin: 0 -1.5rem;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin: 1rem 0 0;
   padding: 1.5rem;
 }
 
 .ranking-header h1 {
   margin: 0 0 0.4rem;
-  font-size: 1.6rem;
+  font-size: 1.8rem;
 }
 
 .ranking-header .description {
-  color: #ffffff;
+  color: var(--muted);
   max-width: 65ch;
   margin: 0 0 0.4rem;
 }
 
 .ranking-header .updated {
-  color: #d9e2f0;
-  font-size: 0.8rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
   margin: 0;
 }
 
 .home-hero {
-  background: var(--blue);
-  color: #ffffff;
-  margin: 0 -1.5rem;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin: 1rem 0 0;
   padding: 1.75rem 1.5rem;
 }
 
 .home-hero h1 {
   margin: 0 0 0.4rem;
-  font-size: 1.8rem;
+  font-size: 2rem;
 }
 
 .home-hero p {
   margin: 0;
-  color: #d9e2f0;
+  color: var(--muted);
 }
 
 .methodology {
@@ -239,7 +258,7 @@ main {
   padding: 0.75rem 1rem;
   background: #ffffff;
   border: 1px solid var(--border);
-  border-left: 4px solid var(--blue);
+  border-top: 2px solid var(--blue);
   border-radius: 4px;
   font-size: 0.85rem;
   color: var(--text);
@@ -283,7 +302,7 @@ main {
 .preset-button {
   background: #ffffff;
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 2px;
   padding: 0.35rem 0.7rem;
   font-size: 0.82rem;
   font-weight: 600;
@@ -312,7 +331,7 @@ main {
   background: var(--blue);
   color: #ffffff;
   padding: 0.6rem 1rem;
-  border-radius: 4px;
+  border-radius: 2px;
   margin-top: 0.75rem;
   display: flex;
   align-items: center;
@@ -328,7 +347,7 @@ main {
   background: var(--yellow);
   color: var(--text);
   border: none;
-  border-radius: 4px;
+  border-radius: 2px;
   padding: 0.4rem 0.8rem;
   font-weight: 700;
   font-size: 0.85rem;
@@ -354,9 +373,14 @@ main {
   vertical-align: top;
 }
 
+.compare-table td {
+  font-family: var(--font-mono);
+}
+
 .compare-table th {
   background: var(--blue);
   color: #ffffff;
+  font-family: var(--font-body);
 }
 
 .evidence-details {
@@ -368,6 +392,37 @@ main {
   cursor: pointer;
   color: var(--blue);
   font-weight: 600;
+}
+
+.offers-table-wrap {
+  margin: 0.75rem 0;
+  overflow-x: auto;
+}
+
+.offers-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.offers-table caption {
+  text-align: left;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+
+.offers-table th,
+.offers-table td {
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.55rem;
+  text-align: left;
+}
+
+.offers-table td:last-child {
+  font-family: var(--font-mono);
 }
 
 .youtube-embed {
@@ -398,13 +453,14 @@ main {
   flex-shrink: 0;
   width: 2.25rem;
   height: 2.25rem;
-  border-radius: 4px;
+  border-radius: 2px;
   background: var(--blue);
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-weight: 600;
   font-size: 0.95rem;
 }
 
@@ -414,7 +470,7 @@ main {
   height: 110px;
   object-fit: contain;
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 2px;
   background: #ffffff;
 }
 
@@ -433,14 +489,16 @@ main {
 
 .badge {
   display: inline-block;
-  background: var(--blue);
-  color: #ffffff;
-  font-size: 0.68rem;
+  color: var(--blue);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
-  padding: 0.15rem 0.45rem;
-  border-radius: 4px;
+  letter-spacing: 0.04em;
+}
+
+.badge::before {
+  content: "· ";
 }
 
 .rating-row {
@@ -458,6 +516,7 @@ main {
 
 .rating-number {
   color: var(--muted);
+  font-family: var(--font-mono);
   font-size: 0.82rem;
 }
 
@@ -471,7 +530,8 @@ main {
 
 .item-body .price {
   color: var(--text);
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-weight: 600;
   margin: 0 0 0.4rem;
 }
 
@@ -487,6 +547,7 @@ main {
 }
 
 .pros-cons h3 {
+  font-family: var(--font-body);
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -515,7 +576,7 @@ main {
   color: var(--text);
   text-decoration: none;
   padding: 0.55rem 1.1rem;
-  border-radius: 4px;
+  border-radius: 2px;
   font-size: 0.9rem;
   font-weight: 700;
   border: 1px solid #c99400;

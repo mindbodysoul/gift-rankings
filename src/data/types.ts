@@ -8,7 +8,15 @@ export interface Product {
   // or the Product Advertising API once eligible). Never scraped from elsewhere.
   // Omit rather than fake a placeholder.
   imageUrl?: string;
+  // Additional verified photos, e.g. from an image API (Awin/Impact creative
+  // feeds). Rendering prefers this over imageUrl when present; omit entirely
+  // until a real feed actually supplies these — never backfill with guesses.
+  imageUrls?: string[];
   priceRange: string;
+  // Per-retailer prices for products Awin/Impact track, in addition to the
+  // Amazon listing. Populate only once a real feed confirms both the price
+  // and the link — this stays empty/omitted until that integration is live.
+  offers?: Array<{ retailer: string; price: string; url: string }>;
 }
 
 export interface GuideEntry {

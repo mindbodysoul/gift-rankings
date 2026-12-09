@@ -86,8 +86,13 @@ const itemListJsonLd = {
           data-price-min={parseInt(item.priceRange.match(/\d+/)?.[0] ?? "0", 10)}
         >
           <div class="rank-badge">#{item.rank}</div>
-          {item.imageUrl && (
-            <img class="product-image" src={item.imageUrl} alt={item.name} loading="lazy" />
+          {(item.imageUrls?.[0] ?? item.imageUrl) && (
+            <img
+              class="product-image"
+              src={item.imageUrls?.[0] ?? item.imageUrl}
+              alt={item.name}
+              loading="lazy"
+            />
           )}
           <div class="item-body">
             <div class="title-row">
@@ -105,6 +110,24 @@ const itemListJsonLd = {
             {item.corroboration && <p class="corroboration">✓ {item.corroboration}</p>}
             <details class="evidence-details">
               <summary>Evidence and reasoning</summary>
+              {item.offers && item.offers.length > 0 && (
+                <div class="offers-table-wrap">
+                  <table class="offers-table">
+                    <caption>UK retailer prices</caption>
+                    <thead>
+                      <tr><th>Retailer</th><th>Price</th></tr>
+                    </thead>
+                    <tbody>
+                      {item.offers.map((offer) => (
+                        <tr>
+                          <td><a href={offer.url} target="_blank" rel="nofollow sponsored noopener">{offer.retailer}</a></td>
+                          <td>{offer.price}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
               <div class="pros-cons">
                 <div class="pros">
                   <h3>Pros</h3>
