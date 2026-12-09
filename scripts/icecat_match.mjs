@@ -132,7 +132,12 @@ async function main() {
 
   for (const product of products) {
     const brand = extractBrand(product.name);
-    const candidates = extractCandidates(product.name, brand);
+    // A verified mpn (src/content/products/*.json) is a real researched
+    // identifier, not a guess — always try it first, ahead of the heuristic
+    // candidates extracted from the name.
+    const candidates = product.mpn
+      ? [product.mpn, ...extractCandidates(product.name, brand).filter((c) => c !== product.mpn)]
+      : extractCandidates(product.name, brand);
 
     let match = null;
     const attempts = [];

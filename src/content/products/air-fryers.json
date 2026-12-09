@@ -4,60 +4,70 @@
       "id": "ninja-foodi-max-dual-zone-af400uk",
       "name": "Ninja Foodi MAX Dual Zone AF400UK",
       "asin": "B09BZR9JFG",
+      "mpn": "AF400UK",
       "priceRange": "£150–£180"
     },
     {
       "id": "philips-na555-09",
       "name": "Philips NA555/09",
       "asin": "B0DQLM3KFX",
+      "mpn": "NA555/09",
       "priceRange": "£150–£200"
     },
     {
       "id": "instant-vortex-plus-dual-drawer",
       "name": "Instant Vortex Plus Dual Drawer",
       "asin": "B09CLGK3G5",
+      "mpn": "140-3126-01-UK",
       "priceRange": "£90–£120"
     },
     {
       "id": "salter-crisp-and-go",
       "name": "Salter Crisp and Go",
       "asin": "B0GSSQGHDB",
+      "mpn": "EK6757",
       "priceRange": "£30–£40"
     },
     {
       "id": "cuisinart-tri-zone-13-6l",
       "name": "Cuisinart Tri Zone 13.6L Air Fryer & Oven",
       "asin": "B0FKBZMVFR",
+      "mpn": "AFT13XSSU",
       "priceRange": "£200–£250"
     },
     {
       "id": "tefal-easy-fry-pizza-fw4018g0",
       "name": "Tefal Easy Fry Pizza FW4018G0",
       "asin": "B0DLCG59Y7",
+      "mpn": "FW4018G0",
       "priceRange": "£90–£110"
     },
     {
       "id": "ninja-air-fryer-max-af160uk",
       "name": "Ninja Air Fryer Max AF160UK",
       "asin": "B07Y3KDL7R",
+      "mpn": "AF160UK",
       "priceRange": "£90–£110"
     },
     {
       "id": "tower-vortx-dual-basket",
       "name": "Tower Vortx Dual Basket",
       "asin": "B09GBDY9D6",
+      "mpn": "T17088",
       "priceRange": "£60–£80"
     },
     {
       "id": "cosori-lite-4l",
       "name": "COSORI Lite 4L",
       "asin": "B09Z6X261D",
+      "mpn": "CAF-LI401S",
       "priceRange": "£50–£70"
     },
     {
       "id": "philips-essential-airfryer-xl",
       "name": "Philips Essential Airfryer XL",
       "asin": "B08KQHCCDK",
+      "mpn": "HD9270/91",
       "priceRange": "£110–£140"
     }
   ]

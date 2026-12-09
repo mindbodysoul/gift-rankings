@@ -1,14 +1,71 @@
 {
   "products": [
-    { "id": "tefal-jamie-oliver-cooks-direct", "name": "Tefal Jamie Oliver Cook's Direct Stainless Steel 5 Piece Cookware Set", "asin": "B08TX7L71P", "priceRange": "£150–£200" },
-    { "id": "circulon-steelshield-s-series-5", "name": "Circulon SteelShield S Series Stainless Steel Pan Set of 5", "asin": "B09GPPCNP6", "priceRange": "£150–£200" },
-    { "id": "tefal-induction-non-stick-5pc", "name": "Tefal Induction Non-Stick Cookware Set, 5 Pieces", "asin": "B0CSG2JHM2", "priceRange": "£60–£80" },
-    { "id": "amazon-basics-non-stick-8pc", "name": "Amazon Basics Non-Stick Pot and Pan Set, 8-Piece", "asin": "B074817DK1", "priceRange": "£40–£60" },
-    { "id": "le-creuset-3-ply-stainless-4pc", "name": "Le Creuset 3-Ply Stainless Steel Cookware Set, 4 Pieces", "asin": "B0038ONIHW", "priceRange": "£300–£400" },
-    { "id": "greenpan-valencia-pro-11pc", "name": "GreenPan Valencia Pro Hard Anodised 11-Piece Ceramic Non-Stick Set", "asin": "B071HVQL76", "priceRange": "£220–£280" },
-    { "id": "jamie-oliver-cooks-classics-5pc", "name": "Jamie Oliver by Tefal Cook's Classics Pots & Pans Set, 5 Pieces", "asin": "B08TX5DM35", "priceRange": "£140–£180" },
-    { "id": "joseph-joseph-space-steel-5pc", "name": "Joseph Joseph Space Steel 5-Piece Stainless-Steel Set with Folding Handles", "asin": "B0FL82TTS7", "priceRange": "£150–£200" },
-    { "id": "circulon-steelshield-induction-6pc", "name": "Circulon Stainless Steel Induction Cookware Set, 6 Piece", "asin": "B0C7JKQG6H", "priceRange": "£180–£220" },
-    { "id": "prestige-scratch-guard-5pc", "name": "Prestige Scratch Guard Stainless Steel Pots and Pans Set Non Stick, 5 Piece", "asin": "B09QT3GQGR", "priceRange": "£60–£90" }
+    {
+      "id": "tefal-jamie-oliver-cooks-direct",
+      "name": "Tefal Jamie Oliver Cook's Direct Stainless Steel 5 Piece Cookware Set",
+      "asin": "B08TX7L71P",
+      "mpn": "E304S544",
+      "priceRange": "£150–£200"
+    },
+    {
+      "id": "circulon-steelshield-s-series-5",
+      "name": "Circulon SteelShield S Series Stainless Steel Pan Set of 5",
+      "asin": "B09GPPCNP6",
+      "mpn": "70057",
+      "priceRange": "£150–£200"
+    },
+    {
+      "id": "tefal-induction-non-stick-5pc",
+      "name": "Tefal Induction Non-Stick Cookware Set, 5 Pieces",
+      "asin": "B0CSG2JHM2",
+      "mpn": "G155S544",
+      "priceRange": "£60–£80"
+    },
+    {
+      "id": "amazon-basics-non-stick-8pc",
+      "name": "Amazon Basics Non-Stick Pot and Pan Set, 8-Piece",
+      "asin": "B074817DK1",
+      "priceRange": "£40–£60"
+    },
+    {
+      "id": "le-creuset-3-ply-stainless-4pc",
+      "name": "Le Creuset 3-Ply Stainless Steel Cookware Set, 4 Pieces",
+      "asin": "B0038ONIHW",
+      "mpn": "96209100001000",
+      "priceRange": "£300–£400"
+    },
+    {
+      "id": "greenpan-valencia-pro-11pc",
+      "name": "GreenPan Valencia Pro Hard Anodised 11-Piece Ceramic Non-Stick Set",
+      "asin": "B071HVQL76",
+      "priceRange": "£220–£280"
+    },
+    {
+      "id": "jamie-oliver-cooks-classics-5pc",
+      "name": "Jamie Oliver by Tefal Cook's Classics Pots & Pans Set, 5 Pieces",
+      "asin": "B08TX5DM35",
+      "mpn": "H9125S44",
+      "priceRange": "£140–£180"
+    },
+    {
+      "id": "joseph-joseph-space-steel-5pc",
+      "name": "Joseph Joseph Space Steel 5-Piece Stainless-Steel Set with Folding Handles",
+      "asin": "B0FL82TTS7",
+      "mpn": "1000032",
+      "priceRange": "£150–£200"
+    },
+    {
+      "id": "circulon-steelshield-induction-6pc",
+      "name": "Circulon Stainless Steel Induction Cookware Set, 6 Piece",
+      "asin": "B0C7JKQG6H",
+      "mpn": "70330-TE02",
+      "priceRange": "£180–£220"
+    },
+    {
+      "id": "prestige-scratch-guard-5pc",
+      "name": "Prestige Scratch Guard Stainless Steel Pots and Pans Set Non Stick, 5 Piece",
+      "asin": "B09QT3GQGR",
+      "priceRange": "£60–£90"
+    }
   ]
 }
