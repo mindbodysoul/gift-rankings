@@ -4,6 +4,8 @@ import sitemap from '@astrojs/sitemap';
 import { allGuides } from './src/data/guides/index';
 import { isNetlify, isCloudflare, resolveBase, resolveSite } from './src/lib/deployEnv';
 
+import react from '@astrojs/react';
+
 const draftPaths = allGuides
   .filter((g) => g.status !== 'published')
   .map((g) => `/reviews/${g.slug}/`);
@@ -32,10 +34,8 @@ const redirects =
 export default defineConfig({
   site,
   base,
-  integrations: [
-    sitemap({
-      filter: (page) => !draftPaths.some((p) => page.endsWith(p)),
-    }),
-  ],
+  integrations: [sitemap({
+    filter: (page) => !draftPaths.some((p) => page.endsWith(p)),
+  }), react()],
   redirects,
 });
