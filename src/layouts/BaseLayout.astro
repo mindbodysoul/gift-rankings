@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import SiteSearch from "../components/SiteSearch.astro";
 import ShortlistDrawer from "../components/ShortlistDrawer.astro";
+import ScrollProgressRibbon from "../components/ScrollProgressRibbon";
 import { primaryNav } from "../config/navigation";
 import { isNetlify, isCloudflarePreview } from "../lib/deployEnv";
 
@@ -14,6 +15,16 @@ interface Props {
 const { title, description = "Gift rankings and buying guides.", noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+// This is a classic multi-page site, not a client-routed SPA, so there's no
+// persisted React tree to animate a sliding underline across navigations -
+// each link below just gets a static bronze underline via aria-current/CSS
+// when its page is active. The animated version of this pattern (shared
+// layoutId sliding between states) is used instead where it's actually
+// honest: the sort-lens tabs and directory filters, which change state
+// client-side within a single page load.
+function isActiveNavItem(href: string): boolean {
+  return Astro.url.pathname.includes(href);
+}
 // Cloudflare Pages preview deployments (every branch/PR other than
 // production) must never be indexable, regardless of a page's own draft
 // status — this is independent of and in addition to the per-guide
@@ -44,20 +55,28 @@ const shouldNoindex = noindex || isCloudflarePreview;
     <slot name="head" />
   </head>
   <body>
-    <div class="site-header-top">
-      <div class="site-header-inner">
-        <a class="logo" href={base}>
-          <img src={`${base}logo.png`} alt="Gift Rankings" class="logo-image" />
-        </a>
-        <SiteSearch />
-        <ShortlistDrawer />
-      </div>
-    </div>
+    <ScrollProgressRibbon client:load />
     <header class="site-header">
       <div class="site-header-inner">
-        <nav>
-          {primaryNav.map((item) => <a href={`${base}${item.href}`}>{item.label}</a>)}
-        </nav>
+        <div class="site-header-left">
+          <a class="logo" href={base}>
+            <span class="logo-wordmark">Gift Rankings</span>
+          </a>
+          <nav aria-label="Primary categories">
+            {primaryNav.map((item) => (
+              <a
+                href={`${base}${item.href}`}
+                aria-current={isActiveNavItem(item.href) ? "page" : undefined}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+        <div class="site-header-right">
+          <SiteSearch />
+          <ShortlistDrawer />
+        </div>
       </div>
     </header>
 
