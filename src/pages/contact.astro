@@ -2,18 +2,27 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const CONTACT_EMAIL = "asedani@atelio-services.com";
+const base = import.meta.env.BASE_URL;
 ---
 
 <BaseLayout title="Contact" description="Contact Gift Rankings.">
-  <h1>Contact</h1>
-  <p>
-    Spotted something wrong — a discontinued product, an inaccurate price
-    range, a broken link — or have a question about a guide? Get in touch:
-  </p>
-  <p>
-    <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-  </p>
-  <p>
-    We read every message and aim to review corrections promptly.
-  </p>
+  <div class="gh-wrap gr-page">
+    <nav class="gr-crumbs" aria-label="Breadcrumb"><a href={base}>Home</a><span>/</span><span>Contact</span></nav>
+    <header class="gr-meth-hero gr-rise">
+      <div>
+        <p class="gh-eyebrow"><span class="gh-eyebrow-mark"></span> Get in touch</p>
+        <h1>Contact<br /><em>Gift Rankings.</em></h1>
+      </div>
+      <p>
+        Spotted something wrong — a discontinued product, an inaccurate price range, a broken link — or have a
+        question about a guide? Get in touch, or use the <a href={`${base}methodology#report`}>corrections form</a>.
+      </p>
+    </header>
+    <section class="gr-steps">
+      <div class="body" style="padding-top: 26px">
+        <h3><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></h3>
+        <p>We read every message and aim to review corrections promptly.</p>
+      </div>
+    </section>
+  </div>
 </BaseLayout>

@@ -4,20 +4,31 @@ const base = import.meta.env.BASE_URL;
 ---
 
 <BaseLayout title="About" description="About Gift Rankings.">
-  <h1>About Gift Rankings</h1>
-  <p>
-    Gift Rankings is a small, independent UK gift-guide site. We publish Top 10
-    buying guides for gift-worthy products — currently coffee machines, air
-    fryers, and headphones, with more categories planned — and link to the
-    specific products on Amazon UK.
-  </p>
-  <p>
-    We're a new site, run by one person, not a large editorial team with an
-    independent testing lab. See our <a href={`${base}methodology`}>methodology
-    page</a> for exactly what that means for how products are chosen.
-  </p>
-  <p>
-    As an Amazon Associate, this site earns from qualifying purchases made
-    through the links on our guides.
-  </p>
+  <div class="gh-wrap gr-page">
+    <nav class="gr-crumbs" aria-label="Breadcrumb"><a href={base}>Home</a><span>/</span><span>About</span></nav>
+    <header class="gr-meth-hero gr-rise">
+      <div>
+        <p class="gh-eyebrow"><span class="gh-eyebrow-mark"></span> Who we are</p>
+        <h1>About<br /><em>Gift Rankings.</em></h1>
+      </div>
+      <p>
+        Gift Rankings is a small, independent UK gift-guide site. We publish Top 10
+        buying guides for gift-worthy products across kitchen, audio, luxury, beauty
+        and fitness categories, and link to the specific products on Amazon UK.
+      </p>
+    </header>
+    <section class="gr-steps">
+      <div class="body" style="padding-top: 26px">
+        <h3>A small, honest operation</h3>
+        <p>
+          We're a new site, run by one person, not a large editorial team with an
+          independent testing lab. See our <a href={`${base}methodology`}>methodology page</a>
+          for exactly what that means for how products are chosen.
+        </p>
+      </div>
+    </section>
+    <p class="gh-disclosure">
+      As an Amazon Associate, this site earns from qualifying purchases made through the links on our guides.
+    </p>
+  </div>
 </BaseLayout>

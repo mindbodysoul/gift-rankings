@@ -1,29 +1,56 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import DirectoryBoard from "../components/DirectoryBoard";
-import { BRACKETS, parseMinPrice } from "../lib/budget";
+import GuidesDirectory from "../components/replit/GuidesDirectory";
 import { getGuideStats } from "../lib/guideStats";
+import { BRACKETS } from "../lib/budget";
 
 const base = import.meta.env.BASE_URL;
-
 const stats = getGuideStats();
 
-const directoryGuides = stats.map(({ guide, items }) => ({
+const guideCards = stats.map(({ guide, topItem, bracket, itemCount }) => ({
   slug: guide.slug,
+  url: `${base}reviews/${guide.slug}`,
   title: guide.title,
-  description: guide.description,
   category: guide.category,
-  products: items.map((item) => ({
-    id: item.id,
-    name: item.name,
-    rating: item.rating,
-    priceGbp: parseMinPrice(item.priceRange),
-    priceRange: item.priceRange,
-    rank: item.rank,
-  })),
+  budgetId: bracket.id,
+  summary: guide.description,
+  topPickName: topItem?.name ?? "",
+  topPickPrice: topItem?.priceRange ?? "",
+  topPickRating: topItem?.rating ?? 0,
+  topPickImage: topItem?.imageUrls?.[0] ?? topItem?.imageUrl,
+  updated: guide.updated,
+  updatedIso: guide.updatedISO,
+  itemCount,
 }));
+
+const categories = [...new Set(guideCards.map((g) => g.category))]
+  .sort()
+  .map((name) => ({ name, count: guideCards.filter((g) => g.category === name).length }));
+
+const budgets = BRACKETS.map((b) => ({
+  id: b.id,
+  label: b.label,
+  count: guideCards.filter((g) => g.budgetId === b.id).length,
+})).filter((b) => b.count > 0);
 ---
 
-<BaseLayout title="All Buying Guides" description="Every Gift Rankings buying guide, filterable by category, budget and more.">
-  <DirectoryBoard client:load base={base} guides={directoryGuides} brackets={BRACKETS} />
+<BaseLayout title="All Buying Guides" description="Every Gift Rankings buying guide, filterable by department and budget.">
+  <div class="gh-wrap gr-page">
+    <nav class="gr-crumbs" aria-label="Breadcrumb"><a href={base}>Home</a><span>/</span><span>All buying guides</span></nav>
+    <header class="gr-guides-hero gr-rise">
+      <div>
+        <p class="gh-eyebrow"><span class="gh-eyebrow-mark"></span> The complete directory</p>
+        <h1>Every guide,<br /><em>carefully ranked.</em></h1>
+      </div>
+      <p>
+        Nine UK Top 10 buying guides, each built from desk research and verified UK listings. Filter by department
+        or budget, then open a guide to see the full ranked shortlist.
+      </p>
+    </header>
+    <GuidesDirectory client:load guides={guideCards} categories={categories} budgets={budgets} />
+    <p class="gh-disclosure">
+      Reader-supported: Gift Rankings earns a commission from qualifying purchases made through verified UK
+      retailer links, at no extra cost to you.
+    </p>
+  </div>
 </BaseLayout>

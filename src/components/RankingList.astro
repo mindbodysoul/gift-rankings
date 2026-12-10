@@ -1,10 +1,10 @@
 ---
 import { affiliateUrl } from "../lib/affiliate";
-import { BRACKETS } from "../lib/budget";
+import { parseMinPrice } from "../lib/budget";
 import type { RankingPage, ResolvedGiftItem } from "../data/types";
-import Breadcrumbs from "./Breadcrumbs.astro";
+import { allGuides } from "../data/guides";
 import Comments from "./Comments.astro";
-import GuideLeaderboard from "./GuideLeaderboard";
+import RankingBoard from "./replit/RankingBoard";
 
 interface Props {
   page: RankingPage;
@@ -13,6 +13,27 @@ interface Props {
 
 const { page, items } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const leader = items.find((i) => i.rank === 1) ?? items[0];
+
+const products = items.map((item) => ({
+  id: item.id,
+  rank: item.rank,
+  name: item.name,
+  badge: item.badge,
+  rating: item.rating,
+  priceRange: item.priceRange,
+  priceMin: parseMinPrice(item.priceRange),
+  blurb: item.blurb,
+  corroboration: item.corroboration,
+  pros: item.pros,
+  cons: item.cons,
+  asin: item.asin,
+  image: item.imageUrls?.[0] ?? item.imageUrl,
+  amazonUrl: affiliateUrl(item),
+}));
+
+const leaderImage = leader.imageUrls?.[0] ?? leader.imageUrl;
+const jumps = products.slice(0, 4);
 
 const articleJsonLd = {
   "@context": "https://schema.org",
@@ -33,67 +54,109 @@ const itemListJsonLd = {
     "@type": "ListItem",
     position: item.rank,
     name: item.name,
-    url: new URL(`${base}reviews/${page.slug}#${item.id}`, Astro.site).toString(),
+    url: new URL(`${base}reviews/${page.slug}#rank-${item.rank}`, Astro.site).toString(),
   })),
 };
 
-const leaderboardItems = items.map((item) => ({
-  id: item.id,
-  name: item.name,
-  rank: item.rank,
-  badge: item.badge,
-  rating: item.rating,
-  blurb: item.blurb,
-  pros: item.pros,
-  cons: item.cons,
-  corroboration: item.corroboration,
-  priceRange: item.priceRange,
-  imageUrl: item.imageUrl,
-  imageUrls: item.imageUrls,
-  affiliateUrl: affiliateUrl(item),
-  offers: item.offers,
-}));
+const related = allGuides
+  .filter((g) => g.status === "published" && g.slug !== page.slug)
+  .sort((a, b) => Number(b.category === page.category) - Number(a.category === page.category))
+  .slice(0, 3);
 ---
 
-<article class="ranking-page">
-  <Breadcrumbs items={[{ label: "Home", href: "" }, { label: "Reviews" }, { label: page.title }]} />
+<div class="gh-wrap gr-page">
+  <nav class="gr-crumbs" aria-label="Breadcrumb">
+    <a href={base}>Home</a><span>/</span>
+    <a href={`${base}guides`}>Gift guides</a><span>/</span>
+    <a href={`${base}guides?category=${encodeURIComponent(page.category)}`}>{page.category}</a>
+  </nav>
 
-  <header class="ranking-header">
-    <h1>{page.title}</h1>
-    <p class="description">{page.description}</p>
-    <p class="updated">Last reviewed: {page.updatedISO}</p>
-  </header>
+  <div class="gr-rank-hero gr-rise">
+    <div class="gr-rank-visual">
+      {leaderImage && <img src={leaderImage} alt={leader.name} />}
+      <span class="gh-rank-stamp">01 <small>BEST OVERALL</small></span>
+    </div>
+    <div class="gr-rank-copy">
+      <p class="gh-eyebrow"><span class="gh-eyebrow-mark"></span> {page.title}</p>
+      <h1>{page.title}<br /><em>for UK gifting.</em></h1>
+      <div class="gr-award" style="margin-top: 8px"><span>★</span> #1 · {leader.badge ?? "Best Overall"}</div>
+      <div class="gr-leader-name" style="margin-top: 10px">{leader.name}</div>
+      <p>{leader.blurb}</p>
+      <div class="gr-stats">
+        <div><strong>{leader.priceRange}</strong><span>Typical UK price</span></div>
+        <div><strong class="gold">★ {leader.rating.toFixed(1)}</strong><span>Editorial confidence</span></div>
+        <div><strong>{page.updatedISO}</strong><span>Last reviewed</span></div>
+      </div>
+      <div class="gh-spotlight-actions" style="margin-top: 0">
+        <a class="gh-button gh-button-primary" href={affiliateUrl(leader)} target="_blank" rel="nofollow sponsored noopener">
+          Check price on Amazon UK ↗
+        </a>
+        <a class="gh-text-link" href={`#rank-${leader.rank}`}>Read the verdict →</a>
+      </div>
+      <p class="gh-verified">
+        {leader.asin ? <>Verified UK listing <span>·</span> ASIN {leader.asin}</> : <>UK listing via Amazon UK search <span>·</span> checked {page.updatedISO}</>}
+      </p>
+    </div>
+  </div>
 
-  <p class="disclosure-banner">
-    This guide contains affiliate links. We may earn a commission on purchases made
-    through them, at no extra cost to you.
-  </p>
+  <div class="gr-strip" aria-label="Quick comparison of top picks">
+    {jumps.map((p) => (
+      <div>
+        {p.image && <img src={p.image} alt="" />}
+        <div class="gr-strip-info">
+          <span class="gh-product-label">#{p.rank} {(p.badge ?? "RANKED PICK").toUpperCase()}</span>
+          <a class="name" href={`#rank-${p.rank}`}>{p.name}</a>
+          <small>{p.priceRange} · ★ {p.rating.toFixed(1)}</small>
+          <a class="gr-mini-buy" href={p.amazonUrl} target="_blank" rel="nofollow sponsored noopener">Amazon UK ↗</a>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
 
-  <aside class="methodology">
-    <strong>How we rank:</strong> we start from established UK review sites and buying guides,
-    verify every product is real and currently sold by checking its actual Amazon listing (no
-    invented ASINs), and cross-reference independent 2026 video reviews where that research has
-    been done — products multiple independent sources agree on get flagged below. Rank order
-    reflects overall fit for most buyers; the star rating is a separate, standalone editorial
-    quality score for that specific product on its own terms. A niche or premium pick can
-    out-score the top overall recommendation without unseating it — the two numbers are
-    answering different questions on purpose, not disagreeing with each other. Stars are our
-    editorial confidence, not a lab-measured benchmark or a customer rating. "Quality & Craft"
-    and "Value for Money" below are sort views computed from this same rating and price — not
-    separate lab-measured scores.
+<nav class="gr-jumpbar" aria-label="Jump to award">
+  <div class="gh-wrap gr-jumpbar-inner">
+    <span class="gr-jump-label">Skip to:</span>
+    {jumps.map((p) => (
+      <a class="gr-jump" href={`#rank-${p.rank}`}>#{p.rank} {p.badge ?? "Pick"}</a>
+    ))}
+  </div>
+</nav>
+
+<section class="gh-wrap gr-rank-content">
+  <RankingBoard client:load guideSlug={page.slug} guideTitle={page.title} base={base} products={products} />
+
+  <aside class="gr-disclosure" id="disclosure">
+    <h3>How we rank</h3>
+    <p>
+      We aggregate established UK buying guides, verify every Amazon UK ASIN is a real, in-stock listing, and
+      cross-reference independent 2026 reviews. This is desk research and cross-referencing, not a laboratory
+      test. List order is not the same as the standalone confidence score. Last reviewed: {page.updatedISO}.
+      Reader-supported: Gift Rankings earns a commission from qualifying purchases made through verified UK
+      retailer links, at no extra cost to you. <a href={`${base}methodology`}>Read our full methodology</a>.
+    </p>
   </aside>
 
-  <GuideLeaderboard
-    client:load
-    guideSlug={page.slug}
-    guideTitle={page.title}
-    base={base}
-    items={leaderboardItems}
-    brackets={BRACKETS}
-  />
+  <div class="gr-more">
+    <div class="gh-section-head"><div><p class="gh-eyebrow">Keep exploring</p><h2>More considered guides.</h2></div></div>
+    <div class="gh-guide-grid">
+      {related.map((g) => (
+        <article class="gh-guide-card">
+          <a class="gh-guide-art" href={`${base}reviews/${g.slug}`} aria-label={`Read ${g.title}`}>
+            <span class="gh-guide-tag">{g.category}</span>
+          </a>
+          <div class="gh-guide-info">
+            <a href={`${base}reviews/${g.slug}`} class="gh-guide-title">{g.title}</a>
+            <p class="gh-guide-description">{g.description}</p>
+            <a class="gh-card-read" href={`${base}reviews/${g.slug}`}>See the top 10 →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
 
   <Comments />
-</article>
+</section>
 
 <script type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />
 <script type="application/ld+json" set:html={JSON.stringify(itemListJsonLd)} />

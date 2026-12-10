@@ -1,53 +1,82 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import CorrectionsForm from "../components/replit/CorrectionsForm";
+import { publishedGuides } from "../data/guides";
+
+const base = import.meta.env.BASE_URL;
+
+const STEPS: Array<[string, string]> = [
+  [
+    "Desk research, not a lab",
+    "We don't run a test kitchen or a sound booth, and we won't pretend to. Every guide starts by reading established UK buying guides, independent 2026 reviews and long-term owner feedback, then cross-referencing where they agree and where they don't. A product earns a place when the evidence points the same way from several directions.",
+  ],
+  [
+    "Rank order is gift fit",
+    "The number beside each product (#1, #2, #3) reflects how well it suits most people as a gift: price, ease of use, how likely it is to be loved on day one and still used in year three. That's why a cheaper, simpler product can outrank a technically better one.",
+  ],
+  [
+    "Confidence score is separate",
+    "The star score is our standalone editorial confidence in the product itself, based on how consistent the independent evidence is. It is deliberately independent of rank, so a lower-ranked pick can carry a higher score than our #1 pick.",
+  ],
+  [
+    "Every UK listing is verified",
+    "Before a guide is published or refreshed we check that each Amazon UK ASIN resolves to a real, UK-sold listing for the exact model we name. Prices are shown as typical UK ranges because live prices move daily; always check the retailer before buying.",
+  ],
+  [
+    "Brands cannot buy a position",
+    "We earn a commission from qualifying purchases through our links, at no extra cost to you. That relationship never decides placement: no brand pays for a slot, a score or a mention, and we link to Amazon UK because it is where most UK readers want to buy.",
+  ],
+];
+
+const guideOptions = publishedGuides.map((g) => ({ slug: g.slug, title: g.title }));
 ---
 
-<BaseLayout title="Methodology" description="How Gift Rankings selects and rates products.">
-  <h1>How we rank</h1>
-  <p>
-    Every product on this site is selected through desk research: aggregating
-    what established UK review sites and buying guides recommend, then
-    cross-referencing independent 2026 video reviews where that research has
-    been done. We are not an independent testing lab, and we don't claim to
-    have personally tested every product — where we have, we say so directly
-    in the guide.
-  </p>
-  <h2>What the star rating is — and isn't</h2>
-  <p>
-    The 0–5 star rating on each product is our own editorial confidence score,
-    based on how consistently a product is recommended across the sources we
-    reviewed. It is <strong>not</strong> a lab-measured benchmark and
-    <strong>not</strong> a customer rating.
-  </p>
-  <p>
-    Rank order and star rating can diverge on purpose: rank order reflects
-    overall fit for most buyers (price, ease of use, broad appeal), while the
-    star rating is a standalone quality score for that specific product on its
-    own terms. A premium or niche pick can score higher on stars than the
-    top-ranked "best overall" pick without displacing it — they're answering
-    different questions, not disagreeing with each other.
-  </p>
-  <h2>What "confirmed across N independent reviews" means</h2>
-  <p>
-    Where a product carries this note, it means our own research — including a
-    pipeline that reviews recent YouTube buying-guide videos — found that
-    product recommended independently by more than one source. We treat this
-    as a stronger signal than a single source, but it is still editorial
-    judgement, not a scientific measurement.
-  </p>
-  <h2>ASINs and affiliate links</h2>
-  <p>
-    Every product links to a manually verified Amazon UK listing. We check
-    that the ASIN resolves to the actual named product before publishing —
-    one product considered for an earlier draft of our coffee machines guide
-    turned out not to exist as a real listing at all, and was removed before
-    publication rather than left in with a guessed link.
-  </p>
-  <h2>Corrections</h2>
-  <p>
-    If you spot something wrong — a discontinued product, an inaccurate price
-    range, a broken link — we want to fix it.
-    See our <a href={`${import.meta.env.BASE_URL}contact`}>contact page</a> and
-    we'll review it.
-  </p>
+<BaseLayout title="How we rank" description="How Gift Rankings selects and rates products, and our affiliate disclosure.">
+  <div class="gh-wrap gr-page">
+    <nav class="gr-crumbs" aria-label="Breadcrumb"><a href={base}>Home</a><span>/</span><span>How we rank</span></nav>
+    <header class="gr-meth-hero gr-rise">
+      <div>
+        <p class="gh-eyebrow"><span class="gh-eyebrow-mark"></span> Editorial transparency</p>
+        <h1>How we rank,<br /><em>honestly.</em></h1>
+      </div>
+      <p>
+        We aggregate established UK buying guides, verify every Amazon UK ASIN is a real, in-stock listing, and
+        cross-reference independent 2026 reviews. Here is exactly what that means, what it doesn't, and how we
+        make money.
+      </p>
+    </header>
+    <section aria-label="Our method">
+      {STEPS.map(([title, body], i) => (
+        <div class="gr-steps" id={i === 4 ? "disclosure" : undefined}>
+          <div class="num">0{i + 1}</div>
+          <div class="body">
+            <h3>{title}</h3>
+            <p>{body}</p>
+            {i === 2 && (
+              <div class="gr-score-demo">
+                <div><strong>#1 De'Longhi Magnifica Start · 4.5</strong>Best gift fit: one-button operation, fair price, hard to get wrong.</div>
+                <div><strong>#6 Moccamaster · 4.7</strong>Higher confidence, narrower appeal: filter coffee only, no espresso.</div>
+              </div>
+            )}
+          </div>
+        </div>
+      ))}
+    </section>
+    <section class="gr-report" id="report" aria-labelledby="report-title">
+      <div>
+        <p class="gh-eyebrow">Spotted something?</p>
+        <h2 id="report-title">Report an outdated price<br /><em>or broken link.</em></h2>
+        <p>
+          Listings change. If a price has moved, a product is out of stock or a link lands on the wrong model,
+          tell us and we'll re-check it within a few working days.
+        </p>
+        <a href={`${base}guides`} class="gh-text-link">Browse every guide →</a>
+      </div>
+      <CorrectionsForm client:load guides={guideOptions} />
+    </section>
+    <p class="gh-disclosure">
+      Reader-supported: Gift Rankings earns a commission from qualifying purchases made through verified UK
+      retailer links, at no extra cost to you.
+    </p>
+  </div>
 </BaseLayout>

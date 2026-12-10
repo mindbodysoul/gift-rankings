@@ -1,125 +1,117 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { publishedGuides } from "../data/guides";
+import HomeDiscovery from "../components/replit/HomeDiscovery";
 import { getGuideStats } from "../lib/guideStats";
-import { BRACKETS, bracketFor, parseMinPrice } from "../lib/budget";
-import { BudgetCards, TopPicksTable } from "../components/HomeDynamic";
+import { BRACKETS } from "../lib/budget";
+import { affiliateUrl } from "../lib/affiliate";
 
 const base = import.meta.env.BASE_URL;
+const stats = getGuideStats();
 
-const guideCards = getGuideStats();
+const guideCards = stats.map(({ guide, topItem, bracket, itemCount }) => ({
+  slug: guide.slug,
+  url: `${base}reviews/${guide.slug}`,
+  title: guide.title,
+  category: guide.category,
+  budgetId: bracket.id,
+  summary: guide.description,
+  topPickName: topItem?.name ?? "",
+  topPickPrice: topItem?.priceRange ?? "",
+  topPickRating: topItem?.rating ?? 0,
+  topPickImage: topItem?.imageUrls?.[0] ?? topItem?.imageUrl,
+  updated: guide.updated,
+  itemCount,
+}));
 
-const bracketCounts = BRACKETS.map((bracket) => ({
-  bracket,
-  count: guideCards.filter((c) => c.bracket.id === bracket.id).length,
+const categories = [...new Set(guideCards.map((g) => g.category))]
+  .sort()
+  .map((name) => ({ name, count: guideCards.filter((g) => g.category === name).length }));
+
+const budgets = BRACKETS.map((b) => ({
+  id: b.id,
+  label: b.label,
+  count: guideCards.filter((g) => g.budgetId === b.id).length,
 })).filter((b) => b.count > 0);
 
-// Real per-product top pick within each budget bracket - the single
-// highest-rated product (tie-broken by lower price) across every guide
-// whose price actually falls in that bracket, not just a guide-level stat.
-const bracketPreviews = bracketCounts.map(({ bracket }) => {
-  let best: { name: string; rating: number; priceRange: string; guideSlug: string; price: number } | null = null;
-  for (const { guide, items } of guideCards) {
-    for (const item of items) {
-      const price = parseMinPrice(item.priceRange);
-      if (bracketFor(price).id !== bracket.id) continue;
-      if (!best || item.rating > best.rating || (item.rating === best.rating && price < best.price)) {
-        best = { name: item.name, rating: item.rating, priceRange: item.priceRange, guideSlug: guide.slug, price };
-      }
-    }
-  }
-  return {
-    id: bracket.id,
-    label: bracket.label,
-    count: bracketCounts.find((b) => b.bracket.id === bracket.id)?.count ?? 0,
-    topPick: best,
-  };
-});
-
-const topPicks = guideCards
-  .filter((c) => c.topItem)
-  .map((c) => ({
-    guideSlug: c.guide.slug,
-    guideTitle: c.guide.title,
-    id: c.topItem!.id,
-    name: c.topItem!.name,
-    rating: c.topItem!.rating,
-    priceRange: c.topItem!.priceRange,
-    blurb: c.topItem!.blurb,
-    pros: c.topItem!.pros,
-    cons: c.topItem!.cons,
-    badge: c.topItem!.badge,
-  }));
-
-const categoryDescriptions: Record<string, string> = {
-  "Kitchen & Coffee": "Espresso machines, air fryers, cookware and pizza ovens.",
-  "Audio & Tech": "Headphones and laptops.",
-  "Luxury Gifts": "Automatic watches and other milestone gifts.",
-  "Beauty & Grooming": "Hair styling tools and similar appliances.",
-  "Home & Fitness": "Home gym equipment and training kit.",
-};
-
-const categoryCards = [...new Set(guideCards.map((c) => c.guide.category))]
-  .sort()
-  .map((category) => ({
-    category,
-    count: guideCards.filter((c) => c.guide.category === category).length,
-    description: categoryDescriptions[category] ?? "",
-  }));
+const heroStats = stats.find((s) => s.guide.slug === "best-coffee-machines-uk") ?? stats[0];
+const hero = heroStats.guide;
+const heroTop = heroStats.topItem!;
+const heroImage = heroTop.imageUrls?.[0] ?? heroTop.imageUrl;
 ---
 
 <BaseLayout
   title="Gift Rankings"
-  description="Top 10 gift guides for coffee machines, air fryers, headphones and more."
+  description="Independent UK Top 10 gift guides, carefully ranked."
 >
-  <meta
-    slot="head"
-    name="impact-site-verification"
-    value="02bb27fa-a86c-4091-b3e9-b5f701c28438"
-  />
-  <header class="home-hero">
-    <h1>Buy with confidence</h1>
-    <p>Top 10 gift guides, ranked and updated regularly.</p>
-    <p><a class="section-link" href={`${base}guides`}>Browse all guides →</a></p>
-  </header>
+  <meta slot="head" name="impact-site-verification" value="02bb27fa-a86c-4091-b3e9-b5f701c28438" />
 
-  <div class="section-heading">
-    <h2>Find a Guide by Budget</h2>
-  </div>
-  <BudgetCards client:load base={base} bracketPreviews={bracketPreviews} topPicks={topPicks} />
+  <div class="gh-wrap">
+    <section class="gh-hero gr-rise" aria-labelledby="gh-title">
+      <div class="gh-hero-copy">
+        <p class="gh-eyebrow"><span class="gh-eyebrow-mark"></span> Independent UK gift rankings <span class="gh-edition">· The 2026 edit</span></p>
+        <h1 id="gh-title">A good gift<br /><em>gets it right.</em></h1>
+        <p class="gh-lede">Thoughtful recommendations, carefully ranked. Find the right gift in minutes — with a clear reason behind every pick.</p>
+        <div class="gh-proofline">
+          <span>UK listings checked</span>
+          <span>Independently researched</span>
+        </div>
+      </div>
+      <article class="gh-spotlight">
+        <div class="gh-spotlight-image">
+          {heroImage && <img src={heroImage} alt={heroTop.name} />}
+          <span class="gh-rank-stamp">01 <small>BEST OVERALL</small></span>
+        </div>
+        <div class="gh-spotlight-body">
+          <p class="gh-eyebrow">This week's standout gift <span class="gh-dot"></span></p>
+          <h2>{heroTop.name}</h2>
+          <p class="gh-spotlight-copy">{heroTop.blurb}</p>
+          <div class="gh-spotlight-facts">
+            <strong>{heroTop.priceRange}</strong>
+            <span>★ {heroTop.rating.toFixed(1)} <small>editorial confidence</small></span>
+          </div>
+          <div class="gh-spotlight-actions">
+            <a class="gh-button gh-button-primary" href={affiliateUrl(heroTop)} target="_blank" rel="nofollow sponsored noopener">
+              Check price on Amazon UK ↗
+            </a>
+            <a class="gh-text-link" href={`${base}reviews/${hero.slug}`}>Read the full ranking →</a>
+          </div>
+          <p class="gh-verified">
+            {heroTop.asin ? <>Verified UK listing <span>·</span> ASIN {heroTop.asin}</> : <>UK listing via Amazon UK search <span>·</span> checked {hero.updated}</>}
+          </p>
+        </div>
+      </article>
+    </section>
 
-  <div class="section-heading">
-    <h2>Top-Ranked Picks This Week</h2>
-  </div>
-  <TopPicksTable client:load base={base} bracketPreviews={bracketPreviews} topPicks={topPicks} />
+    <section class="gh-proofbar" aria-label="How Gift Rankings works">
+      <div><span class="gh-proof-icon">✓</span><span><strong>UK listings verified</strong><small>Checked against real retailer pages</small></span></div>
+      <div><span class="gh-proof-icon">✓</span><span><strong>Research, not pay-to-rank</strong><small>Brands cannot buy a position</small></span></div>
+      <div><span class="gh-proof-icon">★</span><span><strong>Clear editorial scoring</strong><small>Rank and confidence score explained</small></span></div>
+    </section>
 
-  <div class="section-heading">
-    <h2>Browse by Category</h2>
-  </div>
-  <div class="category-cards">
-    {
-      categoryCards.map(({ category, count, description }) => (
-        <a class="category-card" href={`${base}guides?category=${encodeURIComponent(category)}`}>
-          <h2>{category}</h2>
-          {description && <p>{description}</p>}
-          <span class="category-count">{count} {count === 1 ? "Guide" : "Guides"} →</span>
-        </a>
-      ))
-    }
-  </div>
+    <HomeDiscovery client:load base={base} guides={guideCards} categories={categories} budgets={budgets} />
 
-  <div class="section-heading">
-    <h2>All Guides</h2>
-    <a class="section-link" href={`${base}guides`}>View All Guides →</a>
-  </div>
-  <div class="home-cards">
-    {
-      publishedGuides.map((guide) => (
-        <a class="home-card" href={`${base}reviews/${guide.slug}`}>
-          <h2>{guide.title}</h2>
-          <p>{guide.description}</p>
-        </a>
-      ))
-    }
+    <section class="gh-method" id="how-we-rank" aria-labelledby="gh-method-title">
+      <div class="gh-method-title">
+        <p class="gh-eyebrow">A little more about our process</p>
+        <h2 id="gh-method-title">A clear choice,<br /><em>for good reason.</em></h2>
+      </div>
+      <div class="gh-method-copy">
+        <p>
+          We aggregate established UK buying guides, verify every Amazon UK ASIN is a real, in-stock listing, and
+          cross-reference independent 2026 reviews. Rank order reflects overall gift fit for most buyers; star
+          scores reflect standalone editorial confidence.
+        </p>
+        <div class="gh-method-stats">
+          <span><strong>01</strong> Desk research</span>
+          <span><strong>02</strong> UK listing check</span>
+          <span><strong>03</strong> Editorial confidence</span>
+        </div>
+        <a href={`${base}methodology`} class="gh-text-link">Read how we rank →</a>
+      </div>
+    </section>
+    <p class="gh-disclosure">
+      Reader-supported: Gift Rankings earns a commission from qualifying purchases made through verified UK
+      retailer links, at no extra cost to you.
+    </p>
   </div>
 </BaseLayout>
