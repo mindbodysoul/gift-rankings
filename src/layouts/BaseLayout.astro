@@ -1,8 +1,7 @@
 ---
-import "../styles/global.css";
-import SiteSearch from "../components/SiteSearch.astro";
-import ShortlistIsland from "../components/ShortlistIsland";
-import ScrollProgressRibbon from "../components/ScrollProgressRibbon";
+import "../styles/replit-site.css";
+import "../styles/replit-home.css";
+import SiteShellIsland from "../components/SiteShellIsland";
 import { primaryNav } from "../config/navigation";
 import { isNetlify, isCloudflarePreview } from "../lib/deployEnv";
 
@@ -15,21 +14,13 @@ interface Props {
 const { title, description = "Gift rankings and buying guides.", noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
-// This is a classic multi-page site, not a client-routed SPA, so there's no
-// persisted React tree to animate a sliding underline across navigations -
-// each link below just gets a static bronze underline via aria-current/CSS
-// when its page is active. The animated version of this pattern (shared
-// layoutId sliding between states) is used instead where it's actually
-// honest: the sort-lens tabs and directory filters, which change state
-// client-side within a single page load.
-function isActiveNavItem(href: string): boolean {
-  return Astro.url.pathname.includes(href);
-}
-// Cloudflare Pages preview deployments (every branch/PR other than
-// production) must never be indexable, regardless of a page's own draft
-// status — this is independent of and in addition to the per-guide
-// `noindex` prop.
 const shouldNoindex = noindex || isCloudflarePreview;
+
+const navLinks = [
+  { href: "guides", label: "Gift guides" },
+  { href: "guides?budget=under-200", label: "Shop by budget" },
+  { href: "methodology", label: "How we rank" },
+];
 ---
 
 <!doctype html>
@@ -49,52 +40,59 @@ const shouldNoindex = noindex || isCloudflarePreview;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&family=Red+Hat+Text:wght@400;600;700&family=Spline+Sans+Mono:wght@500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <slot name="head" />
   </head>
   <body>
-    <ScrollProgressRibbon client:load />
-    <header class="site-header">
-      <div class="site-header-inner">
-        <div class="site-header-left">
-          <a class="logo" href={base}>
-            <span class="logo-wordmark">Gift Rankings</span>
+    <div class="gift-atelier">
+      <header class="atelier-header">
+        <div class="atelier-topline">Independent picks · Verified UK listings · No extra cost to you</div>
+        <div class="atelier-shell atelier-nav">
+          <a class="atelier-brand" href={base} aria-label="Gift Rankings home">
+            <span class="atelier-brand-mark">G</span>
+            <span class="atelier-brand-name">Gift Rankings<small>The considered gift edit</small></span>
           </a>
-          <nav aria-label="Primary categories">
-            {primaryNav.map((item) => (
-              <a
-                href={`${base}${item.href}`}
-                aria-current={isActiveNavItem(item.href) ? "page" : undefined}
-              >
-                {item.label}
-              </a>
-            ))}
+          <nav class="atelier-links" aria-label="Main navigation">
+            {navLinks.map((l) => <a href={`${base}${l.href}`}>{l.label}</a>)}
           </nav>
+          <SiteShellIsland client:load base={base} navLinks={navLinks} />
         </div>
-        <div class="site-header-right">
-          <SiteSearch />
-          <ShortlistIsland client:load />
+      </header>
+
+      <main class="gift-hybrid">
+        <slot />
+      </main>
+
+      <footer class="atelier-footer">
+        <div class="atelier-shell">
+          <div class="atelier-footer-grid">
+            <div>
+              <h3>Gift Rankings</h3>
+              <p>A little less guesswork. A lot more thought in every gift.</p>
+              <p>Independent UK buying guides, built for people who want to get it right.</p>
+            </div>
+            <div>
+              <h3>Explore</h3>
+              <a href={`${base}guides`}>All gift guides</a>
+              <a href={`${base}guides?category=${encodeURIComponent("Kitchen & Coffee")}`}>Kitchen &amp; coffee</a>
+              <a href={`${base}guides?category=${encodeURIComponent("Audio & Tech")}`}>Audio &amp; tech</a>
+            </div>
+            <div>
+              <h3>Good to know</h3>
+              <a href={`${base}methodology`}>Our methodology</a>
+              <a href={`${base}methodology#disclosure`}>Affiliate disclosure</a>
+              <a href={`${base}methodology#report`}>Report an outdated price</a>
+            </div>
+          </div>
+          <div class="atelier-footer-bottom">
+            <span>© 2026 Gift Rankings UK · giftrankings.co.uk</span>
+            <span>Thoughtful decisions, made easier.</span>
+          </div>
         </div>
-      </div>
-    </header>
-
-    <main>
-      <slot />
-    </main>
-
-    <footer class="site-footer">
-      <nav class="footer-nav">
-        <a href={`${base}about`}>About</a>
-        <a href={`${base}methodology`}>Methodology</a>
-        <a href={`${base}contact`}>Contact</a>
-      </nav>
-      <p>
-        As an Amazon Associate, this site earns from qualifying purchases made through
-        links on this page.
-      </p>
-    </footer>
+      </footer>
+    </div>
     {isNetlify && (
       <>
         <script src="https://identity.netlify.com/v1/netlify-identity-widget.js" is:inline />

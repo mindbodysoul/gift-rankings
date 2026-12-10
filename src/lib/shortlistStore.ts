@@ -12,6 +12,10 @@ export interface ShortlistEntry {
   priceRange: string;
   href: string;
   note: string;
+  // Optional - added after the first shortlist version shipped, so older
+  // saved entries simply have no image rather than a broken one.
+  imageUrl?: string;
+  guideTitle?: string;
 }
 
 export function loadShortlist(): ShortlistEntry[] {
