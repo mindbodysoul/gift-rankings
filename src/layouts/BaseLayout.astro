@@ -1,7 +1,7 @@
 ---
 import "../styles/global.css";
 import SiteSearch from "../components/SiteSearch.astro";
-import ShortlistDrawer from "../components/ShortlistDrawer.astro";
+import ShortlistIsland from "../components/ShortlistIsland";
 import ScrollProgressRibbon from "../components/ScrollProgressRibbon";
 import { primaryNav } from "../config/navigation";
 import { isNetlify, isCloudflarePreview } from "../lib/deployEnv";
@@ -75,7 +75,7 @@ const shouldNoindex = noindex || isCloudflarePreview;
         </div>
         <div class="site-header-right">
           <SiteSearch />
-          <ShortlistDrawer />
+          <ShortlistIsland client:load />
         </div>
       </div>
     </header>

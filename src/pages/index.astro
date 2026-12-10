@@ -2,7 +2,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { publishedGuides } from "../data/guides";
 import { getGuideStats } from "../lib/guideStats";
-import { BRACKETS } from "../lib/budget";
+import { BRACKETS, bracketFor, parseMinPrice } from "../lib/budget";
+import { BudgetCards, TopPicksTable } from "../components/HomeDynamic";
 
 const base = import.meta.env.BASE_URL;
 
@@ -12,6 +13,43 @@ const bracketCounts = BRACKETS.map((bracket) => ({
   bracket,
   count: guideCards.filter((c) => c.bracket.id === bracket.id).length,
 })).filter((b) => b.count > 0);
+
+// Real per-product top pick within each budget bracket - the single
+// highest-rated product (tie-broken by lower price) across every guide
+// whose price actually falls in that bracket, not just a guide-level stat.
+const bracketPreviews = bracketCounts.map(({ bracket }) => {
+  let best: { name: string; rating: number; priceRange: string; guideSlug: string; price: number } | null = null;
+  for (const { guide, items } of guideCards) {
+    for (const item of items) {
+      const price = parseMinPrice(item.priceRange);
+      if (bracketFor(price).id !== bracket.id) continue;
+      if (!best || item.rating > best.rating || (item.rating === best.rating && price < best.price)) {
+        best = { name: item.name, rating: item.rating, priceRange: item.priceRange, guideSlug: guide.slug, price };
+      }
+    }
+  }
+  return {
+    id: bracket.id,
+    label: bracket.label,
+    count: bracketCounts.find((b) => b.bracket.id === bracket.id)?.count ?? 0,
+    topPick: best,
+  };
+});
+
+const topPicks = guideCards
+  .filter((c) => c.topItem)
+  .map((c) => ({
+    guideSlug: c.guide.slug,
+    guideTitle: c.guide.title,
+    id: c.topItem!.id,
+    name: c.topItem!.name,
+    rating: c.topItem!.rating,
+    priceRange: c.topItem!.priceRange,
+    blurb: c.topItem!.blurb,
+    pros: c.topItem!.pros,
+    cons: c.topItem!.cons,
+    badge: c.topItem!.badge,
+  }));
 
 const categoryDescriptions: Record<string, string> = {
   "Kitchen & Coffee": "Espresso machines, air fryers, cookware and pizza ovens.",
@@ -48,16 +86,12 @@ const categoryCards = [...new Set(guideCards.map((c) => c.guide.category))]
   <div class="section-heading">
     <h2>Find a Guide by Budget</h2>
   </div>
-  <div class="budget-cards">
-    {
-      bracketCounts.map(({ bracket, count }) => (
-        <a class="budget-card" href={`${base}guides?budget=${bracket.id}`}>
-          <span class="budget-label">{bracket.label}</span>
-          <span class="budget-count">{count} {count === 1 ? "Guide" : "Guides"}</span>
-        </a>
-      ))
-    }
+  <BudgetCards client:load base={base} bracketPreviews={bracketPreviews} topPicks={topPicks} />
+
+  <div class="section-heading">
+    <h2>Top-Ranked Picks This Week</h2>
   </div>
+  <TopPicksTable client:load base={base} bracketPreviews={bracketPreviews} topPicks={topPicks} />
 
   <div class="section-heading">
     <h2>Browse by Category</h2>

@@ -1,8 +1,10 @@
 ---
 import { affiliateUrl } from "../lib/affiliate";
+import { BRACKETS } from "../lib/budget";
 import type { RankingPage, ResolvedGiftItem } from "../data/types";
 import Breadcrumbs from "./Breadcrumbs.astro";
 import Comments from "./Comments.astro";
+import GuideLeaderboard from "./GuideLeaderboard";
 
 interface Props {
   page: RankingPage;
@@ -11,12 +13,6 @@ interface Props {
 
 const { page, items } = Astro.props;
 const base = import.meta.env.BASE_URL;
-
-function renderStars(rating: number): string {
-  const full = Math.round(rating);
-  const empty = 5 - full;
-  return "★".repeat(full) + "☆".repeat(empty);
-}
 
 const articleJsonLd = {
   "@context": "https://schema.org",
@@ -40,6 +36,23 @@ const itemListJsonLd = {
     url: new URL(`${base}reviews/${page.slug}#${item.id}`, Astro.site).toString(),
   })),
 };
+
+const leaderboardItems = items.map((item) => ({
+  id: item.id,
+  name: item.name,
+  rank: item.rank,
+  badge: item.badge,
+  rating: item.rating,
+  blurb: item.blurb,
+  pros: item.pros,
+  cons: item.cons,
+  corroboration: item.corroboration,
+  priceRange: item.priceRange,
+  imageUrl: item.imageUrl,
+  imageUrls: item.imageUrls,
+  affiliateUrl: affiliateUrl(item),
+  offers: item.offers,
+}));
 ---
 
 <article class="ranking-page">
@@ -65,245 +78,22 @@ const itemListJsonLd = {
     quality score for that specific product on its own terms. A niche or premium pick can
     out-score the top overall recommendation without unseating it — the two numbers are
     answering different questions on purpose, not disagreeing with each other. Stars are our
-    editorial confidence, not a lab-measured benchmark or a customer rating.
+    editorial confidence, not a lab-measured benchmark or a customer rating. "Quality & Craft"
+    and "Value for Money" below are sort views computed from this same rating and price — not
+    separate lab-measured scores.
   </aside>
 
-  <div class="ranking-controls" role="group" aria-label="Sort recommendations">
-    <span class="preset-label">Sort:</span>
-    <button type="button" class="preset-button" data-preset="overall" aria-pressed="true">Best Overall</button>
-    <button type="button" class="preset-button" data-preset="value">Best Value</button>
-    <button type="button" class="preset-button" data-preset="rated">Highest Rated</button>
-  </div>
-
-  <ol class="ranking-list">
-    {
-      items.map((item) => (
-        <li
-          class={`ranking-item ${item.rank === 1 ? "ranking-item--featured" : ""}`}
-          id={item.id}
-          data-rank={item.rank}
-          data-rating={item.rating}
-          data-price-min={parseInt(item.priceRange.match(/\d+/)?.[0] ?? "0", 10)}
-        >
-          <div class="rank-badge">#{item.rank}</div>
-          {(item.imageUrls?.[0] ?? item.imageUrl) && (
-            <img
-              class="product-image"
-              src={item.imageUrls?.[0] ?? item.imageUrl}
-              alt={item.name}
-              loading="lazy"
-            />
-          )}
-          <div class="item-body">
-            <div class="title-row">
-              <h2>{item.name}</h2>
-              {item.badge && <span class="badge">{item.badge}</span>}
-            </div>
-            <div class="rating-row">
-              <span class="stars" aria-label={`${item.rating} out of 5`}>
-                {renderStars(item.rating)}
-              </span>
-              <span class="rating-number">{item.rating.toFixed(1)}/5</span>
-            </div>
-            <p class="price">{item.priceRange}</p>
-            <p class="blurb">{item.blurb}</p>
-            {item.corroboration && <p class="corroboration">✓ {item.corroboration}</p>}
-            <details class="evidence-details">
-              <summary>Evidence and reasoning</summary>
-              {item.offers && item.offers.length > 0 && (
-                <div class="offers-table-wrap">
-                  <table class="offers-table">
-                    <caption>UK retailer prices</caption>
-                    <thead>
-                      <tr><th>Retailer</th><th>Price</th></tr>
-                    </thead>
-                    <tbody>
-                      {item.offers.map((offer) => (
-                        <tr>
-                          <td><a href={offer.url} target="_blank" rel="nofollow sponsored noopener">{offer.retailer}</a></td>
-                          <td>{offer.price}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-              <div class="pros-cons">
-                <div class="pros">
-                  <h3>Pros</h3>
-                  <ul>
-                    {item.pros.map((pro) => (
-                      <li>{pro}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div class="cons">
-                  <h3>Cons</h3>
-                  <ul>
-                    {item.cons.map((con) => (
-                      <li>{con}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </details>
-            <div class="item-actions">
-              <label class="compare-checkbox">
-                <input
-                  type="checkbox"
-                  class="compare-select"
-                  data-name={item.name}
-                  data-price={item.priceRange}
-                  data-rating={item.rating}
-                  data-badge={item.badge ?? ""}
-                  data-blurb={item.blurb}
-                  data-pros={JSON.stringify(item.pros)}
-                  data-cons={JSON.stringify(item.cons)}
-                />
-                Add to compare
-              </label>
-              <button
-                type="button"
-                class="shortlist-save-btn"
-                data-shortlist-save={`${page.slug}:${item.id}`}
-                data-shortlist-name={item.name}
-                data-shortlist-price={item.priceRange}
-                data-shortlist-href={`${base}reviews/${page.slug}#${item.id}`}
-                aria-pressed="false"
-              >
-                Save to Shortlist
-              </button>
-            </div>
-            <div>
-              <a
-                class="buy-link"
-                href={affiliateUrl(item)}
-                target="_blank"
-                rel="nofollow sponsored noopener"
-              >
-                Check price on Amazon ›
-              </a>
-            </div>
-          </div>
-        </li>
-      ))
-    }
-  </ol>
-
-  <div class="compare-bar" hidden>
-    <span class="compare-count"></span>
-    <button type="button" class="compare-show">Compare</button>
-  </div>
-
-  <dialog class="compare-modal">
-    <div class="compare-modal-header">
-      <div>
-        <h2>Side-by-Side Comparison</h2>
-        <p class="compare-modal-subtitle">{page.title}</p>
-      </div>
-      <button type="button" class="compare-modal-close" aria-label="Close comparison">×</button>
-    </div>
-    <div class="compare-modal-body"></div>
-  </dialog>
+  <GuideLeaderboard
+    client:load
+    guideSlug={page.slug}
+    guideTitle={page.title}
+    base={base}
+    items={leaderboardItems}
+    brackets={BRACKETS}
+  />
 
   <Comments />
 </article>
 
 <script type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />
 <script type="application/ld+json" set:html={JSON.stringify(itemListJsonLd)} />
-
-<script>
-  const list = document.querySelector<HTMLOListElement>(".ranking-list");
-  const presetButtons = document.querySelectorAll<HTMLButtonElement>(".preset-button");
-
-  presetButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      presetButtons.forEach((b) => b.setAttribute("aria-pressed", "false"));
-      btn.setAttribute("aria-pressed", "true");
-      const preset = btn.getAttribute("data-preset");
-      if (!list) return;
-      const items = Array.from(list.querySelectorAll<HTMLElement>(".ranking-item"));
-      let sorted;
-      if (preset === "value") {
-        sorted = items.sort((a, b) => Number(a.dataset.priceMin) - Number(b.dataset.priceMin));
-      } else if (preset === "rated") {
-        sorted = items.sort((a, b) => Number(b.dataset.rating) - Number(a.dataset.rating));
-      } else {
-        sorted = items.sort((a, b) => Number(a.dataset.rank) - Number(b.dataset.rank));
-      }
-      sorted.forEach((el) => list.appendChild(el));
-    });
-  });
-
-  const compareBar = document.querySelector<HTMLElement>(".compare-bar");
-  const compareCount = document.querySelector<HTMLElement>(".compare-count");
-  const compareShow = document.querySelector<HTMLButtonElement>(".compare-show");
-  const compareModal = document.querySelector<HTMLDialogElement>(".compare-modal");
-  const compareModalBody = document.querySelector<HTMLElement>(".compare-modal-body");
-  const compareModalClose = document.querySelector<HTMLButtonElement>(".compare-modal-close");
-  const checkboxes = document.querySelectorAll<HTMLInputElement>(".compare-select");
-
-  function updateCompareBar() {
-    const checked = Array.from(checkboxes).filter((c) => c.checked);
-    if (!compareBar || !compareCount) return;
-    if (checked.length >= 2) {
-      compareBar.hidden = false;
-      compareCount.textContent = `${checked.length} selected for comparison`;
-    } else {
-      compareBar.hidden = true;
-    }
-  }
-
-  checkboxes.forEach((cb) => {
-    cb.addEventListener("change", () => {
-      const checked = Array.from(checkboxes).filter((c) => c.checked);
-      if (checked.length > 3) {
-        cb.checked = false;
-        return;
-      }
-      updateCompareBar();
-    });
-  });
-
-  function listItems(items: string[]): string {
-    return `<ul>${items.map((i) => `<li>${i}</li>`).join("")}</ul>`;
-  }
-
-  compareShow?.addEventListener("click", () => {
-    if (!compareModal || !compareModalBody) return;
-    const checked = Array.from(checkboxes).filter((c) => c.checked);
-    const cols = checked.map((c) => ({
-      name: c.dataset.name ?? "",
-      price: c.dataset.price ?? "",
-      rating: c.dataset.rating ?? "",
-      badge: c.dataset.badge ?? "",
-      blurb: c.dataset.blurb ?? "",
-      pros: JSON.parse(c.dataset.pros || "[]") as string[],
-      cons: JSON.parse(c.dataset.cons || "[]") as string[],
-    }));
-
-    function row(label: string, render: (c: (typeof cols)[number]) => string): string {
-      return `<tr><th scope="row">${label}</th>${cols.map((c) => `<td>${render(c)}</td>`).join("")}</tr>`;
-    }
-
-    compareModalBody.innerHTML = `
-      <table class="compare-modal-table">
-        <thead><tr><th></th>${cols.map((c) => `<th>${c.name}</th>`).join("")}</tr></thead>
-        <tbody>
-          ${row("Best for", (c) => c.badge || "—")}
-          ${row("Rating", (c) => `${c.rating}/5`)}
-          ${row("Price", (c) => c.price)}
-          ${row("Summary", (c) => c.blurb)}
-          ${row("Pros", (c) => listItems(c.pros))}
-          ${row("Cons", (c) => listItems(c.cons))}
-        </tbody>
-      </table>
-    `;
-    compareModal.showModal();
-  });
-
-  compareModalClose?.addEventListener("click", () => compareModal?.close());
-  compareModal?.addEventListener("click", (e) => {
-    if (e.target === compareModal) compareModal.close();
-  });
-</script>

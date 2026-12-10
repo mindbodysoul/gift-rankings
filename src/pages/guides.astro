@@ -1,123 +1,29 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { BRACKETS } from "../lib/budget";
+import DirectoryBoard from "../components/DirectoryBoard";
+import { BRACKETS, parseMinPrice } from "../lib/budget";
 import { getGuideStats } from "../lib/guideStats";
 
 const base = import.meta.env.BASE_URL;
 
-const guideCards = getGuideStats();
-const categories = [...new Set(guideCards.map((c) => c.guide.category))].sort();
-const bracketsInUse = BRACKETS.filter((b) => guideCards.some((c) => c.bracket.id === b.id));
+const stats = getGuideStats();
+
+const directoryGuides = stats.map(({ guide, items }) => ({
+  slug: guide.slug,
+  title: guide.title,
+  description: guide.description,
+  category: guide.category,
+  products: items.map((item) => ({
+    id: item.id,
+    name: item.name,
+    rating: item.rating,
+    priceGbp: parseMinPrice(item.priceRange),
+    priceRange: item.priceRange,
+    rank: item.rank,
+  })),
+}));
 ---
 
 <BaseLayout title="All Buying Guides" description="Every Gift Rankings buying guide, filterable by category, budget and more.">
-  <section class="directory-filters">
-    <h1>All Buying Guides</h1>
-    <p class="description">Browse every guide by category, budget, or search directly.</p>
-
-    <div class="filter-group">
-      <span class="filter-group-label">Category</span>
-      <div class="filter-buttons" id="category-filters" role="group" aria-label="Filter by category">
-        <button type="button" class="filter-button" data-category="" aria-pressed="true">All Categories</button>
-        {categories.map((cat) => (
-          <button type="button" class="filter-button" data-category={cat} aria-pressed="false">{cat}</button>
-        ))}
-      </div>
-    </div>
-
-    <div class="filter-group">
-      <span class="filter-group-label">Budget</span>
-      <div class="filter-buttons" id="budget-filters" role="group" aria-label="Filter by budget">
-        <button type="button" class="filter-button" data-budget="" aria-pressed="true">All Budgets</button>
-        {bracketsInUse.map((b) => (
-          <button type="button" class="filter-button" data-budget={b.id} aria-pressed="false">{b.label}</button>
-        ))}
-      </div>
-    </div>
-
-    <div class="filter-group">
-      <span class="filter-group-label">Search</span>
-      <input type="search" id="directory-text-filter" class="directory-text-filter" placeholder="Filter by guide name…" />
-    </div>
-  </section>
-
-  <p class="directory-count"><span id="directory-visible-count">{guideCards.length}</span> of {guideCards.length} guides</p>
-
-  <div class="directory-grid" id="directory-grid">
-    {guideCards.map(({ guide, topItemPrice, bracket, topItem, itemCount }) => (
-      <a
-        class="home-card"
-        href={`${base}reviews/${guide.slug}`}
-        data-category={guide.category}
-        data-budget={bracket.id}
-        data-rating={topItem?.rating ?? 0}
-        data-price-min={topItemPrice}
-        data-name={guide.title.toLowerCase()}
-      >
-        <p class="guide-card-meta">{guide.category} · {itemCount} ranked</p>
-        <h2>{guide.title}</h2>
-        <p>{guide.description}</p>
-      </a>
-    ))}
-  </div>
-
-  <p class="directory-count" id="directory-empty" hidden>No guides match those filters.</p>
+  <DirectoryBoard client:load base={base} guides={directoryGuides} brackets={BRACKETS} />
 </BaseLayout>
-
-<script>
-  const grid = document.getElementById("directory-grid");
-  const cards = Array.from(document.querySelectorAll<HTMLAnchorElement>("#directory-grid .home-card"));
-  const categoryButtons = document.querySelectorAll<HTMLButtonElement>("#category-filters .filter-button");
-  const budgetButtons = document.querySelectorAll<HTMLButtonElement>("#budget-filters .filter-button");
-  const textFilter = document.getElementById("directory-text-filter") as HTMLInputElement | null;
-  const visibleCount = document.getElementById("directory-visible-count");
-  const emptyMessage = document.getElementById("directory-empty");
-
-  let activeCategory = "";
-  let activeBudget = "";
-
-  function applyFilters() {
-    const query = (textFilter?.value ?? "").trim().toLowerCase();
-    let shown = 0;
-    for (const card of cards) {
-      const matchesCategory = !activeCategory || card.dataset.category === activeCategory;
-      const matchesBudget = !activeBudget || card.dataset.budget === activeBudget;
-      const matchesText = !query || (card.dataset.name ?? "").includes(query);
-      const visible = matchesCategory && matchesBudget && matchesText;
-      card.hidden = !visible;
-      if (visible) shown += 1;
-    }
-    if (visibleCount) visibleCount.textContent = String(shown);
-    if (grid) grid.hidden = shown === 0;
-    if (emptyMessage) emptyMessage.hidden = shown !== 0;
-  }
-
-  function wireGroup(buttons: NodeListOf<HTMLButtonElement>, dataAttr: string, setActive: (v: string) => void) {
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        buttons.forEach((b) => b.setAttribute("aria-pressed", "false"));
-        btn.setAttribute("aria-pressed", "true");
-        setActive(btn.getAttribute(dataAttr) ?? "");
-        applyFilters();
-      });
-    });
-  }
-
-  wireGroup(categoryButtons, "data-category", (v) => (activeCategory = v));
-  wireGroup(budgetButtons, "data-budget", (v) => (activeBudget = v));
-  textFilter?.addEventListener("input", applyFilters);
-
-  // Deep-link support: homepage budget/category cards link here with a query
-  // string, e.g. /guides/?budget=400-800 or /guides/?category=Kitchen%20%26%20Coffee
-  const params = new URLSearchParams(window.location.search);
-  const initialCategory = params.get("category");
-  const initialBudget = params.get("budget");
-  if (initialCategory) {
-    const btn = Array.from(categoryButtons).find((b) => b.dataset.category === initialCategory);
-    btn?.click();
-  }
-  if (initialBudget) {
-    const btn = Array.from(budgetButtons).find((b) => b.dataset.budget === initialBudget);
-    btn?.click();
-  }
-</script>
