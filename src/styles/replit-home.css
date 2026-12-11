@@ -68,13 +68,13 @@
 .gh-result-actions > span { padding-right: 15px; border-right: 1px solid #d7e0dd; }
 .gh-result-actions a { display: inline-flex; align-items: center; gap: 6px; color: #24776d; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .gh-guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.gh-guide-card { min-width: 0; overflow: hidden; border: 1px solid #dbe4e0; background: #fff; transition: transform .2s ease, border-color .2s ease; }
+.gh-guide-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid #dbe4e0; background: #fff; transition: transform .2s ease, border-color .2s ease; }
 .gh-guide-card:hover { transform: translateY(-3px); border-color: #8fb8ac; }
 .gh-guide-art { position: relative; display: grid; height: 180px; place-items: center; overflow: hidden; background: linear-gradient(145deg, #edf3f0, #f8faf8); }
 .gh-guide-art img { width: 78%; height: 164px; object-fit: contain; filter: drop-shadow(0 10px 10px rgba(22, 48, 61, .12)); transition: transform .25s ease; }
 .gh-guide-card:hover .gh-guide-art img { transform: scale(1.035); }
 .gh-guide-tag { position: absolute; top: 11px; left: 11px; padding: 5px 7px; background: rgba(251,252,250,.94); color: #24776d; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
-.gh-guide-info { padding: 14px 15px 15px; }
+.gh-guide-info { display: flex; flex: 1; flex-direction: column; padding: 14px 15px 15px; }
 .gh-guide-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #17364c; font-family: 'Playfair Display', Georgia, serif; font-size: 20px; line-height: 1.16; text-decoration: none; }
 .gh-guide-title svg { flex: 0 0 auto; color: #24776d; }
 .gh-guide-description { min-height: 34px; margin: 7px 0 12px; color: #71818a; font-size: 13px; line-height: 1.55; }
@@ -83,7 +83,7 @@
 .gh-guide-product strong { overflow: hidden; color: #35515f; font-size: 13px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .gh-guide-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; color: #17364c; font-size: 15px; }
 .gh-guide-meta > span { display: inline-flex; align-items: center; gap: 4px; color: #a18332; font-size: 13px; font-weight: 700; }
-.gh-card-buy, .gh-card-read { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 35px; margin-top: 12px; border: 1px solid #17364c; color: #fff; background: #17364c; font-size: 13px; font-weight: 700; text-decoration: none; transition: background .18s ease, border-color .18s ease; }
+.gh-card-buy, .gh-card-read { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 35px; margin-top: auto; border: 1px solid #17364c; color: #fff; background: #17364c; font-size: 13px; font-weight: 700; text-decoration: none; transition: background .18s ease, border-color .18s ease; }
 .gh-card-buy { border-color: var(--amazon-orange); color: #182f42; background: var(--amazon-orange); }
 .gh-card-buy:hover { background: #e88b00; border-color: #e88b00; }
 .gh-card-read:hover { background: #24776d; border-color: #24776d; }
