@@ -46,6 +46,7 @@ html, body { overflow-x: clip; background: #fbfcfa; }
 
 /* Guides page */
 .gr-guides-hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: end; padding-bottom: 26px; border-bottom: 1px solid #d7e0dd; margin-bottom: 24px; }
+.gr-guides-hero > div:only-child { grid-column: 1 / -1; }
 .gr-guides-hero h1, .gr-meth-hero h1 { margin: 14px 0 0; color: #17364c; font-size: clamp(40px, 5vw, 62px); font-weight: 500; line-height: 1; letter-spacing: -.045em; }
 .gr-guides-hero h1 em, .gr-meth-hero h1 em { color: #17364c; }
 .gr-guides-hero p { margin: 0; color: #627681; font-size: 13px; line-height: 1.7; }
