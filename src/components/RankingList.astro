@@ -77,8 +77,8 @@ const related = allGuides
       <span class="gh-rank-stamp">01 <small>BEST OVERALL</small></span>
     </div>
     <div class="gr-rank-copy">
-      <p class="gh-eyebrow"><span class="gh-eyebrow-mark"></span> {page.title}</p>
-      <h1>{page.title}<br /><em>for UK gifting.</em></h1>
+      <p class="gh-eyebrow"><span class="gh-eyebrow-mark"></span> {page.category} · 2026</p>
+      <h1>{page.title}</h1>
       <div class="gr-award" style="margin-top: 8px"><span>★</span> #1 · {leader.badge ?? "Best Overall"}</div>
       <div class="gr-leader-name" style="margin-top: 10px">{leader.name}</div>
       <p>{leader.blurb}</p>
@@ -88,8 +88,8 @@ const related = allGuides
         <div><strong>{page.updatedISO}</strong><span>Last reviewed</span></div>
       </div>
       <div class="gh-spotlight-actions" style="margin-top: 0">
-        <a class="gh-button gh-button-primary" href={affiliateUrl(leader)} target="_blank" rel="nofollow sponsored noopener">
-          Check price on Amazon UK ↗
+        <a class="gh-button gh-button-amazon" href={affiliateUrl(leader)} target="_blank" rel="nofollow sponsored noopener">
+          Check price on Amazon ↗
         </a>
         <a class="gh-text-link" href={`#rank-${leader.rank}`}>Read the verdict →</a>
       </div>
@@ -138,7 +138,7 @@ const related = allGuides
   </aside>
 
   <div class="gr-more">
-    <div class="gh-section-head"><div><p class="gh-eyebrow">Keep exploring</p><h2>More considered guides.</h2></div></div>
+    <div class="gh-section-head"><div><p class="gh-eyebrow">Keep exploring</p><h2>More buying guides.</h2></div></div>
     <div class="gh-guide-grid">
       {related.map((g) => (
         <article class="gh-guide-card">

@@ -47,7 +47,7 @@ html, body { overflow-x: clip; background: #fbfcfa; }
 /* Guides page */
 .gr-guides-hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: end; padding-bottom: 26px; border-bottom: 1px solid #d7e0dd; margin-bottom: 24px; }
 .gr-guides-hero h1, .gr-meth-hero h1 { margin: 14px 0 0; color: #17364c; font-size: clamp(40px, 5vw, 62px); font-weight: 500; line-height: 1; letter-spacing: -.045em; }
-.gr-guides-hero h1 em, .gr-meth-hero h1 em { color: #b83b4b; text-decoration: underline; text-decoration-color: rgba(184, 59, 75, .28); text-decoration-thickness: 1px; text-underline-offset: .12em; }
+.gr-guides-hero h1 em, .gr-meth-hero h1 em { color: #17364c; }
 .gr-guides-hero p { margin: 0; color: #627681; font-size: 13px; line-height: 1.7; }
 .gr-toolbar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 22px 0 16px; }
 .gr-toolbar-row > span { color: #74848b; font-size: 11px; }
@@ -59,12 +59,13 @@ html, body { overflow-x: clip; background: #fbfcfa; }
 /* Ranking hero */
 .gr-rank-hero { display: grid; grid-template-columns: 1fr 1fr; background: #f0f5f2; border: 1px solid #d9e4df; }
 .gr-rank-visual { position: relative; display: grid; place-items: center; min-height: 420px; overflow: hidden; background: radial-gradient(ellipse at 50% 66%, #fff 0%, #e8f0ec 70%); }
+.gr-rank-visual::after { content: ''; position: absolute; top: 14px; right: 14px; width: 18px; height: 18px; border-top: 2px solid #b83b4b; border-right: 2px solid #b83b4b; pointer-events: none; }
 .gr-rank-visual img { width: 80%; height: 360px; object-fit: contain; filter: drop-shadow(0 18px 18px rgba(29, 54, 62, .14)); }
 .gr-rank-visual .gh-rank-stamp { width: 58px; height: 58px; font-size: 25px; }
 .gr-rank-visual .gh-rank-stamp small { font-size: 6px; }
 .gr-rank-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(24px, 4vw, 48px); min-width: 0; }
 .gr-rank-copy h1 { margin: 14px 0 6px; color: #17364c; font-size: clamp(36px, 4.4vw, 56px); font-weight: 500; line-height: 1.02; letter-spacing: -.045em; }
-.gr-rank-copy h1 em { color: #b83b4b; text-decoration: underline; text-decoration-color: rgba(184, 59, 75, .28); text-decoration-thickness: 1px; text-underline-offset: .12em; }
+.gr-rank-copy h1 em { color: #17364c; }
 .gr-leader-name { color: #17364c; font-family: 'Playfair Display', Georgia, serif; font-size: 22px; }
 .gr-rank-copy > p { max-width: 470px; margin: 10px 0 0; color: #627681; font-size: 12px; line-height: 1.7; }
 .gr-award { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; background: #17364c; color: #fff; font-size: 8px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
@@ -185,8 +186,8 @@ html, body { overflow-x: clip; background: #fbfcfa; }
 .gr-drawer-note { width: 100%; margin-top: 6px; padding: 6px 8px; border: 1px solid #d2ded9; background: #fff; color: #17364c; font: inherit; font-size: 10px; outline: 0; }
 .gr-drawer-note:focus { border-color: #24776d; }
 .gr-drawer-actions { display: flex; gap: 6px; margin-top: 8px; }
-.gr-mini-buy { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; padding: 0 9px; background: #17364c; border: 1px solid #17364c; color: #fff; font-size: 9px; font-weight: 700; text-decoration: none; }
-.gr-mini-buy:hover { background: #24776d; border-color: #24776d; }
+.gr-mini-buy { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; padding: 0 9px; background: #ff9900; border: 1px solid #ff9900; color: #182f42; font-size: 9px; font-weight: 700; text-decoration: none; }
+.gr-mini-buy:hover { background: #e88b00; border-color: #e88b00; }
 .gr-mini-remove { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; padding: 0 9px; border: 1px solid #d7e0dd; background: transparent; color: #627681; font: inherit; font-size: 9px; font-weight: 700; cursor: pointer; }
 .gr-mini-remove:hover { color: #a2452f; border-color: #a2452f; }
 .gr-drawer-clear { margin: 12px 20px 20px; min-height: 40px; border: 1px solid #d7e0dd; background: transparent; color: #17364c; font: inherit; font-size: 10px; font-weight: 700; cursor: pointer; }
@@ -207,7 +208,7 @@ html, body { overflow-x: clip; background: #fbfcfa; }
 .gr-score-demo strong { display: block; color: #17364c; font-size: 12px; margin-bottom: 3px; }
 .gr-report { display: grid; grid-template-columns: .85fr 1.15fr; gap: 40px; margin-top: 44px; padding: 30px; background: #eef4f1; border: 1px solid #dbe5e1; scroll-margin-top: 20px; }
 .gr-report h2 { margin: 8px 0 0; color: #17364c; font-size: clamp(28px, 3vw, 38px); font-weight: 500; line-height: 1.05; letter-spacing: -.04em; }
-.gr-report h2 em { color: #b83b4b; }
+.gr-report h2 em { color: #17364c; }
 .gr-report > div > p { color: #586f7a; font-size: 12px; line-height: 1.7; }
 .gr-form { display: grid; gap: 12px; }
 .gr-field { display: grid; gap: 5px; }

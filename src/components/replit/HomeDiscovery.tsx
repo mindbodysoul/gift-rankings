@@ -47,9 +47,9 @@ export default function HomeDiscovery({ base, guides, categories, budgets }: Hom
         <div className="gh-section-head">
           <div>
             <p className="gh-eyebrow">Start with what matters</p>
-            <h2 id="gh-discovery-title">Find your kind of gift.</h2>
+            <h2 id="gh-discovery-title">Choose a category or budget.</h2>
           </div>
-          <p>Explore by department, set a budget, or search for the thing they've been talking about.</p>
+          <p>Search for a product or browse by budget.</p>
         </div>
         <div className="gh-filter-box">
           <label className="gh-search">
@@ -84,7 +84,7 @@ export default function HomeDiscovery({ base, guides, categories, budgets }: Hom
               </div>
             </div>
             <div className="gh-filter-group">
-              <span className="gh-filter-label">Your budget</span>
+              <span className="gh-filter-label">Budget</span>
               <div className="gh-pills">
                 <button className={"gh-pill " + (budgetId === "any" ? "is-active" : "")} onClick={() => setBudgetId("any")}>
                   Any budget
@@ -104,15 +104,15 @@ export default function HomeDiscovery({ base, guides, categories, budgets }: Hom
       <section className="gh-guides" id="guides" aria-labelledby="gh-guides-title">
         <div className="gh-section-head gh-guides-head">
           <div>
-            <p className="gh-eyebrow">The considered shortlist</p>
-            <h2 id="gh-guides-title">Find your next great gift.</h2>
+            <p className="gh-eyebrow">The buying guides</p>
+            <h2 id="gh-guides-title">Browse all guides.</h2>
           </div>
           <div className="gh-result-actions">
             <span>
               {filtered.length} guide{filtered.length === 1 ? "" : "s"}
             </span>
             <a href={`${base}guides`}>
-              All buying guides <ArrowRight size={14} />
+              View all guides <ArrowRight size={14} />
             </a>
           </div>
         </div>

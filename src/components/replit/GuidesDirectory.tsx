@@ -104,7 +104,7 @@ export default function GuidesDirectory({ guides, categories, budgets }: GuidesD
             </div>
           </div>
           <div className="gh-filter-group">
-            <span className="gh-filter-label">Your budget</span>
+            <span className="gh-filter-label">Budget</span>
             <div className="gh-pills">
               <button className={"gh-pill " + (budgetId === "any" ? "is-active" : "")} onClick={() => update({ budgetId: "any" })}>
                 Any budget

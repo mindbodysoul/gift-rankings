@@ -39,12 +39,12 @@ const budgets = BRACKETS.map((b) => ({
     <nav class="gr-crumbs" aria-label="Breadcrumb"><a href={base}>Home</a><span>/</span><span>All buying guides</span></nav>
     <header class="gr-guides-hero gr-rise">
       <div>
-        <p class="gh-eyebrow"><span class="gh-eyebrow-mark"></span> The complete directory</p>
-        <h1>Every guide,<br /><em>carefully ranked.</em></h1>
+        <p class="gh-eyebrow"><span class="gh-eyebrow-mark"></span> The buying guides</p>
+        <h1>Browse all guides.</h1>
       </div>
       <p>
-        Nine UK Top 10 buying guides, each built from desk research and verified UK listings. Filter by department
-        or budget, then open a guide to see the full ranked shortlist.
+        Nine UK Top 10 guides built from desk research and verified UK listings. Filter by department or budget,
+        then open a guide for the full shortlist.
       </p>
     </header>
     <GuidesDirectory client:load guides={guideCards} categories={categories} budgets={budgets} />

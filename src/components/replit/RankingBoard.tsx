@@ -74,8 +74,8 @@ export default function RankingBoard({ guideSlug, guideTitle, base, products }: 
     <>
       <div className="gr-rank-toolbar">
         <div>
-          <p className="gh-eyebrow">The ranked shortlist</p>
-          <h2>Every pick, with a reason.</h2>
+          <p className="gh-eyebrow">The shortlist</p>
+          <h2>Ranked picks.</h2>
         </div>
         <div className="gr-sort-row" role="group" aria-label="Sort products">
           {SORTS.map((m) => (
@@ -133,7 +133,7 @@ export default function RankingBoard({ guideSlug, guideTitle, base, products }: 
           <small>#1 Pick · {leader.priceRange}</small>
           <strong>{leader.name}</strong>
         </div>
-        <a className="gh-button gh-button-primary" href={leader.amazonUrl} {...amazon}>
+        <a className="gh-button gh-button-amazon" href={leader.amazonUrl} {...amazon}>
           Check price <ArrowUpRight size={14} />
         </a>
       </div>
@@ -192,8 +192,8 @@ function ProductCard({
             {p.priceRange}
             <small>Typical UK price</small>
           </div>
-          <a className="gh-button gh-button-primary gr-buy" href={p.amazonUrl} {...amazon}>
-            Check price on Amazon UK <ArrowUpRight size={14} />
+          <a className="gh-button gh-button-amazon gr-buy" href={p.amazonUrl} {...amazon}>
+            Check price on Amazon <ArrowUpRight size={14} />
           </a>
           <div className="gr-secondary">
             <button
@@ -323,7 +323,7 @@ function CompareModal({
               ))}
               {row("Buy", (p) => (
                 <a className="gr-mini-buy" href={p.amazonUrl} {...amazon}>
-                  Check price on Amazon UK <ArrowUpRight size={12} />
+                  Check price on Amazon <ArrowUpRight size={12} />
                 </a>
               ))}
             </tbody>
