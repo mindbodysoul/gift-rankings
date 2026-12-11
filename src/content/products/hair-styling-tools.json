@@ -2,7 +2,7 @@
   "products": [
     {
       "id": "shark-flexstyle-5in1",
-      "name": "Shark FlexStyle Air Styler & Hair Dryer (5-in-1, HD441SLUK)",
+      "name": "Shark FlexStyle Air Styler & Hair Dryer",
       "asin": "B0BQ3N4SMJ",
       "mpn": "HD441SLUK",
       "priceRange": "£200–£250"
@@ -22,7 +22,7 @@
     },
     {
       "id": "dyson-supersonic-hd07",
-      "name": "Dyson Supersonic Hair Dryer (HD07)",
+      "name": "Dyson Supersonic Hair Dryer",
       "asin": "B0B7CTHVT5",
       "mpn": "HD07",
       "priceRange": "£320–£380"
@@ -36,14 +36,14 @@
     },
     {
       "id": "shark-speedstyle-pro",
-      "name": "Shark SpeedStyle Pro Hair Dryer (HD731EU/UK)",
+      "name": "Shark SpeedStyle Pro Hair Dryer",
       "asin": "B0DD7JKNCP",
       "mpn": "HD731UK",
       "priceRange": "£130–£170"
     },
     {
       "id": "ghd-curve-classic-curl-tong",
-      "name": "ghd Curve Classic Curl Tong (26mm)",
+      "name": "ghd Curve Classic Curl Tong",
       "asin": "B07G1CDKHF",
       "mpn": "CLT262",
       "priceRange": "£110–£140"
@@ -57,14 +57,14 @@
     },
     {
       "id": "remington-shine-therapy-s8500",
-      "name": "Remington Shine Therapy Straightener (S8500)",
+      "name": "Remington Shine Therapy Straightener",
       "asin": "B008BDSZFK",
       "mpn": "S8500",
       "priceRange": "£25–£45"
     },
     {
       "id": "babyliss-big-hair-rotating-brush",
-      "name": "BaByliss Big Hair Rotating Hair Dryer Brush (2885U)",
+      "name": "BaByliss Big Hair Rotating Hair Dryer Brush",
       "asin": "B00E91T0OS",
       "mpn": "2885U",
       "priceRange": "£30–£50"

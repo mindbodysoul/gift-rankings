@@ -2,13 +2,13 @@
   "products": [
     {
       "id": "bowflex-selecttech-552i-pair",
-      "name": "Bowflex SelectTech 552i Adjustable Dumbbells (Pair)",
+      "name": "Bowflex SelectTech 552i Adjustable Dumbbells",
       "asin": "B0FHKB3QCK",
       "priceRange": "£300–£450"
     },
     {
       "id": "mirafit-cast-iron-kettlebell",
-      "name": "Mirafit Cast Iron Kettlebell (Choice of Weight)",
+      "name": "Mirafit Cast Iron Kettlebell",
       "asin": "B0D253WP3W",
       "priceRange": "£35–£80"
     },
@@ -39,7 +39,7 @@
     },
     {
       "id": "triggerpoint-grid-foam-roller",
-      "name": "TriggerPoint GRID Foam Roller (Original, 13\")",
+      "name": "TriggerPoint GRID Foam Roller",
       "asin": "B09F6CV3M5",
       "priceRange": "£30–£40"
     },
@@ -51,7 +51,7 @@
     },
     {
       "id": "manduka-pro-yoga-mat",
-      "name": "Manduka PRO Yoga Mat (Black, 71\")",
+      "name": "Manduka PRO Yoga Mat",
       "asin": "B01B4EMTAE",
       "mpn": "111011010",
       "priceRange": "£120–£145"
