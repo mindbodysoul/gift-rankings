@@ -20,7 +20,7 @@ export interface RankingProduct {
   amazonUrl: string;
 }
 
-const SORTS = ["Overall Performance", "Quality & Craft", "Value for Money", "Lowest Price"] as const;
+const SORTS = ["Overall Rank", "Quality", "Value for Money", "Lowest Price"] as const;
 type SortMode = (typeof SORTS)[number];
 const amazon = { target: "_blank", rel: "nofollow sponsored noopener" } as const;
 
@@ -32,7 +32,7 @@ interface RankingBoardProps {
 }
 
 export default function RankingBoard({ guideSlug, guideTitle, base, products }: RankingBoardProps) {
-  const [sort, setSort] = useState<SortMode>("Overall Performance");
+  const [sort, setSort] = useState<SortMode>("Overall Rank");
   const [compare, setCompare] = useState<string[]>([]);
   const [modal, setModal] = useState(false);
   const [showCta, setShowCta] = useState(false);
@@ -61,7 +61,7 @@ export default function RankingBoard({ guideSlug, guideTitle, base, products }: 
 
   const sorted = useMemo(() => {
     if (sort === "Lowest Price") return [...products].sort((a, b) => a.priceMin - b.priceMin);
-    if (sort === "Quality & Craft") return [...products].sort((a, b) => b.rating - a.rating);
+    if (sort === "Quality") return [...products].sort((a, b) => b.rating - a.rating);
     if (sort === "Value for Money") return [...products].sort((a, b) => b.rating / b.priceMin - a.rating / a.priceMin);
     return products;
   }, [products, sort]);
