@@ -150,14 +150,14 @@ publications, manufacturer spec sheets, forums, verified customer feedback,
 retailer pricing), never synthetic, with a real retrievable URL on every
 `Source`.
 
-**No `youtube_review` evidence ships in this pilot.** `SourceType` includes
-`youtube_review` for future-schema-compatibility only. The existing YouTube
-transcript pipeline (`scripts/youtube_research.py`, yt-dlp auto-captions) has
-an **unresolved commercial-use rights question**, documented in
-`docs/AUDIT.md` and gated in `.claude/skills/write-ranking/SKILL.md`. Do not
-add real `youtube_review` observations to this dataset, or run that pipeline
-for air fryers, until that rights question is separately resolved and that
-gate is explicitly lifted.
+**No `youtube_review` evidence ships in this pilot yet.** `SourceType`
+includes `youtube_review` for exactly this purpose. The existing YouTube
+transcript pipeline (`scripts/youtube_research.py`, yt-dlp auto-captions) had
+an unresolved commercial-use rights question, documented in `docs/AUDIT.md`
+— **resolved by the site owner on 2026-12-14**, so the pipeline may now be
+run for air fryers and its findings added as real `youtube_review`
+observations, following the same "never invent, only promote genuinely
+stored findings" discipline already used for the `corroboration` field.
 
 Search-ranking/sales-popularity/affiliate-spend never determine a score —
 there is no code path that could even read that data into the scoring
