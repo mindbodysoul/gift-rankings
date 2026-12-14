@@ -1,3 +1,12 @@
+## Ranking engine
+
+A structured evidence/personalisation ranking engine exists as a pilot on the
+air-fryers guide only (`src/data/ranking/`, `src/lib/ranking/`). See
+[RANKING_ENGINE.md](RANKING_ENGINE.md) before touching evidence data, scoring
+math, or `src/components/replit/RankingBoard.tsx`'s `ranking` prop — in
+particular the YouTube-sourcing compliance gate, which still applies to this
+engine's evidence just as it does to `scripts/youtube_research.py`.
+
 ## Development
 
 When starting the dev server, use background mode:

@@ -101,9 +101,9 @@ deal with raw JSON directly. Keep this pattern for any new category.
 `scripts/youtube_research.py <category> "<search query>"` searches YouTube
 via yt-dlp (no API key needed) and accumulates video metadata + transcripts
 into `data/youtube-research/<category>.json`, never overwriting past runs.
-**Before relying on or expanding this pipeline, read the rights-verification
-flag in `docs/AUDIT.md`** — the commercial-use terms for scraping YouTube's
-auto-captions this way haven't been formally checked.
+The commercial-use rights question for this approach was reviewed and
+resolved by the site owner on 2026-12-14 (see `docs/AUDIT.md`) — this
+pipeline may be used and scaled to further categories.
 
 After reading a video's `transcriptText` and recording what it actually
 ranked in its `extractedRanking` field, `scripts/youtube_insights.py

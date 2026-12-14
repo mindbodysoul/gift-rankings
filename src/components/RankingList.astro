@@ -3,6 +3,8 @@ import { affiliateUrl } from "../lib/affiliate";
 import { parseMinPrice } from "../lib/budget";
 import type { RankingPage, ResolvedGiftItem } from "../data/types";
 import { allGuides } from "../data/guides";
+import { RANKING_REGISTRY } from "../data/ranking/registry";
+import { resolveEvidence } from "../lib/ranking/resolveEvidence";
 import Comments from "./Comments.astro";
 import RankingBoard from "./replit/RankingBoard";
 
@@ -34,6 +36,22 @@ const products = items.map((item) => ({
 
 const leaderImage = leader.imageUrls?.[0] ?? leader.imageUrl;
 const jumps = products.slice(0, 4);
+
+// The ranking engine's per-guide feature flag: only a guide registered in
+// RANKING_REGISTRY gets this prop at all. Every other guide's RankingBoard
+// renders with `ranking` undefined, i.e. exactly as before this existed.
+const rankingData = RANKING_REGISTRY[page.slug];
+const ranking = rankingData
+  ? {
+      category: rankingData.category,
+      perProduct: resolveEvidence(
+        items.map((item) => ({ id: item.id, priceRange: item.priceRange, specs: item.specs })),
+        rankingData,
+        new Date()
+      ),
+      lastResearchDate: page.updatedISO,
+    }
+  : undefined;
 
 const articleJsonLd = {
   "@context": "https://schema.org",
@@ -124,7 +142,7 @@ const related = allGuides
 </nav>
 
 <section class="gh-wrap gr-rank-content">
-  <RankingBoard client:load guideSlug={page.slug} guideTitle={page.title} base={base} products={products} />
+  <RankingBoard client:load guideSlug={page.slug} guideTitle={page.title} base={base} products={products} ranking={ranking} />
 
   <aside class="gr-disclosure" id="disclosure">
     <h3>How we rank</h3>

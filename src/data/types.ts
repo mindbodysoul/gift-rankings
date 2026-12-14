@@ -24,6 +24,12 @@ export interface Product {
   // Amazon listing. Populate only once a real feed confirms both the price
   // and the link — this stays empty/omitted until that integration is live.
   offers?: Array<{ retailer: string; price: string; url: string }>;
+  // Category-specific factual specs (e.g. drawer count, capacity in litres),
+  // sourced from manufacturer documentation with the same "omit rather than
+  // guess" discipline as asin/mpn above. Read by ranking engine hard filters
+  // (src/data/ranking/) — a missing key must always fail a filter that reads
+  // it, never silently pass. Not every category populates this.
+  specs?: Record<string, string | number | boolean>;
 }
 
 export interface GuideEntry {

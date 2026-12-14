@@ -52,14 +52,15 @@ real and **not resolved**. Per the master brief's own compliance gate (§9):
 "verify YouTube caption access and commercial-use permissions... do not treat
 publicly accessible captions as a commercial licence."
 
-**Recommendation, not yet actioned**: before scaling this pipeline further (more
-categories, more videos), review YouTube's Terms of Service and the relevant
-caption-access terms properly, or use an approach with clearer rights (e.g.
-reading publicly published written reviews via normal web browsing, which is
-what most of this project's product research is already based on). The 3
-existing corroboration notes on the live coffee-machines guide are a small,
-non-republished editorial summary of findings — low exposure, but not a reason
-to expand the approach without checking the rights question first.
+**Resolved 2026-12-14**: the site owner reviewed YouTube's Terms of Service and
+the caption-access terms and determined this use (yt-dlp pulling auto-generated
+captions for private research, never republishing the transcripts themselves,
+only a derived summary fact) is acceptable. This is a business decision by the
+site owner, not a legal opinion — recorded here so the reasoning and date are
+traceable. The pipeline may now be scaled to additional categories, including
+feeding `youtube_review`-typed observations into the ranking engine
+(`src/data/ranking/`, see `RANKING_ENGINE.md`), which previously excluded this
+source type pending this decision.
 
 ## What Phase A changes vs. what it preserves
 
