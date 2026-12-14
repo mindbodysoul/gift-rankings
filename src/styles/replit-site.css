@@ -102,13 +102,13 @@ html, body { overflow-x: clip; background: #fbfcfa; }
 .gr-rank-toolbar h2 { margin: 7px 0 0; color: #17364c; font-size: clamp(29px, 3.4vw, 40px); font-weight: 500; letter-spacing: -.04em; }
 .gr-type-filters { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 22px; }
 .gr-product-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.gr-product { min-width: 0; background: #fff; border: 1px solid #dbe4e0; scroll-margin-top: 70px; transition: border-color .2s ease; }
+.gr-product { display: flex; flex-direction: column; min-width: 0; background: #fff; border: 1px solid #dbe4e0; scroll-margin-top: 70px; transition: border-color .2s ease; }
 .gr-product:hover { border-color: #8fb8ac; }
 .gr-product.is-comparing { border-color: #24776d; box-shadow: inset 0 0 0 1px #24776d; }
 .gr-product-top { display: grid; grid-template-columns: .9fr 1.1fr; }
 .gr-product-image { position: relative; display: grid; place-items: center; min-height: 260px; overflow: hidden; background: linear-gradient(145deg, #edf3f0, #f8faf8); }
 .gr-product-image img { width: 88%; height: 220px; object-fit: contain; filter: drop-shadow(0 12px 12px rgba(22, 48, 61, .13)); }
-.gr-rank-num { position: absolute; top: 12px; left: 12px; display: grid; place-items: center; width: 40px; height: 40px; background: #17364c; color: #fff; font-family: 'Playfair Display', Georgia, serif; font-size: 20px; }
+.gr-rank-num { position: absolute; z-index: 1; top: 12px; left: 12px; display: grid; place-items: center; width: 40px; height: 40px; background: #17364c; color: #fff; font-family: 'Playfair Display', Georgia, serif; font-size: 20px; }
 .gr-product-info { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 18px 16px; }
 .gr-product-info .gh-product-label { display: inline-flex; align-items: center; gap: 6px; }
 .gr-product-info .gh-product-label::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #c4a447; }
@@ -123,7 +123,7 @@ html, body { overflow-x: clip; background: #fbfcfa; }
 .gr-toggle { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; padding: 0 8px; border: 1px solid #d3dfda; background: #fbfcfa; color: #17364c; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
 .gr-toggle:hover { border-color: #24776d; }
 .gr-toggle.is-on { border-color: #24776d; background: #e9f2ee; color: #24776d; }
-.gr-details { padding: 0 16px 14px; }
+.gr-details { margin-top: auto; padding: 0 16px 14px; }
 .gr-detail-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 12px 0 0; border: 0; border-top: 1px solid #e0e7e3; background: transparent; color: #17364c; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
 .gr-detail-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; }
 .gr-detail-body { margin-top: 10px; padding: 12px; background: #f2f6f4; color: #526b77; font-size: 15px; line-height: 1.65; animation: gr-rise .25s ease both; }
