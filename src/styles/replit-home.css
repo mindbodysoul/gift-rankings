@@ -9,9 +9,6 @@
 .gh-hero h1 { font-size: clamp(48px, 5.8vw, 72px); line-height: .99; }
 .gh-hero h1 em, .gh-method h2 em { color: #17364c; font-weight: 500; }
 .gh-lede { max-width: 425px; margin: 18px 0 0; color: #627681; font-size: 17px; line-height: 1.75; }
-.gh-proofline { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 23px; color: #345766; font-size: 14px; font-weight: 600; }
-.gh-proofline span { display: inline-flex; align-items: center; gap: 6px; }
-.gh-proofline svg { color: #24776d; }
 .gh-spotlight { display: grid; grid-template-columns: .92fr 1.08fr; align-items: stretch; min-width: 0; background: #f0f5f2; border: 1px solid #d9e4df; }
 .gh-spotlight-image { position: relative; min-height: 340px; display: grid; place-items: center; overflow: hidden; background: radial-gradient(ellipse at 50% 66%, #fff 0%, #e8f0ec 70%); }
 .gh-spotlight-image::after { content: ''; position: absolute; top: 12px; right: 12px; width: 18px; height: 18px; border-top: 2px solid var(--scarlet); border-right: 2px solid var(--scarlet); pointer-events: none; }
@@ -37,14 +34,11 @@
 .gh-text-link:hover { color: #17364c; }
 .gh-verified { margin: 12px 0 0; color: #74848b; font-size: 12px; }
 .gh-verified span { padding: 0 5px; color: #c4a447; }
-.gh-proofbar { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 0 64px; border-block: 1px solid #d7e0dd; }
-.gh-proofbar > div { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 15px 17px; border-right: 1px solid #d7e0dd; }
-.gh-proofbar > div:first-child { padding-left: 0; }
-.gh-proofbar > div:last-child { border-right: 0; }
-.gh-proof-icon { display: grid; flex: 0 0 32px; width: 32px; height: 32px; place-items: center; color: #24776d; background: #e9f2ee; }
-.gh-proofbar strong, .gh-proofbar small { display: block; }
-.gh-proofbar strong { color: #17364c; font-size: 14px; }
-.gh-proofbar small { margin-top: 3px; color: #71818a; font-size: 13px; }
+.gh-process { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin: 0 0 64px; padding: 36px 0; border-block: 1px solid #d7e0dd; }
+.gh-process > div { min-width: 0; }
+.gh-process .num { display: block; margin-bottom: 12px; color: #24776d; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+.gh-process h3 { margin: 0 0 8px; color: #17364c; font-family: 'Playfair Display', Georgia, serif; font-size: 20px; font-weight: 500; letter-spacing: -.02em; }
+.gh-process p { margin: 0; color: #627681; font-size: 15px; line-height: 1.65; }
 .gh-discovery { margin-bottom: 58px; }
 .gh-section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin: 0 0 20px; }
 .gh-section-head h2 { margin-top: 7px; font-size: clamp(29px, 3.4vw, 42px); line-height: 1.08; }
@@ -107,7 +101,7 @@
   .gh-spotlight { grid-template-columns: .78fr 1.22fr; }
   .gh-spotlight-image { min-height: 300px; }
   .gh-spotlight-image img { height: 265px; }
-  .gh-proofbar { margin-bottom: 48px; }
+  .gh-process { margin-bottom: 48px; }
   .gh-guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 }
 @media (max-width: 600px) {
@@ -116,7 +110,6 @@
   .gh-eyebrow { font-size: 12px; letter-spacing: .13em; }
   .gh-hero h1 { margin-top: 12px; font-size: clamp(43px, 12vw, 58px); }
   .gh-lede { margin-top: 12px; font-size: 16px; line-height: 1.65; }
-  .gh-proofline { gap: 10px 14px; margin-top: 14px; font-size: 13px; }
   .gh-spotlight { grid-template-columns: 1fr; }
   .gh-spotlight-image { min-height: 225px; order: 0; }
   .gh-spotlight-image img { width: 78%; height: 205px; }
@@ -128,10 +121,7 @@
   .gh-spotlight-actions { display: grid; width: 100%; gap: 10px; margin-top: 12px; }
   .gh-button { width: 100%; min-height: 44px; }
   .gh-text-link { min-height: 28px; }
-  .gh-proofbar { grid-template-columns: 1fr; margin-bottom: 40px; }
-  .gh-proofbar > div, .gh-proofbar > div:first-child { padding: 11px 0; border-right: 0; border-bottom: 1px solid #d7e0dd; }
-  .gh-proofbar > div:last-child { border-bottom: 0; }
-  .gh-proofbar small { font-size: 12px; }
+  .gh-process { grid-template-columns: 1fr; gap: 24px; margin-bottom: 40px; padding: 24px 0; }
   .gh-discovery { margin-bottom: 40px; }
   .gh-section-head { display: block; margin-bottom: 14px; }
   .gh-section-head h2 { font-size: 32px; }

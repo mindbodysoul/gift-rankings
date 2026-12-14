@@ -48,13 +48,11 @@ const heroImage = heroTop.imageUrls?.[0] ?? heroTop.imageUrl;
   <div class="gh-wrap">
     <section class="gh-hero gr-rise" aria-labelledby="gh-title">
       <div class="gh-hero-copy">
-        <p class="gh-eyebrow"><span class="gh-eyebrow-mark"></span> Independent product rankings</p>
+        <p class="gh-eyebrow"><span class="gh-eyebrow-mark"></span> The research behind better buying</p>
         <h1 id="gh-title">Find the<br /><em>right fit.</em></h1>
-        <p class="gh-lede">UK product rankings, narrowed to what matters to you.</p>
-        <div class="gh-proofline">
-          <span>UK listings checked</span>
-          <span>Independently researched</span>
-        </div>
+        <p class="gh-lede">Choosing between hundreds of products shouldn't mean reading hundreds of reviews.</p>
+        <p class="gh-lede">We bring together expert recommendations, customer experiences and technical specifications to identify which products are worth buying, where opinions differ and when spending more actually makes a difference.</p>
+        <a class="gh-button gh-button-primary" style="margin-top: 20px" href={`${base}guides`}>Explore our rankings →</a>
       </div>
       <article class="gh-spotlight">
         <div class="gh-spotlight-image">
@@ -82,10 +80,22 @@ const heroImage = heroTop.imageUrls?.[0] ?? heroTop.imageUrl;
       </article>
     </section>
 
-    <section class="gh-proofbar" aria-label="How Gift Rankings works">
-      <div><span class="gh-proof-icon">✓</span><span><strong>UK listings verified</strong><small>Checked against real retailer pages</small></span></div>
-      <div><span class="gh-proof-icon">✓</span><span><strong>Research, not pay-to-rank</strong><small>Brands cannot buy a position</small></span></div>
-      <div><span class="gh-proof-icon">★</span><span><strong>Clear editorial scoring</strong><small>Rank and confidence score explained</small></span></div>
+    <section class="gh-process" aria-label="How Gift Rankings works">
+      <div>
+        <span class="num">01 — Research</span>
+        <h3>We look beyond the bestseller list.</h3>
+        <p>We draw on specialist publications, independent video reviews, product specifications and long-term owner experiences.</p>
+      </div>
+      <div>
+        <span class="num">02 — Analyse</span>
+        <h3>We weigh the evidence.</h3>
+        <p>We identify recurring strengths, weaknesses and disagreements, distinguishing measurable performance from subjective opinion.</p>
+      </div>
+      <div>
+        <span class="num">03 — Personalise</span>
+        <h3>You decide what matters.</h3>
+        <p>Switch the sort between overall rank, quality and value for money, and watch the list reorder around what matters most to you.</p>
+      </div>
     </section>
 
     <HomeDiscovery client:load base={base} guides={guideCards} categories={categories} budgets={budgets} />
