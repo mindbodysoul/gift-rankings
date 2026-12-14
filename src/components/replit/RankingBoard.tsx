@@ -1,7 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { ArrowUpRight, BadgeCheck, Bookmark, Check, ChevronDown, ChevronUp, Minus, Scale, Star, X } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, Bookmark, Check, ChevronDown, ChevronUp, Gauge, Minus, Scale, SlidersHorizontal, Star, X } from "lucide-react";
 import { toggleShortlist, isShortlisted, SHORTLIST_CHANGE_EVENT } from "../../lib/shortlistStore";
+import { loadRankingPrefs, saveRankingPrefs } from "../../lib/rankingPrefsStore";
+import { applyHardFilters } from "../../lib/ranking/hardFilters";
+import { combinePersonalisedScore } from "../../lib/ranking/personalise";
+import { rankProducts } from "../../lib/ranking/rank";
+import { explainRanking } from "../../lib/ranking/explain";
+import type { CategoryConfig, ConfidenceResult, DimensionScore, RankExplanation, WeightVector } from "../../data/ranking/types";
 
 export interface RankingProduct {
   id: string;
@@ -20,6 +26,16 @@ export interface RankingProduct {
   amazonUrl: string;
 }
 
+// The evidence/personalisation engine's data for one guide — present only
+// for guides wired into src/data/ranking/registry.ts. When this prop is
+// undefined (every guide except the air-fryers pilot today), the component
+// renders exactly as it did before this feature existed.
+export interface RankingEngineData {
+  category: CategoryConfig;
+  perProduct: Record<string, { dimensionScores: DimensionScore[]; confidence: ConfidenceResult; specs?: Record<string, string | number | boolean> }>;
+  lastResearchDate: string;
+}
+
 const SORTS = ["Overall Rank", "Quality", "Value for Money"] as const;
 type SortMode = (typeof SORTS)[number];
 const amazon = { target: "_blank", rel: "nofollow sponsored noopener" } as const;
@@ -29,14 +45,20 @@ interface RankingBoardProps {
   guideTitle: string;
   base: string;
   products: RankingProduct[];
+  ranking?: RankingEngineData;
 }
 
-export default function RankingBoard({ guideSlug, guideTitle, base, products }: RankingBoardProps) {
+export default function RankingBoard({ guideSlug, guideTitle, base, products, ranking }: RankingBoardProps) {
   const [sort, setSort] = useState<SortMode>("Overall Rank");
   const [compare, setCompare] = useState<string[]>([]);
   const [modal, setModal] = useState(false);
   const [showCta, setShowCta] = useState(false);
   const leader = products[0];
+
+  const [presetId, setPresetId] = useState("overall");
+  const [weights, setWeights] = useState<WeightVector>(ranking?.category.defaultWeights ?? {});
+  const [filters, setFilters] = useState<Record<string, string | number | boolean>>({});
+  const [showAdvanced, setShowAdvanced] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setShowCta(window.scrollY > 560);
@@ -59,11 +81,82 @@ export default function RankingBoard({ guideSlug, guideTitle, base, products }: 
     };
   }, [modal]);
 
+  // Preferences are restored from localStorage client-side only, after the
+  // server-rendered default (Overall) HTML has already painted — so the
+  // no-JS/crawler view and first paint always show the same editorial
+  // default order, never a stale personalised one from a previous visit.
+  useEffect(() => {
+    if (!ranking) return;
+    const saved = loadRankingPrefs(guideSlug);
+    if (saved) {
+      setPresetId(saved.presetId);
+      setWeights(saved.weights);
+      setFilters(saved.filters);
+    }
+  }, [ranking, guideSlug]);
+
+  useEffect(() => {
+    if (!ranking) return;
+    saveRankingPrefs(guideSlug, { presetId, weights, filters });
+  }, [ranking, guideSlug, presetId, weights, filters]);
+
+  const applyPreset = (id: string) => {
+    if (!ranking) return;
+    const preset = ranking.category.presets.find((p) => p.id === id);
+    setPresetId(id);
+    setWeights(preset?.weights ?? ranking.category.defaultWeights);
+  };
+
+  const setDimensionWeight = (dimensionId: string, value: number) => {
+    setPresetId("custom");
+    setWeights((w) => ({ ...w, [dimensionId]: value }));
+  };
+
+  const setFilter = (filterId: string, value: string | number | boolean) => setFilters((f) => ({ ...f, [filterId]: value }));
+  const clearFilter = (filterId: string) =>
+    setFilters((f) => {
+      const next = { ...f };
+      delete next[filterId];
+      return next;
+    });
+
+  const personalised = useMemo(() => {
+    if (!ranking) return null;
+
+    const filterableItems = products.map((p) => ({ productId: p.id, specs: ranking.perProduct[p.id]?.specs, priceRange: p.priceRange }));
+    const passingIds = new Set(applyHardFilters(filterableItems, filters, ranking.category.hardFilters));
+
+    const rankable = products.filter((p) => passingIds.has(p.id)).map((p) => ({ productId: p.id, originalRank: p.rank }));
+    const scores: Record<string, { score: number; coverage: number }> = {};
+    for (const item of rankable) {
+      const dimensionScores = ranking.perProduct[item.productId]?.dimensionScores ?? [];
+      scores[item.productId] = combinePersonalisedScore(dimensionScores, weights, ranking.category);
+    }
+    const ranked = rankProducts(rankable, scores);
+
+    const explanations = new Map<string, RankExplanation>();
+    for (const r of ranked) {
+      // Every id in `ranked` came from `products`/`ranking.perProduct`, which
+      // resolveEvidence() guarantees covers every product in this guide.
+      const entry = ranking.perProduct[r.productId]!;
+      explanations.set(
+        r.productId,
+        explainRanking(r.productId, r.originalRank, r.personalisedRank, entry.dimensionScores, weights, ranking.category.defaultWeights, entry.confidence, ranking.lastResearchDate)
+      );
+    }
+
+    const hiddenCount = products.length - rankable.length;
+    return { order: ranked.map((r) => r.productId), explanations, hiddenCount };
+  }, [ranking, products, weights, filters]);
+
   const sorted = useMemo(() => {
+    if (personalised) {
+      return personalised.order.map((id) => products.find((p) => p.id === id)!).filter(Boolean);
+    }
     if (sort === "Quality") return [...products].sort((a, b) => b.rating - a.rating);
     if (sort === "Value for Money") return [...products].sort((a, b) => b.rating / b.priceMin - a.rating / a.priceMin);
     return products;
-  }, [products, sort]);
+  }, [products, sort, personalised]);
 
   const toggleCompare = (id: string) =>
     setCompare((l) => (l.includes(id) ? l.filter((x) => x !== id) : l.length >= 3 ? [...l.slice(1), id] : [...l, id]));
@@ -76,14 +169,78 @@ export default function RankingBoard({ guideSlug, guideTitle, base, products }: 
           <p className="gh-eyebrow">The shortlist</p>
           <h2>Ranked picks.</h2>
         </div>
-        <div className="gr-sort-row" role="group" aria-label="Sort products">
-          {SORTS.map((m) => (
-            <button key={m} className={"gr-sort " + (sort === m ? "is-active" : "")} onClick={() => setSort(m)}>
-              {m}
-            </button>
-          ))}
-        </div>
+        {ranking ? (
+          <div className="gr-sort-row" role="group" aria-label="Sort products">
+            {ranking.category.presets.map((preset) => (
+              <button key={preset.id} className={"gr-sort " + (presetId === preset.id ? "is-active" : "")} onClick={() => applyPreset(preset.id)} title={preset.description}>
+                {preset.label}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div className="gr-sort-row" role="group" aria-label="Sort products">
+            {SORTS.map((m) => (
+              <button key={m} className={"gr-sort " + (sort === m ? "is-active" : "")} onClick={() => setSort(m)}>
+                {m}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
+
+      {ranking && ranking.category.hardFilters.length > 0 && (
+        <div className="gh-filter-box gr-ranking-filters">
+          <div className="gh-filter-groups">
+            {ranking.category.hardFilters.map((filter) => (
+              <div className="gh-filter-group" key={filter.id}>
+                <span className="gh-filter-label">{filter.label}</span>
+                <div className="gh-pills">
+                  <button className={"gh-pill " + (filters[filter.id] === undefined ? "is-active" : "")} onClick={() => clearFilter(filter.id)}>
+                    Any
+                  </button>
+                  {filter.options?.map((option) => (
+                    <button
+                      key={String(option.value)}
+                      className={"gh-pill " + (filters[filter.id] === option.value ? "is-active" : "")}
+                      onClick={() => setFilter(filter.id, option.value)}
+                    >
+                      {option.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+          <button className="gh-pill gr-advanced-toggle" onClick={() => setShowAdvanced((s) => !s)} aria-expanded={showAdvanced}>
+            <SlidersHorizontal size={13} /> Customise weighting {showAdvanced ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+          </button>
+          {showAdvanced && (
+            <div className="gr-advanced-panel">
+              {ranking.category.dimensions
+                .filter((d) => !d.isDerived)
+                .map((d) => (
+                  <label className="gr-weight-slider" key={d.id}>
+                    <span>{d.label}</span>
+                    <input
+                      type="range"
+                      min={0}
+                      max={100}
+                      value={Math.round((weights[d.id] ?? 0) * 100)}
+                      onChange={(e) => setDimensionWeight(d.id, Number(e.target.value) / 100)}
+                      aria-label={`${d.label} weighting`}
+                    />
+                  </label>
+                ))}
+            </div>
+          )}
+          {personalised && personalised.hiddenCount > 0 && (
+            <p className="gr-filter-note">
+              {personalised.hiddenCount} product{personalised.hiddenCount === 1 ? "" : "s"} hidden by your filters.
+            </p>
+          )}
+        </div>
+      )}
+
       <div className="gr-product-grid">
         {sorted.map((p) => (
           <ProductCard
@@ -94,6 +251,7 @@ export default function RankingBoard({ guideSlug, guideTitle, base, products }: 
             base={base}
             comparing={compare.includes(p.id)}
             onCompare={() => toggleCompare(p.id)}
+            explanation={personalised?.explanations.get(p.id)}
           />
         ))}
       </div>
@@ -124,6 +282,7 @@ export default function RankingBoard({ guideSlug, guideTitle, base, products }: 
             toggleCompare(id);
             if (compare.length <= 2) setModal(false);
           }}
+          explanations={personalised?.explanations}
         />
       )}
 
@@ -140,6 +299,15 @@ export default function RankingBoard({ guideSlug, guideTitle, base, products }: 
   );
 }
 
+function ConfidenceBadge({ confidence }: { confidence: ConfidenceResult }) {
+  const cls = confidence.level === "High" ? "is-high" : confidence.level === "Moderate" ? "is-moderate" : "is-limited";
+  return (
+    <span className={"gr-confidence " + cls} title={confidence.explanation}>
+      <Gauge size={13} /> Evidence confidence: {confidence.level}
+    </span>
+  );
+}
+
 function ProductCard({
   product: p,
   guideSlug,
@@ -147,6 +315,7 @@ function ProductCard({
   base,
   comparing,
   onCompare,
+  explanation,
 }: {
   product: RankingProduct;
   guideSlug: string;
@@ -154,10 +323,11 @@ function ProductCard({
   base: string;
   comparing: boolean;
   onCompare: () => void;
+  explanation?: RankExplanation;
 }) {
   const [saved, setSaved] = useState(false);
   const [open, setOpen] = useState(p.rank === 1);
-  const [tab, setTab] = useState<"Verdict" | "Pros" | "Cons">("Verdict");
+  const [tab, setTab] = useState<"Verdict" | "Pros" | "Cons" | "Why this rank">("Verdict");
   const key = `${guideSlug}:${p.id}`;
 
   useEffect(() => {
@@ -166,6 +336,8 @@ function ProductCard({
     window.addEventListener(SHORTLIST_CHANGE_EVENT, refresh);
     return () => window.removeEventListener(SHORTLIST_CHANGE_EVENT, refresh);
   }, [key]);
+
+  const tabs = explanation ? (["Verdict", "Pros", "Cons", "Why this rank"] as const) : (["Verdict", "Pros", "Cons"] as const);
 
   return (
     <article className={"gr-product " + (comparing ? "is-comparing" : "")} id={`rank-${p.rank}`}>
@@ -187,6 +359,7 @@ function ProductCard({
               <BadgeCheck size={13} /> {p.corroboration}
             </span>
           )}
+          {explanation && <ConfidenceBadge confidence={explanation.confidence} />}
           <div className="gr-product-price">
             {p.priceRange}
             <small>Typical UK price</small>
@@ -216,7 +389,7 @@ function ProductCard({
         {open && (
           <>
             <div className="gr-detail-tabs gh-pills">
-              {(["Verdict", "Pros", "Cons"] as const).map((t) => (
+              {tabs.map((t) => (
                 <button key={t} className={"gh-pill " + (tab === t ? "is-active" : "")} onClick={() => setTab(t)}>
                   {t}
                 </button>
@@ -242,6 +415,7 @@ function ProductCard({
                   ))}
                 </ul>
               )}
+              {tab === "Why this rank" && explanation && <WhyThisRank explanation={explanation} />}
             </div>
             {p.asin && <p className="gr-asin">Verified UK listing · ASIN {p.asin}</p>}
           </>
@@ -251,14 +425,47 @@ function ProductCard({
   );
 }
 
+function WhyThisRank({ explanation }: { explanation: RankExplanation }) {
+  const movementLabel =
+    explanation.rankMovement > 0 ? `Up ${explanation.rankMovement} from your default view` : explanation.rankMovement < 0 ? `Down ${Math.abs(explanation.rankMovement)} from the default view` : "Unchanged from the default view";
+
+  return (
+    <div className="gr-why-rank">
+      <p className="gr-why-movement">{movementLabel}</p>
+      {explanation.topFactors.length > 0 && (
+        <ul className="gr-why-factors">
+          {explanation.topFactors.map((f) => (
+            <li key={f.dimensionId}>
+              {f.contributionDelta >= 0 ? "+" : ""}
+              {f.contributionDelta.toFixed(1)} from {f.dimensionId.replace(/-/g, " ")}
+            </li>
+          ))}
+        </ul>
+      )}
+      {explanation.tradeoffs.length > 0 && (
+        <ul className="gr-why-tradeoffs">
+          {explanation.tradeoffs.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      )}
+      <p className="gr-asin">
+        Based on {explanation.supportingEvidenceIds.length} evidence point{explanation.supportingEvidenceIds.length === 1 ? "" : "s"} · last researched {explanation.lastResearchDate}
+      </p>
+    </div>
+  );
+}
+
 function CompareModal({
   products,
   onClose,
   onRemove,
+  explanations,
 }: {
   products: RankingProduct[];
   onClose: () => void;
   onRemove: (id: string) => void;
+  explanations?: Map<string, RankExplanation>;
 }) {
   const row = (label: string, render: (p: RankingProduct) => ReactNode) => (
     <tr>
@@ -320,6 +527,22 @@ function CompareModal({
                   ))}
                 </ul>
               ))}
+              {explanations && (
+                row("Why this rank", (p) => {
+                  const explanation = explanations.get(p.id);
+                  if (!explanation) return <span>—</span>;
+                  return (
+                    <ul>
+                      {explanation.topFactors.map((f) => (
+                        <li key={f.dimensionId}>
+                          {f.contributionDelta >= 0 ? "+" : ""}
+                          {f.contributionDelta.toFixed(1)} {f.dimensionId.replace(/-/g, " ")}
+                        </li>
+                      ))}
+                    </ul>
+                  );
+                })
+              )}
               {row("Buy", (p) => (
                 <a className="gr-mini-buy" href={p.amazonUrl} {...amazon}>
                   Check price on Amazon <ArrowUpRight size={12} />

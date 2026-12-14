@@ -81,6 +81,12 @@ export interface DimensionDefinition {
   // dimensionCredibility/applicableSourceTypes above are unused when this
   // is true (kept populated anyway for schema completeness/future reuse).
   isDerived?: boolean;
+  // Direction for "measurement"-kind observations' raw numeric value only
+  // (e.g. wattage, running cost) — ignores the observation's own polarity,
+  // since a raw physical reading isn't itself a judgement call. Defaults to
+  // "higher-is-better" (e.g. litres of capacity). "rating"/"qualitative"
+  // observations are unaffected — their polarity already encodes direction.
+  measurementDirection?: "higher-is-better" | "lower-is-better";
 }
 
 // dimensionId -> weight. Callers normalise to sum to 1 before combining.

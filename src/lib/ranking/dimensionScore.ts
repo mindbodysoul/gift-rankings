@@ -38,13 +38,25 @@ function aggregateRaw(
     if (!source) continue; // referential integrity is enforced in resolveEvidence(); defensive skip here
     const weight = weightForObservation(obs, source, dimension, config, now);
     if (weight <= 0) continue;
-    const signedValue = obs.polarity === "negative" ? -obs.value : obs.value;
+    const signedValue = valueSign(obs, dimension) * obs.value;
     weightedSum += signedValue * weight;
     weightTotal += weight;
     observationIds.push(obs.id);
   }
 
   return { raw: weightTotal > 0 ? weightedSum / weightTotal : null, weightTotal, observationIds };
+}
+
+// A "measurement"-kind value (a raw physical reading like wattage or
+// running cost) isn't itself a judgement call, so its direction comes from
+// the dimension's measurementDirection, never the observation's polarity.
+// "rating"/"qualitative" values are already an editorial judgement, so
+// their own polarity decides the sign, exactly as before.
+function valueSign(obs: EvidenceObservation, dimension: DimensionDefinition): 1 | -1 {
+  if (obs.kind === "measurement") {
+    return dimension.measurementDirection === "lower-is-better" ? -1 : 1;
+  }
+  return obs.polarity === "negative" ? -1 : 1;
 }
 
 function minMaxTo100(values: number[], value: number): number {

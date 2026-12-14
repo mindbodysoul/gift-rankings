@@ -132,6 +132,24 @@ html, body { overflow-x: clip; background: #fbfcfa; }
 .gr-detail-body li svg { flex: 0 0 auto; margin-top: 3px; }
 .gr-pro svg { color: #24776d; }
 .gr-con svg { color: #b0742f; }
+
+/* Ranking engine: hard filters, advanced weighting, confidence, explainability */
+.gr-ranking-filters { margin-bottom: 22px; }
+.gr-advanced-toggle { margin-top: 14px; }
+.gr-advanced-panel { display: grid; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #d7e0dd; }
+.gr-weight-slider { display: grid; grid-template-columns: 160px 1fr; align-items: center; gap: 12px; color: #526b77; font-size: 13px; font-weight: 600; }
+.gr-weight-slider input[type="range"] { width: 100%; accent-color: #24776d; }
+.gr-filter-note { margin: 12px 0 0; color: #74848b; font-size: 13px; }
+
+.gr-confidence { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 13px; font-weight: 700; }
+.gr-confidence.is-high { color: #187548; }
+.gr-confidence.is-moderate { color: #586f7a; }
+.gr-confidence.is-limited { color: #b0742f; }
+
+.gr-why-rank { display: grid; gap: 10px; }
+.gr-why-movement { margin: 0; color: #17364c; font-weight: 700; }
+.gr-why-factors, .gr-why-tradeoffs { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.gr-why-tradeoffs li { color: #b0742f; }
 .gr-specs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .gr-specs div { padding: 8px; background: #fff; border: 1px solid #e0e7e3; }
 .gr-specs span { display: block; color: #8a999c; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }

@@ -48,4 +48,14 @@ describe("resolveEvidence", () => {
     expect(result["prod-a"].dimensionScores.map((d) => d.dimensionId).sort()).toEqual(["perf", "reliability", "value"]);
     expect(result["prod-a"].confidence.level).toBeDefined();
   });
+
+  it("carries each item's specs through, so a hard filter reading them doesn't fail closed by accident", () => {
+    const itemsWithSpecs = [
+      { id: "prod-a", priceRange: "£100–£120", specs: { drawerCount: 2 } },
+      { id: "prod-b", priceRange: "£150–£170" },
+    ];
+    const result = resolveEvidence(itemsWithSpecs, { category: testCategory, sources: testSources, observations: [] }, now);
+    expect(result["prod-a"].specs).toEqual({ drawerCount: 2 });
+    expect(result["prod-b"].specs).toBeUndefined();
+  });
 });

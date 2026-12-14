@@ -59,6 +59,10 @@ export const airFryersCategory: CategoryConfig = {
       recencyHalfLifeMonths: 60,
       minEvidenceForFullConfidence: 2,
       applicableSourceTypes: ["manufacturer_spec", "independent_lab_test", "editorial_review"],
+      // Every unit used for this dimension (W, kWh, pence/hour) is a
+      // consumption/cost measure - lower is definitionally more efficient,
+      // regardless of how an individual observation's polarity was tagged.
+      measurementDirection: "lower-is-better",
     },
     {
       id: "ease-of-cleaning",
@@ -207,6 +211,7 @@ export const airFryersCategory: CategoryConfig = {
       options: [
         { value: 1, label: "Single drawer" },
         { value: 2, label: "Dual zone / dual drawer" },
+        { value: 3, label: "Triple zone" },
       ],
     },
     {

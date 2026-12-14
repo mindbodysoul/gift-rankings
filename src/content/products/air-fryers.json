@@ -5,7 +5,12 @@
       "name": "Ninja Foodi MAX Dual Zone AF400UK",
       "asin": "B09BZR9JFG",
       "mpn": "AF400UK",
-      "priceRange": "£150–£180"
+      "priceRange": "£150–£180",
+      "specs": {
+        "drawerCount": 2,
+        "capacityLitres": 9.5,
+        "wattageW": 2470
+      }
     },
     {
       "id": "philips-na555-09",
@@ -13,56 +18,96 @@
       "asin": "B0DQLM3KFX",
       "mpn": "NA555/09",
       "imageUrl": "https://images.icecat.biz/img/gallery/7b8b692f822d1872f465f8206780154a6d2eb759.jpg",
-      "priceRange": "£150–£200"
+      "priceRange": "£150–£200",
+      "specs": {
+        "drawerCount": 2,
+        "capacityLitres": 9,
+        "wattageW": 2750
+      }
     },
     {
       "id": "instant-vortex-plus-dual-drawer",
       "name": "Instant Vortex Plus Dual Drawer",
       "asin": "B09CLGK3G5",
       "mpn": "140-3126-01-UK",
-      "priceRange": "£90–£120"
+      "priceRange": "£90–£120",
+      "specs": {
+        "drawerCount": 2,
+        "capacityLitres": 7.6,
+        "wattageW": 1700
+      }
     },
     {
       "id": "salter-crisp-and-go",
       "name": "Salter Crisp and Go",
       "asin": "B0GSSQGHDB",
       "mpn": "EK6757",
-      "priceRange": "£30–£40"
+      "priceRange": "£30–£40",
+      "specs": {
+        "drawerCount": 1,
+        "capacityLitres": 4,
+        "wattageW": 1500
+      }
     },
     {
       "id": "cuisinart-tri-zone-13-6l",
       "name": "Cuisinart Tri Zone 13.6L Air Fryer & Oven",
       "asin": "B0FKBZMVFR",
       "mpn": "AFT13XSSU",
-      "priceRange": "£200–£250"
+      "priceRange": "£200–£250",
+      "specs": {
+        "drawerCount": 3,
+        "capacityLitres": 13.6,
+        "wattageW": 2400
+      }
     },
     {
       "id": "tefal-easy-fry-pizza-fw4018g0",
       "name": "Tefal Easy Fry Pizza FW4018G0",
       "asin": "B0DLCG59Y7",
       "mpn": "FW4018G0",
-      "priceRange": "£90–£110"
+      "priceRange": "£90–£110",
+      "specs": {
+        "drawerCount": 1,
+        "capacityLitres": 4.5,
+        "wattageW": 2200
+      }
     },
     {
       "id": "ninja-air-fryer-max-af160uk",
       "name": "Ninja Air Fryer Max AF160UK",
       "asin": "B07Y3KDL7R",
       "mpn": "AF160UK",
-      "priceRange": "£90–£110"
+      "priceRange": "£90–£110",
+      "specs": {
+        "drawerCount": 1,
+        "capacityLitres": 5.2,
+        "wattageW": 1750
+      }
     },
     {
       "id": "tower-vortx-dual-basket",
       "name": "Tower Vortx Dual Basket",
       "asin": "B09GBDY9D6",
       "mpn": "T17088",
-      "priceRange": "£60–£80"
+      "priceRange": "£60–£80",
+      "specs": {
+        "drawerCount": 2,
+        "capacityLitres": 9,
+        "wattageW": 2600
+      }
     },
     {
       "id": "cosori-lite-4l",
       "name": "COSORI Lite 4L",
       "asin": "B09Z6X261D",
       "mpn": "CAF-LI401S",
-      "priceRange": "£50–£70"
+      "priceRange": "£50–£70",
+      "specs": {
+        "drawerCount": 1,
+        "capacityLitres": 3.8,
+        "wattageW": 1500
+      }
     },
     {
       "id": "philips-essential-airfryer-xl",
@@ -70,7 +115,12 @@
       "asin": "B08KQHCCDK",
       "mpn": "HD9270/91",
       "imageUrl": "https://images.icecat.biz/img/gallery/2ae82960d2e989fcfcb760b48445399a5003bf68.jpg",
-      "priceRange": "£110–£140"
+      "priceRange": "£110–£140",
+      "specs": {
+        "drawerCount": 1,
+        "capacityLitres": 6.2,
+        "wattageW": 2000
+      }
     }
   ]
 }

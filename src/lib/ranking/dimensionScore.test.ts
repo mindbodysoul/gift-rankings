@@ -43,6 +43,17 @@ describe("computeDimensionScores", () => {
     const second = computeDimensionScores(["prod-a", "prod-b"], perf, observations, testSources, testCategory, now);
     expect(second).toEqual(first);
   });
+
+  it("scores a lower raw measurement higher when the dimension is lower-is-better (e.g. wattage)", () => {
+    const energyDimension = { ...perf, id: "energy", measurementDirection: "lower-is-better" as const };
+    const categoryWithEnergy = { ...testCategory, sourceCredibility: { ...testCategory.sourceCredibility, editorial_review: { ...testCategory.sourceCredibility.editorial_review, energy: 0.8 } } };
+    const observations = [
+      obs({ id: "o1", productId: "frugal", dimensionId: "energy", value: 1200, kind: "measurement", polarity: "neutral" }),
+      obs({ id: "o2", productId: "thirsty", dimensionId: "energy", value: 2800, kind: "measurement", polarity: "neutral" }),
+    ];
+    const scores = computeDimensionScores(["frugal", "thirsty"], energyDimension, observations, testSources, categoryWithEnergy, now);
+    expect(scores.frugal.score).toBeGreaterThan(scores.thirsty.score);
+  });
 });
 
 describe("computeValueDimension", () => {

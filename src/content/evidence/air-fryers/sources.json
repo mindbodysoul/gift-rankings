@@ -1,4 +1,400 @@
 {
-  "_comment": "Real, authored source registry for the air-fryers ranking-engine pilot. Populated during the research phase (RANKING_ENGINE.md). No youtube_review entries — see the rights flag in docs/AUDIT.md.",
-  "sources": []
+  "sources": [
+    {
+      "id": "idealhome-ninja-af400uk-2024",
+      "type": "editorial_review",
+      "publisherName": "Ideal Home",
+      "url": "https://www.idealhome.co.uk/kitchen/ninja-foodi-max-dual-zone-af400uk-95l-air-fryer-review",
+      "isIndependent": true,
+      "isPrimaryResearch": true,
+      "sponsorshipStatus": "unknown"
+    },
+    {
+      "id": "trustedreviews-ninja-af400uk-2025",
+      "type": "editorial_review",
+      "publisherName": "Trusted Reviews",
+      "url": "https://www.trustedreviews.com/reviews/ninja-foodi-max-dual-zone-air-fryer-af400uk",
+      "isIndependent": true,
+      "isPrimaryResearch": true,
+      "sponsorshipStatus": "unknown"
+    },
+    {
+      "id": "shopbam-ninja-af400uk-2026",
+      "type": "editorial_review",
+      "publisherName": "ShopBam",
+      "url": "https://shopbam.co.uk/ninja-foodi-dual-zone-af400uk-air-fryer-review",
+      "isIndependent": true,
+      "isPrimaryResearch": false,
+      "sponsorshipStatus": "unknown"
+    },
+    {
+      "id": "ninjakitchen-af400uk-spec",
+      "type": "manufacturer_spec",
+      "publisherName": "Ninja Kitchen UK (SharkNinja)",
+      "url": "https://ninjakitchen.co.uk/product/ninja-foodi-max-dual-zone-air-fryer-af400uk-zidAF400UK",
+      "isIndependent": false,
+      "isPrimaryResearch": true,
+      "sponsorshipStatus": "sponsored"
+    },
+    {
+      "id": "justanswer-ninja-af400uk-fault",
+      "type": "forum_discussion",
+      "publisherName": "JustAnswer UK",
+      "url": "https://www.justanswer.co.uk/appliance/m9s6k-hiya-ninja-foodi-af400uk-dual-zone-whilst-cooking-180.html",
+      "isIndependent": true,
+      "isPrimaryResearch": false,
+      "sponsorshipStatus": "independent"
+    },
+    {
+      "id": "trustpilot-sharkninja-uk",
+      "type": "brand_service_reputation",
+      "publisherName": "Trustpilot (SharkNinja UK)",
+      "url": "https://www.trustpilot.com/review/www.sharkninja.co.uk",
+      "isIndependent": true,
+      "isPrimaryResearch": false,
+      "sponsorshipStatus": "independent"
+    },
+    {
+      "id": "which-philips-na555-2025",
+      "type": "editorial_review",
+      "publisherName": "Which?",
+      "url": "https://www.which.co.uk/reviews/air-fryers/philips-5000-series-na555-09",
+      "isIndependent": true,
+      "isPrimaryResearch": true,
+      "sponsorshipStatus": "independent"
+    },
+    {
+      "id": "expertreviews-philips-na555-2025",
+      "type": "editorial_review",
+      "publisherName": "Expert Reviews",
+      "url": "https://www.expertreviews.co.uk/home-garden/small-appliances/air-fryers/philips-5000-series-air-fryer-and-steamer-review",
+      "isIndependent": true,
+      "isPrimaryResearch": true,
+      "sponsorshipStatus": "unknown"
+    },
+    {
+      "id": "philips-na555-spec",
+      "type": "manufacturer_spec",
+      "publisherName": "Philips UK",
+      "url": "https://acc.philips.co.uk/c-p/NA555_09/5000-series",
+      "isIndependent": false,
+      "isPrimaryResearch": true,
+      "sponsorshipStatus": "sponsored"
+    },
+    {
+      "id": "trustpilot-philips-uk",
+      "type": "brand_service_reputation",
+      "publisherName": "Trustpilot (Philips UK)",
+      "url": "https://www.trustpilot.com/review/www.philips.co.uk",
+      "isIndependent": true,
+      "isPrimaryResearch": false,
+      "sponsorshipStatus": "independent"
+    },
+    {
+      "id": "mumsnet-instant-vortex-2026",
+      "type": "editorial_review",
+      "publisherName": "Mumsnet Reviews",
+      "url": "https://www.mumsnet.com/reviews/instant-vortex-plus-dual-air-fryer-review",
+      "isIndependent": true,
+      "isPrimaryResearch": true,
+      "sponsorshipStatus": "unknown"
+    },
+    {
+      "id": "toptenreviews-instant-vortex-2023",
+      "type": "editorial_review",
+      "publisherName": "Top Ten Reviews",
+      "url": "https://www.toptenreviews.com/instant-vortex-plus-dual-8-quart-stainless-steel-air-fryer-with-clearcook-review",
+      "isIndependent": true,
+      "isPrimaryResearch": true,
+      "sponsorshipStatus": "unknown"
+    },
+    {
+      "id": "directvacuums-instant-vortex-spec",
+      "type": "retailer_pricing",
+      "publisherName": "Direct Vacuums",
+      "url": "https://www.directvacuums.co.uk/instant-140-3126-01-uk-vortex-dual-basket-7-6l-air-fryer-1700w-stainless-steel.html",
+      "isIndependent": true,
+      "isPrimaryResearch": false,
+      "sponsorshipStatus": "independent"
+    },
+    {
+      "id": "lakeland-instant-vortex-spec",
+      "type": "retailer_pricing",
+      "publisherName": "Lakeland",
+      "url": "https://www.lakeland.co.uk/products/instant-vortex-plus-dual-drawer-air-fryer-with-clearcook-140-3126-01-uk",
+      "isIndependent": true,
+      "isPrimaryResearch": false,
+      "sponsorshipStatus": "independent"
+    },
+    {
+      "id": "trustpilot-instantbrands-uk",
+      "type": "brand_service_reputation",
+      "publisherName": "Trustpilot (Instant Brands UK)",
+      "url": "https://uk.trustpilot.com/review/instantbrands.co.uk",
+      "isIndependent": true,
+      "isPrimaryResearch": false,
+      "sponsorshipStatus": "independent"
+    },
+    {
+      "id": "expertreviews-salter-crispgo-2026",
+      "type": "editorial_review",
+      "publisherName": "Expert Reviews",
+      "url": "https://www.expertreviews.co.uk/home-garden/small-appliances/air-fryers/salter-crisp-and-go-air-fryer-review",
+      "isIndependent": true,
+      "isPrimaryResearch": true,
+      "sponsorshipStatus": "unknown"
+    },
+    {
+      "id": "womanandhome-salter-crispgo-2026",
+      "type": "editorial_review",
+      "publisherName": "Woman & Home",
+      "url": "https://www.womanandhome.com/homes/kitchen/salter-crisp-and-go-portable-air-fryer-review/",
+      "isIndependent": true,
+      "isPrimaryResearch": true,
+      "sponsorshipStatus": "unknown"
+    },
+    {
+      "id": "salter-crispgo-spec",
+      "type": "manufacturer_spec",
+      "publisherName": "Salter",
+      "url": "https://salter.com/products/crisp-go-portable-air-fryer.html",
+      "isIndependent": false,
+      "isPrimaryResearch": true,
+      "sponsorshipStatus": "sponsored"
+    },
+    {
+      "id": "trustpilot-salter-uk",
+      "type": "brand_service_reputation",
+      "publisherName": "Trustpilot (Salter)",
+      "url": "https://uk.trustpilot.com/review/salter.com",
+      "isIndependent": true,
+      "isPrimaryResearch": false,
+      "sponsorshipStatus": "independent"
+    },
+    {
+      "id": "cuisinart-expertreviews-trizone-2026",
+      "type": "editorial_review",
+      "publisherName": "Expert Reviews",
+      "url": "https://www.expertreviews.co.uk/home-garden/small-appliances/air-fryers/cuisinart-tri-zone-air-fryer-oven-review",
+      "isIndependent": true,
+      "isPrimaryResearch": true,
+      "sponsorshipStatus": "independent"
+    },
+    {
+      "id": "cuisinart-idealhome-trizone-2025",
+      "type": "editorial_review",
+      "publisherName": "Ideal Home",
+      "url": "https://www.idealhome.co.uk/all-rooms/small-appliances/cuisinart-tri-zone-13-litre-air-fryer-review",
+      "isIndependent": true,
+      "isPrimaryResearch": true,
+      "sponsorshipStatus": "independent"
+    },
+    {
+      "id": "cuisinart-womanandhome-trizone-2025",
+      "type": "editorial_review",
+      "publisherName": "Woman & Home",
+      "url": "https://www.womanandhome.com/homes/kitchen/cuisinart-tri-zone-13.6-air-fryer-and-oven-review/",
+      "isIndependent": true,
+      "isPrimaryResearch": true,
+      "sponsorshipStatus": "independent"
+    },
+    {
+      "id": "cuisinart-trustpilot-brand-2026",
+      "type": "brand_service_reputation",
+      "publisherName": "Trustpilot (Cuisinart UK)",
+      "url": "https://uk.trustpilot.com/review/cuisinart.co.uk",
+      "isIndependent": true,
+      "isPrimaryResearch": false,
+      "sponsorshipStatus": "independent"
+    },
+    {
+      "id": "tefal-expertreviews-easyfrypizza-2025",
+      "type": "editorial_review",
+      "publisherName": "Expert Reviews",
+      "url": "https://www.expertreviews.co.uk/home-garden/small-appliances/air-fryers/tefal-easy-fry-pizza-fw4018g0-air-fryer-review",
+      "isIndependent": true,
+      "isPrimaryResearch": true,
+      "sponsorshipStatus": "independent"
+    },
+    {
+      "id": "tefal-shop-spec-page",
+      "type": "manufacturer_spec",
+      "publisherName": "Tefal (official UK shop)",
+      "url": "https://shop.tefal.co.uk/easy-fry-pizza-fw4018g0-black",
+      "isIndependent": false,
+      "isPrimaryResearch": true,
+      "sponsorshipStatus": "unknown"
+    },
+    {
+      "id": "tefal-trustpilot-brand-2026",
+      "type": "brand_service_reputation",
+      "publisherName": "Trustpilot (Tefal UK)",
+      "url": "https://uk.trustpilot.com/review/www.tefal.co.uk",
+      "isIndependent": true,
+      "isPrimaryResearch": false,
+      "sponsorshipStatus": "independent"
+    },
+    {
+      "id": "ninja-womanandhome-af160-2024",
+      "type": "editorial_review",
+      "publisherName": "Woman & Home",
+      "url": "https://www.womanandhome.com/homes/ninja-air-fryer-max-af160-review/",
+      "isIndependent": true,
+      "isPrimaryResearch": true,
+      "sponsorshipStatus": "independent"
+    },
+    {
+      "id": "ninja-trustedreviews-af160uk-2024",
+      "type": "editorial_review",
+      "publisherName": "Trusted Reviews",
+      "url": "https://www.trustedreviews.com/reviews/ninja-air-fryer-max-af160uk",
+      "isIndependent": true,
+      "isPrimaryResearch": true,
+      "sponsorshipStatus": "independent"
+    },
+    {
+      "id": "ninja-directvacuums-spec",
+      "type": "manufacturer_spec",
+      "publisherName": "Direct Vacuums",
+      "url": "https://www.directvacuums.co.uk/ninja-af160uk-air-fryer-max-with-6-cooking-functions-1750w-5-2l-grey-black.html",
+      "isIndependent": false,
+      "isPrimaryResearch": false,
+      "sponsorshipStatus": "unknown"
+    },
+    {
+      "id": "ninja-trustpilot-brand-2026",
+      "type": "brand_service_reputation",
+      "publisherName": "Trustpilot (SharkNinja UK / Ninja Kitchen UK)",
+      "url": "https://uk.trustpilot.com/review/ninjakitchen.co.uk",
+      "isIndependent": true,
+      "isPrimaryResearch": false,
+      "sponsorshipStatus": "independent"
+    },
+    {
+      "id": "ninja-productreview-au-af160anz",
+      "type": "customer_feedback",
+      "publisherName": "ProductReview.com.au",
+      "url": "https://www.productreview.com.au/listings/nutri-ninja-af160anz-airfryer",
+      "isIndependent": true,
+      "isPrimaryResearch": false,
+      "sponsorshipStatus": "independent"
+    },
+    {
+      "id": "tower-housewares-t17088-spec",
+      "type": "manufacturer_spec",
+      "publisherName": "Tower Housewares",
+      "url": "https://www.towerhousewares.co.uk/t17088-vortx-9l-dual-basket-air-fryer-with-smart-finish-black.html",
+      "isIndependent": false,
+      "isPrimaryResearch": false,
+      "sponsorshipStatus": "unknown"
+    },
+    {
+      "id": "amazon-uk-tower-t17088-reviews",
+      "type": "customer_feedback",
+      "publisherName": "Amazon.co.uk",
+      "url": "https://www.amazon.co.uk/Tower-T17088-Basket-One-Touch-Presets/dp/B09GBDY9D6",
+      "isIndependent": true,
+      "isPrimaryResearch": false,
+      "sponsorshipStatus": "independent"
+    },
+    {
+      "id": "justanswer-tower-dual-basket-fault",
+      "type": "forum_discussion",
+      "publisherName": "JustAnswer UK",
+      "url": "https://www.justanswer.co.uk/appliance/m8zkh-bought-wednesday-11th-january-tower-dual-basket-vort.html",
+      "isIndependent": true,
+      "isPrimaryResearch": false,
+      "sponsorshipStatus": "independent"
+    },
+    {
+      "id": "trustpilot-tower-housewares",
+      "type": "brand_service_reputation",
+      "publisherName": "Trustpilot",
+      "url": "https://uk.trustpilot.com/review/www.towerhousewares.co.uk",
+      "isIndependent": true,
+      "isPrimaryResearch": false,
+      "sponsorshipStatus": "independent"
+    },
+    {
+      "id": "tower-t17088-manual-cleaning",
+      "type": "manufacturer_spec",
+      "publisherName": "Tower Housewares (product manual, via Manuals+)",
+      "url": "https://manuals.plus/tower/t17088-dual-basket-air-fryer-manual.pdf",
+      "isIndependent": false,
+      "isPrimaryResearch": false,
+      "sponsorshipStatus": "unknown"
+    },
+    {
+      "id": "cosori-caf-li401s-retailer-spec",
+      "type": "retailer_pricing",
+      "publisherName": "Pepita.com (EU appliance retailer)",
+      "url": "https://pepita.com/en/hot-air-ovens-c5346/cosori-caf-li401s-weur-lite-hot-air-oven-38-l-white-p3450045",
+      "isIndependent": true,
+      "isPrimaryResearch": false,
+      "sponsorshipStatus": "independent"
+    },
+    {
+      "id": "toptenreviews-cosori-lite",
+      "type": "editorial_review",
+      "publisherName": "Top Ten Reviews",
+      "url": "https://www.toptenreviews.com/cosori-lite-air-fryer-review",
+      "isIndependent": true,
+      "isPrimaryResearch": true,
+      "sponsorshipStatus": "unknown"
+    },
+    {
+      "id": "veganfoodandliving-cosori-lite",
+      "type": "editorial_review",
+      "publisherName": "Vegan Food & Living",
+      "url": "https://www.veganfoodandliving.com/features/cosori-lite-3-8ltr-smart-air-fryer-review/",
+      "isIndependent": true,
+      "isPrimaryResearch": true,
+      "sponsorshipStatus": "unknown"
+    },
+    {
+      "id": "trustpilot-cosori-uk",
+      "type": "brand_service_reputation",
+      "publisherName": "Trustpilot",
+      "url": "https://uk.trustpilot.com/review/cosori.co.uk",
+      "isIndependent": true,
+      "isPrimaryResearch": false,
+      "sponsorshipStatus": "independent"
+    },
+    {
+      "id": "philips-usa-hd9270-91-spec",
+      "type": "manufacturer_spec",
+      "publisherName": "Philips",
+      "url": "https://www.usa.philips.com/c-p/HD9270_91/essential-airfryer-xl",
+      "isIndependent": false,
+      "isPrimaryResearch": false,
+      "sponsorshipStatus": "unknown"
+    },
+    {
+      "id": "btech-philips-hd9270-91-listing",
+      "type": "retailer_pricing",
+      "publisherName": "B.TECH",
+      "url": "https://btech.com/en/p/philips-air-fryer-2000w-hd9270-91",
+      "isIndependent": true,
+      "isPrimaryResearch": false,
+      "sponsorshipStatus": "independent"
+    },
+    {
+      "id": "homesandgardens-philips-essential-xl",
+      "type": "editorial_review",
+      "publisherName": "Homes & Gardens",
+      "url": "https://www.homesandgardens.com/reviews/philips-essential-air-fryer-xl-review",
+      "isIndependent": true,
+      "isPrimaryResearch": true,
+      "sponsorshipStatus": "unknown"
+    },
+    {
+      "id": "justanswer-philips-hd9270-fault",
+      "type": "forum_discussion",
+      "publisherName": "JustAnswer",
+      "url": "https://www.justanswer.com/small-appliance/k3c1y-just-purchased-airfryer-essential-xl-plugged-pressed.html",
+      "isIndependent": true,
+      "isPrimaryResearch": false,
+      "sponsorshipStatus": "independent"
+    }
+  ]
 }

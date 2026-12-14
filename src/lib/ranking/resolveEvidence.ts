@@ -7,11 +7,13 @@ export interface ResolvedProductRanking {
   productId: string;
   dimensionScores: DimensionScore[]; // includes the derived "value" dimension
   confidence: ConfidenceResult;
+  specs?: Record<string, string | number | boolean>;
 }
 
 export interface ResolvableItem {
   id: string;
   priceRange: string;
+  specs?: Record<string, string | number | boolean>;
 }
 
 // Build-time join between a guide's resolved products and its evidence
@@ -51,11 +53,13 @@ export function resolveEvidence(items: ResolvableItem[], data: GuideRankingData,
     scoresByDimension[dimension.id] = computeValueDimension(productIds, otherScoresByProduct, priceByProduct, dimension);
   }
 
+  const specsByProduct = Object.fromEntries(items.map((i) => [i.id, i.specs]));
+
   const result: Record<string, ResolvedProductRanking> = {};
   for (const productId of productIds) {
     const dimensionScores = category.dimensions.map((d) => scoresByDimension[d.id][productId]);
     const confidence = computeConfidence(dimensionScores, observations, sources, category, productId, now);
-    result[productId] = { productId, dimensionScores, confidence };
+    result[productId] = { productId, dimensionScores, confidence, specs: specsByProduct[productId] };
   }
   return result;
 }
