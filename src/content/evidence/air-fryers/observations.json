@@ -1,0 +1,4 @@
+{
+  "_comment": "Real, authored evidence observations for the air-fryers ranking-engine pilot. Every entry must cite a real source in sources.json and a real, retrievable URL. Never synthetic — see RANKING_ENGINE.md.",
+  "observations": []
+}

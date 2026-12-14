@@ -22,6 +22,18 @@ export function parseMinPrice(priceRange: string): number {
   return match ? parseInt(match[0].replace(/,/g, ""), 10) : 0;
 }
 
+// All the numbers in a "£150–£180"-style range, in order. Used where a
+// midpoint better represents the price than just the floor (e.g. the ranking
+// engine's value-for-money calculation, which needs one representative price
+// per product while still being able to reason about the range's width).
+export function parsePriceRange(priceRange: string): { min: number; max: number; mid: number } {
+  const matches = priceRange.match(/\d[\d,]*/g) ?? [];
+  const numbers = matches.map((m) => parseInt(m.replace(/,/g, ""), 10));
+  const min = numbers[0] ?? 0;
+  const max = numbers[numbers.length - 1] ?? min;
+  return { min, max, mid: (min + max) / 2 };
+}
+
 export function guideMinPrice(items: { priceRange: string }[]): number {
   if (items.length === 0) return 0;
   return Math.min(...items.map((i) => parseMinPrice(i.priceRange)));
