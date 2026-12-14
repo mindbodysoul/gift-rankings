@@ -150,14 +150,22 @@ publications, manufacturer spec sheets, forums, verified customer feedback,
 retailer pricing), never synthetic, with a real retrievable URL on every
 `Source`.
 
-**No `youtube_review` evidence ships in this pilot yet.** `SourceType`
-includes `youtube_review` for exactly this purpose. The existing YouTube
-transcript pipeline (`scripts/youtube_research.py`, yt-dlp auto-captions) had
-an unresolved commercial-use rights question, documented in `docs/AUDIT.md`
-— **resolved by the site owner on 2026-12-14**, so the pipeline may now be
-run for air fryers and its findings added as real `youtube_review`
-observations, following the same "never invent, only promote genuinely
-stored findings" discipline already used for the `corroboration` field.
+**YouTube evidence**: the rights question for `scripts/youtube_research.py`
+(yt-dlp auto-captions) was resolved by the site owner on 2026-12-14 (see
+`docs/AUDIT.md`). The pipeline was run for air fryers via 11 targeted
+searches; only 3 of the 11 videos found actually had downloadable captions
+(most channels don't enable them) — those 3 were read in full and 11 real
+`youtube_review` observations were added across Philips NA555/09, Cuisinart
+Tri Zone, and Tefal Easy Fry Pizza, each citing the real video URL. One
+(Candid Clara's Cuisinart review) surfaced a genuinely new, significant
+finding — recurring faults (noise, a flickering power light, a slow-heating
+drawer) — that meaningfully corrected Cuisinart's reliability score down from
+an artificially perfect 100 (based only on a brand-wide Trustpilot aftercare
+rating) to a more honest ~55, with coverage roughly doubling. `extractedRanking`
+was filled in on the 3 analysed videos in `data/youtube-research/air-fryers.json`
+(`null` position, since these are single-product reviews, not ranked
+roundups) and `scripts/youtube_insights.py air-fryers` correctly reports the
+other 8 as "not yet analyzed" rather than guessing at their content.
 
 Search-ranking/sales-popularity/affiliate-spend never determine a score —
 there is no code path that could even read that data into the scoring

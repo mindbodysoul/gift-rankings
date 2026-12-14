@@ -395,6 +395,33 @@
       "isIndependent": true,
       "isPrimaryResearch": false,
       "sponsorshipStatus": "independent"
+    },
+    {
+      "id": "ultracooker-philips-5000-dualbasket-2026",
+      "type": "youtube_review",
+      "publisherName": "Ultracooker EN",
+      "url": "https://www.youtube.com/watch?v=miGIObMGHaM",
+      "isIndependent": true,
+      "isPrimaryResearch": true,
+      "sponsorshipStatus": "unknown"
+    },
+    {
+      "id": "candidclara-cuisinart-trizone-2026",
+      "type": "youtube_review",
+      "publisherName": "Candid Clara",
+      "url": "https://www.youtube.com/watch?v=5OrjkoebeEc",
+      "isIndependent": true,
+      "isPrimaryResearch": true,
+      "sponsorshipStatus": "unknown"
+    },
+    {
+      "id": "nomadreviews-tefal-easyfrypizza-2026",
+      "type": "youtube_review",
+      "publisherName": "Nomad Product Reviews",
+      "url": "https://www.youtube.com/watch?v=u2PMqE-w-8s",
+      "isIndependent": true,
+      "isPrimaryResearch": true,
+      "sponsorshipStatus": "independent"
     }
   ]
 }

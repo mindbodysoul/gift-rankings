@@ -288,7 +288,8 @@
       "polarity": "negative",
       "publishedDate": "2025-01-28",
       "retrievedDate": "2026-12-14",
-      "verificationStatus": "verified"
+      "verificationStatus": "verified",
+      "duplicationGroupId": "philips-na555-descaling-10hr"
     },
     {
       "id": "philips-na555-easeuse-expertreviews",
@@ -847,7 +848,8 @@
       "polarity": "neutral",
       "publishedDate": "2025-01-01",
       "retrievedDate": "2026-12-14",
-      "verificationStatus": "verified"
+      "verificationStatus": "verified",
+      "duplicationGroupId": "tefal-fw4018g0-wattage-2200w"
     },
     {
       "id": "tefal-energy-consumption-measured",
@@ -861,7 +863,7 @@
       "publishedDate": "2025-01-24",
       "retrievedDate": "2026-12-14",
       "verificationStatus": "verified",
-      "limitations": "Reviewer's own plug-in power-meter measurement during testing (approx. £0.18/hour at the electricity rate they used)."
+      "limitations": "Reviewer's own plug-in power-meter measurement during testing (approx. \u00a30.18/hour at the electricity rate they used)."
     },
     {
       "id": "tefal-cleaning-expertreviews",
@@ -1002,7 +1004,7 @@
       "publishedDate": "2024-02-24",
       "retrievedDate": "2026-12-14",
       "verificationStatus": "verified",
-      "limitations": "No preheat function — the cook timer starts immediately even though the basket needs 1-2 minutes to reach the target temperature."
+      "limitations": "No preheat function \u2014 the cook timer starts immediately even though the basket needs 1-2 minutes to reach the target temperature."
     },
     {
       "id": "ninja-reliability-productreview-au",
@@ -1030,7 +1032,7 @@
       "retrievedDate": "2026-12-14",
       "sampleSize": 65315,
       "verificationStatus": "verified",
-      "limitations": "Brand-wide SharkNinja UK Trustpilot score (4.5/5), not air-fryer-specific. The same page also references a separate 'Ninja Kitchen.com' listing at 1.5/5, indicating inconsistency in how the brand's online reputation is tracked across its domains — treat this figure as a weak, brand-level signal only."
+      "limitations": "Brand-wide SharkNinja UK Trustpilot score (4.5/5), not air-fryer-specific. The same page also references a separate 'Ninja Kitchen.com' listing at 1.5/5, indicating inconsistency in how the brand's online reputation is tracked across its domains \u2014 treat this figure as a weak, brand-level signal only."
     },
     {
       "id": "tower-capacity-measurement",
@@ -1352,6 +1354,153 @@
       "retrievedDate": "2026-12-14",
       "verificationStatus": "unverified",
       "limitations": "Found via search snippet on justanswer.com (US consumer Q&A site); direct page fetch was not attempted/confirmed, and the exact regional sub-variant (vs. UK HD9270/91) is not stated in the post. Publish date is an estimate."
+    },
+    {
+      "id": "philips-na555-cookperf-ultracooker",
+      "productId": "philips-na555-09",
+      "sourceId": "ultracooker-philips-5000-dualbasket-2026",
+      "dimensionId": "cooking-performance",
+      "kind": "rating",
+      "value": 42,
+      "polarity": "negative",
+      "publishedDate": "2026-06-22",
+      "retrievedDate": "2026-12-14",
+      "verificationStatus": "verified",
+      "limitations": "Frozen chicken leg took 35 min vs a ~20-25 min expectation to finish cooking; frozen fries in the small basket came out unevenly. Model match inferred from the 6L+3L/9L dual-basket capacity matching NA555/09's known spec - the exact model code is not stated in the video."
+    },
+    {
+      "id": "philips-na555-cookconsist-ultracooker",
+      "productId": "philips-na555-09",
+      "sourceId": "ultracooker-philips-5000-dualbasket-2026",
+      "dimensionId": "cooking-consistency",
+      "kind": "rating",
+      "value": 38,
+      "polarity": "negative",
+      "publishedDate": "2026-06-22",
+      "retrievedDate": "2026-12-14",
+      "verificationStatus": "verified",
+      "limitations": "Food (fries, carrots) fell through oversized grid holes during cooking; shoestring fries cooked unevenly in both the small and large basket."
+    },
+    {
+      "id": "philips-na555-capacity-ultracooker",
+      "productId": "philips-na555-09",
+      "sourceId": "ultracooker-philips-5000-dualbasket-2026",
+      "dimensionId": "capacity-suitability",
+      "kind": "measurement",
+      "value": 9,
+      "unit": "litres",
+      "polarity": "neutral",
+      "publishedDate": "2026-06-22",
+      "retrievedDate": "2026-12-14",
+      "verificationStatus": "verified",
+      "duplicationGroupId": "philips-na555-capacity-9l",
+      "limitations": "Confirms the 6L+3L=9L split already on the manufacturer spec page; same underlying fact, not an independent capacity measurement."
+    },
+    {
+      "id": "philips-na555-cleaning-ultracooker",
+      "productId": "philips-na555-09",
+      "sourceId": "ultracooker-philips-5000-dualbasket-2026",
+      "dimensionId": "ease-of-cleaning",
+      "kind": "rating",
+      "value": 40,
+      "polarity": "negative",
+      "publishedDate": "2026-06-22",
+      "retrievedDate": "2026-12-14",
+      "verificationStatus": "verified",
+      "duplicationGroupId": "philips-na555-descaling-10hr",
+      "limitations": "Basket not fully clean after the 20-minute self-clean cycle, needed manual scrubbing; descaling required every 10 hours of steam use - same underlying fact as the existing Expert Reviews descaling finding."
+    },
+    {
+      "id": "philips-na555-easeuse-ultracooker",
+      "productId": "philips-na555-09",
+      "sourceId": "ultracooker-philips-5000-dualbasket-2026",
+      "dimensionId": "ease-of-use",
+      "kind": "rating",
+      "value": 58,
+      "polarity": "neutral",
+      "publishedDate": "2026-06-22",
+      "retrievedDate": "2026-12-14",
+      "verificationStatus": "verified",
+      "limitations": "Screen described as bright/legible but 'lacked a bit of responsiveness'; independent zone selection and a sync/match feature worked as expected. More positive than Expert Reviews' 'unintuitive controls' finding for the same product - a genuine disagreement between sources, not reconciled here."
+    },
+    {
+      "id": "cuisinart-trizone-reliability-candidclara",
+      "productId": "cuisinart-tri-zone-13-6l",
+      "sourceId": "candidclara-cuisinart-trizone-2026",
+      "dimensionId": "reliability",
+      "kind": "rating",
+      "value": 22,
+      "polarity": "negative",
+      "publishedDate": "2026-04-22",
+      "retrievedDate": "2026-12-14",
+      "verificationStatus": "verified",
+      "limitations": "Reviewer's own unit made a recurring rickety-fan/fridge-like noise not tied to one drawer or setting ('seems to be a fault'); power-button light flickers continuously, fixable only by switching off at the wall; bottom (pizza) drawer very slow to reach temperature. Reviewer also found multiple other owners reporting similar complaints while researching the model."
+    },
+    {
+      "id": "cuisinart-trizone-cookconsist-candidclara",
+      "productId": "cuisinart-tri-zone-13-6l",
+      "sourceId": "candidclara-cuisinart-trizone-2026",
+      "dimensionId": "cooking-consistency",
+      "kind": "rating",
+      "value": 35,
+      "polarity": "negative",
+      "publishedDate": "2026-04-22",
+      "retrievedDate": "2026-12-14",
+      "verificationStatus": "verified",
+      "limitations": "Independently confirms the Expert Reviews finding that opening any one drawer pauses cooking in the other zones despite each having its own heating element - two separate hands-on testers finding the same behaviour."
+    },
+    {
+      "id": "cuisinart-trizone-cleaning-candidclara",
+      "productId": "cuisinart-tri-zone-13-6l",
+      "sourceId": "candidclara-cuisinart-trizone-2026",
+      "dimensionId": "ease-of-cleaning",
+      "kind": "rating",
+      "value": 42,
+      "polarity": "negative",
+      "publishedDate": "2026-04-22",
+      "retrievedDate": "2026-12-14",
+      "verificationStatus": "verified",
+      "limitations": "Baking tray and crumb tray (used by the third/pizza drawer) are not dishwasher-safe, unlike the two 4.3L drawers and crisper plates - adds detail corroborating Expert Reviews' lower cleaning score."
+    },
+    {
+      "id": "tefal-energy-wattage-nomadreviews",
+      "productId": "tefal-easy-fry-pizza-fw4018g0",
+      "sourceId": "nomadreviews-tefal-easyfrypizza-2026",
+      "dimensionId": "energy-efficiency",
+      "kind": "measurement",
+      "value": 2200,
+      "unit": "W",
+      "polarity": "neutral",
+      "publishedDate": "2026-08-24",
+      "retrievedDate": "2026-12-14",
+      "verificationStatus": "verified",
+      "duplicationGroupId": "tefal-fw4018g0-wattage-2200w",
+      "limitations": "States '2,200W', matching the manufacturer spec page figure exactly - almost certainly read off the unit's own rating plate rather than independently measured."
+    },
+    {
+      "id": "tefal-capacity-nomadreviews",
+      "productId": "tefal-easy-fry-pizza-fw4018g0",
+      "sourceId": "nomadreviews-tefal-easyfrypizza-2026",
+      "dimensionId": "capacity-suitability",
+      "kind": "qualitative",
+      "value": "Fits pizzas up to 10-11 inches after 4 months of regular use, but doesn't fit larger premium supermarket pizzas (e.g. Sainsbury's Taste the Difference, Morrisons' equivalent range) without trimming.",
+      "polarity": "negative",
+      "publishedDate": "2026-08-24",
+      "retrievedDate": "2026-12-14",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "tefal-easeuse-nomadreviews",
+      "productId": "tefal-easy-fry-pizza-fw4018g0",
+      "sourceId": "nomadreviews-tefal-easyfrypizza-2026",
+      "dimensionId": "ease-of-use",
+      "kind": "rating",
+      "value": 68,
+      "polarity": "positive",
+      "publishedDate": "2026-08-24",
+      "retrievedDate": "2026-12-14",
+      "verificationStatus": "verified",
+      "limitations": "Menu/preset controls found straightforward after 4 months of regular use ('really easy to understand'); one specific gripe - removing the hot tray one-handed is awkward. More positive overall than Expert Reviews' 'could leave you puzzled' finding for the same product - a genuine disagreement, not reconciled here."
     }
   ]
 }
